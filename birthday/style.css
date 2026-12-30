@@ -28,6 +28,7 @@ h1,h2{font-weight:800;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}h
 .flash #dark{opacity:.04}
 .item{transform-box:fill-box;transform-origin:center}.item.got{opacity:0}
 .dusk #i-balloons,.dusk #i-box,.flash #i-balloons,.flash #i-box,.lit:not(.party) #i-balloons,.lit:not(.party) #i-box{opacity:0}.party .item.got{opacity:1}
+.out #i-balloons,.out #i-box{transition:opacity 0s .45s}.out #dark,.flash #dark{transition-duration:.05s}
 .item.hit{animation:hop .5s}@keyframes hop{30%{transform:translateY(-12px) rotate(-5deg)}65%{transform:translateY(0) rotate(4deg)}}
 .pal{transform:translateY(128px)}
 .party .pal{transform:none;transition:transform .5s calc(var(--i)*70ms) cubic-bezier(.2,1.7,.4,1)}
