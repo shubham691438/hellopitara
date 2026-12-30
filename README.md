@@ -2,7 +2,11 @@
 
 A gift you play, not unwrap.
 
-**Play the love story:** https://hellopitara.netlify.app
+![Hello Pitara](share.jpg)
+
+**See the gifts and order:** https://hellopitara.netlify.app
+
+**Play the love story:** https://hellopitara.netlify.app/love/
 
 **Play the birthday:** https://hellopitara.netlify.app/birthday/
 
@@ -10,7 +14,7 @@ A gift you play, not unwrap.
 
 Tear the ticket and ride a train through a love story. There are five stops. Each one is a small game that unlocks a memory, and the last stop is a secret.
 
-![Hello Pitara](share.jpg)
+![One Ticket For You](love/share.jpg)
 
 | Stop | Game |
 |---|---|
@@ -39,6 +43,7 @@ The power goes at 11:58 on the night before your birthday. Pick up the torch, fi
 - Plain HTML, CSS and JavaScript. No framework and no build step.
 - The view from the train window is drawn live on a canvas.
 - Names, places, memories and games for each gift live in one file per gift, `gift.js`.
+- The order form opens a ready-written WhatsApp message or email. Nothing is stored on a server.
 - Works with touch, mouse and keyboard, and respects reduced motion.
 
 ## Run it

@@ -3,20 +3,95 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d4a86">
-<title>A gift you play | Hello Pitara</title>
-<meta name="description" content="Tear the ticket and ride through a love story. Five stops, and the last one is a secret.">
-<meta property="og:title" content="A gift you play, not unwrap"><meta property="og:description" content="Tear the ticket and ride through a love story. The last stop is a secret."><meta property="og:image" content="https://hellopitara.netlify.app/share.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<title>Hello Pitara | Gifts they play</title>
+<meta name="description" content="Digital gifts made from your photos, your voice and your inside jokes. Play a sample, then order one for someone.">
+<meta property="og:title" content="Give them a gift they play"><meta property="og:description" content="Made from your photos, your voice and your inside jokes. Play a sample, then order one."><meta property="og:image" content="https://hellopitara.netlify.app/share.jpg"><meta property="og:url" content="https://hellopitara.netlify.app/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Kalam&family=Khand:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css?v=1">
 </head>
 <body>
-<main id="app">
-  <header id="route" hidden><ol></ol><button id="mute" type="button" aria-pressed="false">Sound on</button></header>
-  <div id="window"><canvas id="view" aria-hidden="true"></canvas><div class="bars" aria-hidden="true"></div><div id="sign"></div></div>
-  <section id="panel" tabindex="-1" aria-live="polite"></section>
+<header class="hero">
+  <div class="top"><span class="brand">Hello Pitara</span><a href="#order">Order a gift</a></div>
+  <div class="say">
+    <h1>Give them a gift they play</h1>
+    <p>A small game made from your photos, your voice and the jokes only you two get. It opens from a link on their phone.</p>
+    <a class="btn" href="#order">Order a gift</a>
+    <a class="plain" href="#gifts">Play a sample first</a>
+  </div>
+  <svg class="trunk" viewBox="60 40 520 560" role="group" aria-label="An open trunk with two gifts inside">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffe27a"/><stop offset=".45" stop-color="#ffc914" stop-opacity=".55"/><stop offset="1" stop-color="#ffc914" stop-opacity="0"/></radialGradient>
+      <radialGradient id="torch"><stop offset="0" stop-color="#ffd9a8"/><stop offset=".6" stop-color="#ffc58f" stop-opacity=".75"/><stop offset="1" stop-color="#ffc58f" stop-opacity="0"/></radialGradient>
+      <clipPath id="mouth"><path d="M0-100h640v500H0z"/></clipPath>
+      <clipPath id="night"><rect width="172" height="230" rx="16"/></clipPath>
+    </defs>
+    <circle class="glow" cx="320" cy="330" r="270" fill="url(#glow)"/>
+    <g class="lid-in"><path d="M116 392 150 262q170-66 340 0l34 130z" fill="#a62a22"/><path d="M146 392 172 284q148-50 296 0l26 108z" fill="#e0a010"/></g>
+    <g clip-path="url(#mouth)">
+      <a class="item one" href="love/" aria-label="Play the love story sample"><g transform="translate(142 128) rotate(-9)">
+        <rect width="178" height="236" rx="12" fill="#f3d9c4"/><path d="M0 172h178" stroke="#8a5c40" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <text x="16" y="28" class="s" fill="#6d3f28">One way</text><text x="16" y="74" class="k" font-size="44" fill="#17140f">Meera</text>
+        <text x="16" y="100" class="s" fill="#17140f">Five stops.</text><text x="16" y="119" class="s" fill="#17140f">One is a secret.</text>
+        <g transform="translate(18 131) rotate(-4)"><rect width="92" height="28" rx="5" fill="none" stroke="#b3261e" stroke-width="2.5"/><text x="46" y="20" text-anchor="middle" class="k" font-size="18" fill="#b3261e">From Kabir</text></g>
+        <text x="89" y="203" text-anchor="middle" class="k" font-size="22" fill="#1d4a86">Play it</text></g></a>
+      <a class="item two" href="birthday/" aria-label="Play the birthday sample"><g transform="translate(332 92) rotate(8)">
+        <g clip-path="url(#night)"><rect width="172" height="230" fill="#23103a"/><circle cx="60" cy="78" r="66" fill="url(#torch)"/><path d="M14 112q0-22 22-22h100q22 0 22 22v40H14z" fill="#0f5c43"/><path d="M14 112q0-22 22-22h52v62H14z" fill="#17a673"/></g>
+        <g fill="#fffdf6"><circle cx="78" cy="80" r="6"/><circle cx="92" cy="80" r="6"/><circle cx="118" cy="82" r="6"/><circle cx="132" cy="82" r="6"/></g><g fill="#17140f"><circle cx="76" cy="81" r="3"/><circle cx="90" cy="81" r="3"/><circle cx="116" cy="83" r="3"/><circle cx="130" cy="83" r="3"/></g>
+        <text x="16" y="34" class="k" font-size="25" fill="#fff1e0">Lights out, Riya</text><text x="86" y="182" text-anchor="middle" class="k" font-size="22" fill="#ffd23f">Play it</text></g></a>
+    </g>
+    <g><path d="M104 392h432v150q0 26-26 26H130q-26 0-26-26z" fill="#c7352e"/><path d="M160 392h26v176h-26zM454 392h26v176h-26zM104 468h432v20H104z" fill="#ffc914"/><rect x="88" y="380" width="464" height="50" rx="16" fill="#e2574b"/></g>
+    <g class="lid"><path d="M104 392 118 316q202-58 404 0l14 76z" fill="#c7352e"/><path d="M160 392v-87l26-6v93zM454 392v-93l26 6v87z" fill="#ffc914"/><rect x="88" y="378" width="464" height="26" rx="12" fill="#e2574b"/></g>
+    <g><rect x="278" y="404" width="84" height="94" rx="14" fill="#ffc914"/><circle cx="320" cy="442" r="13" fill="#17140f"/><path d="M314 446h12l5 30h-22z" fill="#17140f"/></g>
+  </svg>
+</header>
+
+<main>
+<div id="gifts">
+  <section class="gift love">
+    <img src="img/love.jpg" width="600" height="1000" alt="The love story on a phone: a photo of a couple with a scooter at the beach, and the memory that goes with it" loading="lazy">
+    <div><h2>One ticket, five memories</h2>
+      <p>They tear a ticket and ride a train through your story. Each stop is a small game that opens a memory. The last stop is your voice.</p>
+      <p>For anniversaries, long distance, or saying it at last.</p>
+      <a class="btn" href="love/">Play the love story</a><a class="plain" href="#order" data-pick="love">Order this one</a></div>
+  </section>
+  <section class="gift night">
+    <img src="img/birthday.jpg" width="600" height="1066" alt="The birthday gift on a phone: a torch lights up a dark living room, and eyes peek over the sofa" loading="lazy">
+    <div><h2>A birthday that starts with a power cut</h2>
+      <p>They search a dark room by torchlight for what their friends hid: old photos, notes, inside jokes. At midnight the lights come back, and they can blow out the candles through the phone.</p>
+      <p>For a best friend, a sibling, or the whole gang to send together.</p>
+      <a class="btn" href="birthday/">Play the birthday</a><a class="plain" href="#order" data-pick="birthday">Order this one</a></div>
+  </section>
+</div>
+
+<section id="order">
+  <div class="terms">
+    <h2>Order a gift</h2>
+    <p class="price"><b>₹99</b> each for the first 10 orders</p>
+    <ol>
+      <li><b>You send this form.</b> It opens as a message, so you can read it before it goes.</li>
+      <li><b>I reply with a date.</b> Then you share the photos and voice notes, and pay by UPI.</li>
+      <li><b>You get a link.</b> Play it first, ask for changes, then send it to them.</li>
+    </ol>
+    <p>Your gift gets its own link that isn’t listed anywhere, and your photos never appear in a sample. Ask me to delete it and I will.</p>
+  </div>
+  <form id="form" novalidate>
+    <fieldset><legend>Which gift?</legend><div class="picks">
+      <label><input type="radio" name="gift" value="love" checked><span>Love story</span></label>
+      <label><input type="radio" name="gift" value="birthday"><span>Birthday</span></label>
+      <label><input type="radio" name="gift" value="other"><span>Another idea</span></label></div></fieldset>
+    <div class="two"><p><label for="to">Who is it for?</label><input id="to" name="to" autocomplete="off" maxlength="60" required aria-describedby="to-e"><small id="to-e" class="err" hidden>Write their name.</small></p>
+    <p><label for="from">Who is it from?</label><input id="from" name="from" autocomplete="given-name" maxlength="60" required aria-describedby="from-e"><small id="from-e" class="err" hidden>Write your name.</small></p></div>
+    <p><label for="when">When do you need it?</label><input id="when" name="when" type="date" required aria-describedby="when-e"><small id="when-e" class="err" hidden>Pick a date from today onwards.</small></p>
+    <p><label for="story">Two or three memories or inside jokes <i>(optional)</i></label><textarea id="story" name="story" rows="4" maxlength="800" placeholder="We ran out of petrol near Puri and she pushed the scooter"></textarea></p>
+    <div class="send"><button class="btn" type="submit" data-by="whatsapp">Order on WhatsApp</button><button class="btn" type="submit" data-by="email">Order by email</button></div>
+    <p class="after" id="after" role="status" hidden></p>
+    <button class="plain" type="button" id="copy">Copy my order instead</button>
+  </form>
+</section>
 </main>
-<script src="gift.js?v=6"></script><script src="voice.js?v=6"></script><script src="app.js?v=6"></script>
+<footer><p>Hello Pitara, made in Bangalore.</p><p><a href="mailto:shubhamsingh.builds@gmail.com">shubhamsingh.builds@gmail.com</a></p><p>The people, photos and voices in the samples are made up, and the voices are AI. In yours, they hear you.</p></footer>
+<script src="home.js?v=1"></script>
 </body>
 </html>
