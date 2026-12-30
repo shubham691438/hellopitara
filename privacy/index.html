@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d4a86">
+<title>Privacy | Hello Pitara</title>
+<meta name="description" content="What Hello Pitara keeps, what it counts, and how to turn counting off.">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../home.css?v=8">
+</head>
+<body class="page">
+<main>
+<p><a href="../">Hello Pitara</a></p>
+<h1>Privacy</h1>
+<h2>Drawings</h2>
+<p>In Hamari Picture, the names and drawings are locked on your phone before they are saved. The key is only in your link, so we can’t open a film unless someone sends us that link. Anyone who has the link can open it.</p>
+<p>If the drawing can’t be saved, it travels inside a longer link instead, and that link isn’t locked.</p>
+<p>Saved drawings stay until we remove them. To have one removed, email us its link.</p>
+<h2>Orders</h2>
+<p>Your order form is sent through Netlify, which hosts this site, and reaches us by email. We use your phone number only to talk to you about your gift.</p>
+<h2>Counting visits</h2>
+<p>We use Google Analytics to see how many people visit, how many come back, roughly where they are, and which buttons they use. It keeps cookies in your browser for this. We don’t send it names, drawings, film links or anything you type in the order form, and we don’t use it for ads.</p>
+<p id="now" role="status"></p>
+<p><button class="btn" id="flip" type="button" hidden></button></p>
+<h2>Questions</h2>
+<p><a href="mailto:shubhamsingh.builds@gmail.com">shubhamsingh.builds@gmail.com</a></p>
+</main>
+<script src="../common.js?v=1"></script>
+<script>
+const now = document.getElementById('now'), flip = document.getElementById('flip');
+const show = () => { const yes = counting.state() === 'yes'; now.textContent = yes ? 'This browser is being counted.' : 'This browser is not being counted.'; flip.textContent = yes ? 'Don’t count this browser' : 'Count this browser'; flip.hidden = !!navigator.globalPrivacyControl; };
+flip.onclick = () => { counting.choose(counting.state() === 'yes' ? 'no' : 'yes'); show(); }; show();
+</script>
+</body>
+</html>

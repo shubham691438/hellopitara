@@ -54,3 +54,4 @@ fieldset{border:0;margin:0;padding:0}
 .offer{border-top:2px solid #ffffff40;padding-top:14px;font-size:18px}
 @media(min-width:800px){main{width:min(100%,900px)}#start,#film{grid-template-columns:auto 1fr;gap:48px;align-items:center;text-align:left}#cast,#call,#draw,#send,#replay,#lost{width:460px;justify-self:center}#sample,#poster{height:min(84dvh,820px)}h1{font-size:68px}}
 @media(prefers-reduced-motion:reduce){.cur{transition-duration:.01s}#clock.low{animation:none}}
+.by a+a{margin-left:18px}

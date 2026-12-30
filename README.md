@@ -54,6 +54,7 @@ The power goes at 11:58 on the night before your birthday. Pick up the torch, fi
 
 ## How it works
 
+- Visits are counted with Google Analytics (`common.js`). Names, drawings, film links and order details are kept out of it, and `/privacy/` has a switch to turn it off.
 - Plain HTML, CSS and JavaScript. No framework and no build step. Short links use one Netlify Function with Netlify Blobs.
 - The view from the train window is drawn live on a canvas.
 - Names, places, memories and games for each gift live in one file per gift, `gift.js`.

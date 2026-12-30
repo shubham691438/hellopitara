@@ -6,7 +6,7 @@ const $ = s => document.querySelector(s), form = $('#form'), after = $('#after')
 const names = { love: 'Love story', birthday: 'Birthday', other: 'Another idea' };
 const pick = g => { const r = form.querySelector(`[value="${g}"]`); if (r) r.checked = true; };
 pick(new URLSearchParams(location.search).get('gift') in names ? new URLSearchParams(location.search).get('gift') : 'love');
-document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => pick(a.dataset.pick)));
+document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => { pick(a.dataset.pick); count('order_click', { gift: a.dataset.pick }); }));
 
 // Fonts change the page height as they load, so line the form up again once they are in.
 if (location.hash === '#order') addEventListener('load', async () => {
@@ -27,14 +27,14 @@ const text = () => {
   const date = new Date(form.when.value + 'T12:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }), s = form.story.value.trim(), c = form.custom.value.trim();
   return `Hi, I'd like to order a gift from Hello Pitara.\n\nGift: ${names[form.gift.value]}\nFor: ${form.to.value.trim()}\nFrom: ${form.from.value.trim()}\nNeeded by: ${date}\nPhone: ${form.contact.value.trim()}${s ? `\n\nMemories:\n${s}` : ''}${c ? `\n\nCustomise:\n${c}` : ''}`;
 };
-const say = (t, link) => { after.textContent = t; if (link) { const a = document.createElement('a'); a.href = link; a.textContent = `email it to ${EMAIL}`; after.append(' You can also ', a, '.'); } after.hidden = false; };
+const say = (t, link) => { after.textContent = t; if (link) { const a = document.createElement('a'); a.href = 'mailto:' + EMAIL; a.dataset.to = link; a.textContent = `email it to ${EMAIL}`; after.append(' You can also ', a, '.'); } after.hidden = false; };
 
 let sent = '';
 const email = async order => {
   if (order === sent) return true;
   form.subject.value = `Gift order for ${form.to.value.trim()}`;
   const body = new URLSearchParams(new FormData(form)); body.set('form-name', 'order');
-  try { const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body, keepalive: true }); if (r.ok) sent = order; return r.ok; } catch { return false; }
+  try { const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body, keepalive: true }); if (r.ok) { sent = order; count('order_sent', { gift: form.gift.value }); } return r.ok; } catch { return false; }
 };
 form.addEventListener('submit', async e => {
   e.preventDefault(); if (!check()) return;

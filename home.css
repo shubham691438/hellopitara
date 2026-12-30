@@ -47,3 +47,4 @@ footer{color:var(--paper);padding:44px clamp(20px,5vw,64px) 60px;display:grid;ga
 .trunk{max-width:430px;margin:18px auto -34px}
 .gift,.night,#order{grid-template-columns:minmax(0,520px)}.gift img{width:min(270px,76vw);margin:auto}.night div{order:0}.gift{gap:30px}}
 @media (max-width:380px){.two{grid-template-columns:1fr}.say .btn{margin-right:12px}}
+.page{background:var(--paper)}.page main{max-width:680px;margin:auto;padding:32px clamp(20px,5vw,40px) 72px}.page h1{margin:18px 0 8px}.page h2{font-size:32px;margin:34px 0 8px}.page p{margin-bottom:14px}.page a{color:var(--blue)}

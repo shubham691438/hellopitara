@@ -62,7 +62,7 @@ en: {
   thisIsYou: 'This is you, according to {x}', see: 'See the poster', sendTo: 'Send to {x}', shareFilm: 'Share this film', story: 'Add to my Story', storyTip: 'We copy the game link for you. On Instagram, tap Stickers, then Link, and paste it so people can tap to play.', storyMsg: 'Who would you draw? Play free: {l}', storyDone: 'Game link copied. Paste it with the Link sticker.', storySaved: 'Poster saved and game link copied.', copyFilm: 'Copy film link', retitle: 'Change the title', save: 'Save image', saved: 'Poster saved to your downloads.', again: 'Draw someone else', own: 'Make your own film', guestMsg: '{a} and {b} made a film: {w}. See it here: {l}', filmMsg: 'Our film is out: {w}. See it here: {l}',
   offer: 'Want a gift made only for them, with your photos and voice?', order: 'Order a custom gift',
   guestT: '{a} and {b} made a film', guestP: 'They drew each other in {n} seconds. This is the poster.', curtain: 'Open the curtain',
-  offT: 'The drawing didn’t load', offP: 'Check your internet and try again.', goneT: 'This link doesn’t open a drawing', goneP: 'Part of the link may be missing. Ask for it again, or start your own.', retry: 'Try again', fresh: 'Start a new film', wait: 'Opening the drawing...'
+  offT: 'The drawing didn’t load', offP: 'Check your internet and try again.', goneT: 'This link doesn’t open a drawing', goneP: 'Part of the link may be missing. Ask for it again, or start your own.', privacy: 'Privacy', retry: 'Try again', fresh: 'Start a new film', wait: 'Opening the drawing...'
 },
 hi: {}
 };
