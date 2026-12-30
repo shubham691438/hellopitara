@@ -92,3 +92,4 @@ h1,h2,.sign b,.sign span{font-family:Khand,sans-serif;line-height:1.05}
 .made a.go{text-align:center;text-decoration:none;margin-top:12px}
 #panel:has(.made) .line{min-height:0}
 @media(max-height:680px){#panel:has(.made) .wave{height:36px;margin-top:6px}#panel:has(.made) .made{margin-top:12px;padding-top:10px}}
+.made .row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.made .row .quiet{margin:8px 0 0}
