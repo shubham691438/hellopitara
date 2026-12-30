@@ -27,11 +27,11 @@ input{width:100%;padding:11px 13px;border:0;border-radius:8px;background:var(--p
 input::placeholder{color:#786a70}
 form{display:grid;gap:18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 fieldset{border:0;margin:0;padding:0}
-#genres{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#genres label{margin:0;position:relative}#genres input{position:absolute;opacity:0;inset:0;height:100%;cursor:pointer}
-#genres span{display:block;padding:13px 8px;text-align:center;border-radius:8px;border:2px solid #ffffff80}
-#genres :checked+span{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-#genres :focus-visible+span{outline:4px solid #fff;outline-offset:2px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick label{margin:0;position:relative}.pick input{position:absolute;opacity:0;inset:0;height:100%;cursor:pointer}
+.pick span{display:block;padding:13px 8px;text-align:center;border-radius:8px;border:2px solid #ffffff80}
+.pick :checked+span{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.pick :focus-visible+span{outline:4px solid #fff;outline-offset:2px}
 .err{background:var(--paper);color:#a30d20;font-weight:600;padding:8px 12px;border-radius:8px}
 #draw{gap:10px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top h2{font-size:27px}
 #clock{font:400 38px/1 Shrikhand,serif;color:var(--gold);min-width:58px;text-align:right}

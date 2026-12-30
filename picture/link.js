@@ -5,14 +5,14 @@ const API = '/api/picture', te = new TextEncoder(), td = new TextDecoder('utf-8'
 const b64 = u => { let s = ''; for (const b of u) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const un64 = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 
-const pack = d => { const meta = te.encode(JSON.stringify([d.a, d.b, d.g, d.h || '', d.t || 0, d.l])), out = [1, meta.length, ...meta]; for (const k of ['d1', 'd2']) { const s = d[k] || []; out.push(s.length >> 8, s.length & 255); for (const q of s) { out.push(q.c | q.s << 3, q.p.length); for (const [x, y] of q.p) out.push(x, y); } } return new Uint8Array(out); };
+const pack = d => { const meta = te.encode(JSON.stringify([d.a, d.b, d.g, d.h || '', d.t || 0, d.l, d.r])), out = [1, meta.length, ...meta]; for (const k of ['d1', 'd2']) { const s = d[k] || []; out.push(s.length >> 8, s.length & 255); for (const q of s) { out.push(q.c | q.s << 3, q.p.length); for (const [x, y] of q.p) out.push(x, y); } } return new Uint8Array(out); };
 const unpack = u => {
   let i = 0; const n = () => { if (i >= u.length) throw Error('short'); return u[i++]; };
-  if (n() !== 1) throw Error('version'); const m = n(), [a, b, g, h, t, l] = JSON.parse(td.decode(u.slice(i, i += m)));
+  if (n() !== 1) throw Error('version'); const m = n(), [a, b, g, h, t, l, r] = JSON.parse(td.decode(u.slice(i, i += m)));
   const ok = (v, max) => typeof v === 'string' && [...v].length <= max; if (!ok(a, 14) || !ok(b, 14) || !a || !b || !ok(h, 34) || !POSTER.GENRES.includes(g)) throw Error('words');
   const read = () => { const s = []; for (let k = n() << 8 | n(); k > 0; k--) { const f = n(), p = []; for (let c = n(); c > 0; c--) p.push([Math.min(n(), POSTER.GW), Math.min(n(), POSTER.GH)]); if (p.length) s.push({ c: f & 7, s: f >> 3 & 1, p }); } return s; };
   const d1 = read(), d2 = read(); if (!d1.length) throw Error('empty');
-  return { a, b, g, h, l: l === 'en' ? 'en' : 'hi', t: Math.abs(t | 0) % 60, d1, d2 };
+  return { a, b, g, h, l: l === 'en' ? 'en' : 'hi', r: ['friends', 'siblings', 'parents'].includes(r) ? r : 'couple', t: Math.abs(t | 0) % 60, d1, d2 };
 };
 const here = () => location.origin + location.pathname;
 

@@ -16,7 +16,7 @@ const sign = d => { let h = 7; for (const s of d.d1) for (const [x, y] of s.p) h
 let ac; const wake = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch {} };
 const note = (f, at, len, vol, type = 'sawtooth') => { const o = ac.createOscillator(), g = ac.createGain(), l = ac.createBiquadFilter(), t = ac.currentTime + at; o.type = type; o.frequency.value = f; l.type = 'lowpass'; l.frequency.value = 2200; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(l).connect(g).connect(ac.destination); o.start(t); o.stop(t + len); };
 const drum = (at, vol, f = 120) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(42, t + .16); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + .24); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .25); };
-const fanfare = g => { if (!ac) return; for (let i = 0; i < 26; i++) drum(i * .055, .08 + i * .012, 150); const base = { romance: [262, 330, 392, 523], action: [196, 233, 294, 392], horror: [156, 185, 220, 311], family: [294, 370, 440, 587] }[g]; drum(1.5, .8, 90); base.forEach((f, i) => { note(f, 1.5, .5, .09); note(f, 1.95, 2.2, .09); note(f * 2, 1.95 + i * .09, 1.6, .05, 'triangle'); }); drum(1.95, .8, 80); };
+const fanfare = g => { if (!ac) return; for (let i = 0; i < 26; i++) drum(i * .055, .08 + i * .012, 150); const base = { romance: [262, 330, 392, 523], action: [196, 233, 294, 392], horror: [156, 185, 220, 311], family: [294, 370, 440, 587], comedy: [262, 330, 440, 523] }[g]; drum(1.5, .8, 90); base.forEach((f, i) => { note(f, 1.5, .5, .09); note(f, 1.95, 2.2, .09); note(f * 2, 1.95 + i * .09, 1.6, .05, 'triangle'); }); drum(1.95, .8, 80); };
 
 // ---- drawing
 const pad = $('#pad'), pen = pad.getContext('2d'); let art = [], live = null, ink = 0, thick = 0, left = SECONDS, tick = 0;
@@ -81,14 +81,19 @@ $('#film-title').onclick = () => { film.t = ((film.t || 0) + 1) % 60; develop();
 
 // ---- starting
 $('#form').addEventListener('input', () => { $('#form-e').hidden = true; });
-P.GENRES.forEach((k, i) => { const l = document.createElement('label'), n = document.createElement('input'), s = document.createElement('span'); n.type = 'radio'; n.name = 'g'; n.value = k; n.checked = !i; s.dataset.g = k; l.append(n, s); $('#genres').append(l); });
+const KINDS = { friends: ['comedy', 'action', 'horror', 'family'], couple: ['romance', 'action', 'horror', 'family'], siblings: ['comedy', 'action', 'horror', 'family'], parents: ['comedy', 'action', 'horror', 'family'] };
+const picks = (box, name, keys, on) => { $(box).replaceChildren(...keys.map(k => { const l = document.createElement('label'), n = document.createElement('input'), t = document.createElement('span'); n.type = 'radio'; n.name = name; n.value = k; n.checked = k === on; t.dataset.t = k; t.textContent = T(k); l.append(n, t); return l; })); };
+const ask = () => { const r = $('#form').r.value, k = r[0].toUpperCase() + r.slice(1); put('#h-l', 'ask' + k); $('#h').placeholder = T('eg' + k); };
+picks('#who', 'r', Object.keys(KINDS), 'friends'); picks('#genres', 'g', KINDS.friends, 'comedy');
+// Who they are decides the first kind of film, the last question and the jokes.
+$('#who').addEventListener('change', () => { const f = $('#form'), g = KINDS[f.r.value]; picks('#genres', 'g', g, g.includes(f.g.value) ? f.g.value : g[0]); f.h.value = ''; ask(); });
 $('#begin').onclick = () => { wake(); show('cast'); };
-$('#form').addEventListener('submit', e => { e.preventDefault(); wake(); const f = e.target, v = n => f[n].value.trim().replace(/\s+/g, ' '); if (!v('a') || !v('b')) { $('#form-e').hidden = false; (v('a') ? f.b : f.a).focus(); return; } $('#form-e').hidden = true; film = { a: v('a'), b: v('b'), g: f.g.value, h: v('h').replace(/[.!]+$/, ''), l: lang, t: Math.floor(Math.random() * 6), d1: [], d2: [] }; who = 1; const w = { ...film, n: SECONDS }; put('#call-t', 'readyT', w); put('#call-p', 'readyP', w); put('#call-go', 'ready'); next = draw; show('call'); });
+$('#form').addEventListener('submit', e => { e.preventDefault(); wake(); const f = e.target, v = n => f[n].value.trim().replace(/\s+/g, ' '); if (!v('a') || !v('b')) { $('#form-e').hidden = false; (v('a') ? f.b : f.a).focus(); return; } $('#form-e').hidden = true; film = { a: v('a'), b: v('b'), g: f.g.value, r: f.r.value, h: v('h').replace(/[.!]+$/, ''), l: lang, t: Math.floor(Math.random() * 6), d1: [], d2: [] }; who = 1; const w = { ...film, n: SECONDS }; put('#call-t', 'readyT', w); put('#call-p', 'readyP', w); put('#call-go', 'ready'); next = draw; show('call'); });
 const sample = async () => { await fonts; const s = P.paint({ a: 'Kabir', b: 'Meera', l: lang, g: 'romance', h: lang === 'hi' ? 'library mein' : 'in a library', t: 0, d1: P.doodle(4), d2: P.doodle(3) }), c = $('#sample'); c.width = 720; c.height = 1280; c.getContext('2d').drawImage(s, 0, 0, 720, 1280); };
 const speak = () => {
   document.documentElement.lang = lang === 'hi' ? 'hi-Latn' : 'en'; document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', b.value === lang));
-  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); }); document.querySelectorAll('[data-g]').forEach(e => { e.textContent = WORDS[lang][e.dataset.g].label; });
-  document.querySelectorAll('[id]').forEach(e => { if (e.said) e.textContent = T(...e.said); }); $('#h').placeholder = T('whereEg');
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); });
+  document.querySelectorAll('[id]').forEach(e => { if (e.said) e.textContent = T(...e.said); }); ask();
 };
 // Choosing a language also changes the poster on screen.
 document.querySelectorAll('#lang button').forEach(b => b.onclick = () => { if (b.value === lang) return; lang = b.value; try { localStorage.setItem('lang', lang); } catch {} speak(); if (!$('#start').hidden) sample(); if (!$('#send').hidden) { film.l = lang; send(); } if (!$('#film').hidden) { film.l = lang; develop(); } });

@@ -48,6 +48,10 @@ const GENRES = {
     back(x, W, H, r) { blob(x, W / 2, H * .36, 400, '#ffd84f', r, 90); blob(x, W / 2, H * .36, 300, '#fff0a8', r, 60); },
     cast(x, A, B, W) { place(x, A, W * .3, 800, 620, 800, -.09, this.rim, this.drop); place(x, B, W * .7, 860, 620, 800, .09, this.rim, this.drop); },
     front(x, W, H, r) { for (let i = 0; i < 46; i++) { const y = r() * H, s = 12 + r() * 26; if (y > 1240 || (y > 400 && y < 1180)) continue; x.save(); x.translate(r() * W, y); x.rotate(r() * 6); x.fillStyle = r() < .5 ? '#ff4d6d' : '#d3143f'; x.beginPath(); x.ellipse(0, 0, s, s * .55, 0, 0, 7); x.fill(); x.fillStyle = '#ff97a8'; x.beginPath(); x.ellipse(-s * .2, -s * .12, s * .5, s * .18, 0, 0, 7); x.fill(); x.restore(); } } },
+  comedy: { sky: ['#fffbdc', '#ffe14d', '#ffb52e', '#35bfae', '#0c6a80'], f: [.5, .4], face: '#ffe14d', edge: '#c2263a', look: [['#ffdca4', '#fff4c8', '#e2874a'], ['#ffd59c', '#fff0c0', '#d9704e']], rim: '#fffdf0', drop: '#07475a', foot: '#0a3f52',
+    back(x, W, H, r) { rays(x, W * .5, H * .4, 18, 1900, '#fff7c4', .3); x.fillStyle = '#0c6a80'; for (let i = 0; i < 26; i++) for (let j = 0; j < 9; j++) { const k = 13 - j * 1.3; for (const s of [0, 1]) { x.beginPath(); x.arc(i * 44 + (j % 2) * 22, s ? 1240 - j * 38 : 190 + j * 38, k, 0, 7); x.globalAlpha = .3; x.fill(); } } x.globalAlpha = 1; },
+    cast(x, A, B, W) { place(x, A, W * .3, 720, 600, 800, -.15, this.rim, this.drop); place(x, B, W * .7, 800, 600, 800, .15, this.rim, this.drop); },
+    front(x, W, H, r) { const cols = ['#ff4d5e', '#ffe14d', '#35bfae', '#ffffff', '#ff8a1f']; for (let i = 0; i < 80; i++) { const y = r() * 1230; if (y > 380 && y < 1140) continue; x.save(); x.translate(r() * W, y); x.rotate(r() * 6); x.fillStyle = cols[i % 5]; x.fillRect(-14, -6, 28, 12); x.restore(); } } },
   action: { sky: ['#fff2a0', '#ffb31f', '#ef5a1a', '#a3201c', '#0b3b46'], f: [.55, .62], face: '#ffd21f', edge: '#7d0f0f', look: [['#ffcf8a', '#fff0b0', '#c2401e'], ['#ffd08a', '#ffe9a0', '#1f7f8a']], rim: '#141014', drop: '#2a0808', foot: '#120d14',
     back(x, W, H, r) { rays(x, W * .55, H * .6, 22, 1700, '#fff3a6', .22); for (let i = 0; i < 9; i++) { const X = r() * W, Y = 1020 + r() * 260, R = 90 + r() * 130; blob(x, X, Y, R, '#7d1713', r, 34); blob(x, X, Y - 14, R * .78, '#f2611c', r, 34); blob(x, X, Y - 24, R * .5, '#ffd64a', r, 26); } },
     cast(x, A, B, W) { place(x, A, W * .34, 680, 700, 860, -.13, this.rim, this.drop); place(x, B, W * .7, 940, 620, 720, .12, this.rim, this.drop); },
@@ -66,9 +70,9 @@ const fit = (x, t, font, size, max) => { do { x.font = font(size); size -= 3; } 
 const SHRI = s => `${s}px Shrikhand, "Baloo 2", serif`, BOLD = s => `800 ${s}px Mukta, sans-serif`, PLAIN = s => `600 ${s}px Mukta, sans-serif`;
 const twoLines = t => { const w = t.split(' '); if (w.length < 2) return [t]; let best = 1, gap = 1e9; for (let i = 1; i < w.length; i++) { const g = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (g < gap) { gap = g; best = i; } } return [w.slice(0, best).join(' '), w.slice(best).join(' ')]; };
 
-const words = d => { const A = window.WORDS[d.l] || window.WORDS.hi, W = A[d.g] || A.romance, put = t => t.replace(/{(\w)}/g, (_, k) => d[k]), s = hash(d.a + d.b); return { title: W.titles[(s + (d.t || 0)) % W.titles.length], punch: W.punch[(s + (d.t || 0)) % W.punch.length], met: put(d.h ? A.met : A.pair), quote: A.quotes[s % A.quotes.length], yours: A.yours }; };
+const words = d => { const A = window.WORDS[d.l] || window.WORDS.hi, R = d.r || 'couple', W = A.by[R]?.[d.g] || A[d.g] || A.romance, put = t => t.replace(/{(\w)}/g, (_, k) => d[k]), s = hash(d.a + d.b); const n = (s + (d.t || 0)) % W.titles.length; return { title: (d.g === 'horror' && R !== 'couple' && A.notCouple[n]) || W.titles[n], punch: W.punch[(s + (d.t || 0)) % W.punch.length], met: put(d.h ? A.met[R] : A.pair), quote: A.quotes[s % A.quotes.length], yours: A.yours }; };
 
-// d: { a, b, l: language, g: genre, h: how they met, t: title number, d1: b drawn by a, d2: a drawn by b }
+// d: { a, b, r: couple, friends, siblings or parents, l: language, g: genre, h: how they met, t: title number, d1: b drawn by a, d2: a drawn by b }
 const paint = d => {
   const W = 1080, H = 1920, c = make(W, H), x = c.getContext('2d'), G = GENRES[d.g] || GENRES.romance, r = rng(hash(d.a + d.b + d.g)), w = words(d);
   wash(x, W, H, G.sky, W * G.f[0], H * G.f[1], r); G.back(x, W, H, r);
