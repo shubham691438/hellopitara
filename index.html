@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=8">
+<link rel="stylesheet" href="home.css?v=9">
 </head>
 <body>
 <header class="hero">
@@ -77,6 +77,15 @@
       <p class="cost">₹99 each for the first 10 orders</p>
       <a class="btn" href="birthday/">Play the birthday</a><a class="plain" href="#order" data-pick="birthday">Order this one</a></div>
   </section>
+  <section class="gift ninja">
+    <img src="img/ninja.jpg" width="600" height="1067" alt="The ninja gift on a phone: an angry alarm clock over the rooftops, and a card asking for the fox hand sign" loading="lazy">
+    <div><h2>A scroll that opens with hand signs</h2>
+      <p>They make three real hand signs at the camera. The scroll gives them a ninja name and a special move, then they fight the thing they fear most: the Monday alarm. The last scroll is from you.</p>
+      <p>For the friend who runs like a ninja in corridors.</p>
+      <p><b>Customised to what you need:</b> their special move, their boss, your photos and your message.</p>
+      <p class="cost">₹99 each for the first 10 orders</p>
+      <a class="btn" href="ninja/">Find your ninja name, it’s free</a><a class="plain" href="#order" data-pick="ninja">Order this one</a></div>
+  </section>
 </div>
 
 <section id="order">
@@ -96,6 +105,7 @@
     <fieldset><legend>Which gift?</legend><div class="picks">
       <label><input type="radio" name="gift" value="love" checked><span>Love story</span></label>
       <label><input type="radio" name="gift" value="birthday"><span>Birthday</span></label>
+      <label><input type="radio" name="gift" value="ninja"><span>Secret scroll</span></label>
       <label><input type="radio" name="gift" value="other"><span>Another idea</span></label></div></fieldset>
     <div class="two"><p><label for="to">Who is it for?</label><input id="to" name="to" autocomplete="off" maxlength="60" required aria-describedby="to-e"><small id="to-e" class="err" hidden>Write their name.</small></p>
     <p><label for="from">Who is it from?</label><input id="from" name="from" autocomplete="given-name" maxlength="60" required aria-describedby="from-e"><small id="from-e" class="err" hidden>Write your name.</small></p></div>
@@ -110,6 +120,6 @@
 </section>
 </main>
 <footer><p>Hello Pitara, made in Bangalore.</p><p><a href="mailto:shubhamsingh.builds@gmail.com">shubhamsingh.builds@gmail.com</a></p><p><a href="privacy/">Privacy</a></p><p>The people, photos and voices in the samples are made up, and the voices are AI. In yours, they hear you.</p></footer>
-<script src="common.js?v=1"></script><script src="home.js?v=6"></script>
+<script src="common.js?v=1"></script><script src="home.js?v=7"></script>
 </body>
 </html>

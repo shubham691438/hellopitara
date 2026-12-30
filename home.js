@@ -3,7 +3,7 @@
 const EMAIL = 'shubhamsingh.builds@gmail.com';
 
 const $ = s => document.querySelector(s), form = $('#form'), after = $('#after');
-const names = { love: 'Love story', birthday: 'Birthday', other: 'Another idea' };
+const names = { love: 'Love story', birthday: 'Birthday', ninja: 'The Secret Scroll', other: 'Another idea' };
 const pick = g => { const r = form.querySelector(`[value="${g}"]`); if (r) r.checked = true; };
 pick(new URLSearchParams(location.search).get('gift') in names ? new URLSearchParams(location.search).get('gift') : 'love');
 document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => { pick(a.dataset.pick); count('order_click', { gift: a.dataset.pick }); }));

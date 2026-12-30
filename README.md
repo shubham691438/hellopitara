@@ -12,6 +12,8 @@ A gift you play, not unwrap.
 
 **Draw someone:** https://hellopitara.netlify.app/picture/
 
+**Find your ninja name:** https://hellopitara.netlify.app/ninja/
+
 ## Hamari Picture
 
 Two people draw each other in 60 seconds. Nobody sees their portrait until they draw back, and then both drawings star in a painted film poster.
@@ -51,6 +53,23 @@ The power goes at 11:58 on the night before your birthday. Pick up the torch, fi
 | The balloons | Pop them and read the notes |
 | The box | Shake it, even though you were told not to |
 | The cake | Hold the button, or blow into your phone |
+
+## The Secret Scroll
+
+A scroll that opens only with real hand signs, made at the phone's camera. It gives you a ninja name, then something starts ringing outside.
+
+![The Secret Scroll](ninja/share.jpg)
+
+| Moment | What you do |
+|---|---|
+| Three seals | Make the palm, fox and blade signs |
+| The scroll | Get your ninja name, special move and weakness |
+| The Monday Alarm | Fight it with the same signs, against the clock |
+| The last scroll | Read what your friend wrote |
+| The card | Share your ninja card, with your photo printed in four inks |
+
+- Hand signs are read on the phone with MediaPipe Hand Landmarker. The camera picture is never uploaded.
+- Every sign can be tapped instead, so it works without a camera.
 
 ## How it works
 
