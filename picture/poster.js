@@ -66,9 +66,9 @@ const fit = (x, t, font, size, max) => { do { x.font = font(size); size -= 3; } 
 const SHRI = s => `${s}px Shrikhand, "Baloo 2", serif`, BOLD = s => `800 ${s}px Mukta, sans-serif`, PLAIN = s => `600 ${s}px Mukta, sans-serif`;
 const twoLines = t => { const w = t.split(' '); if (w.length < 2) return [t]; let best = 1, gap = 1e9; for (let i = 1; i < w.length; i++) { const g = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (g < gap) { gap = g; best = i; } } return [w.slice(0, best).join(' '), w.slice(best).join(' ')]; };
 
-const words = d => { const W = window.WORDS[d.g] || window.WORDS.romance, s = hash(d.a + d.b); return { title: W.titles[(s + (d.t || 0)) % W.titles.length], punch: W.punch[(s + (d.t || 0)) % W.punch.length], met: d.h ? `They met ${d.h}.` : `${d.a} and ${d.b}.`, quote: window.WORDS.quotes[s % window.WORDS.quotes.length] }; };
+const words = d => { const A = window.WORDS[d.l] || window.WORDS.hi, W = A[d.g] || A.romance, put = t => t.replace(/{(\w)}/g, (_, k) => d[k]), s = hash(d.a + d.b); return { title: W.titles[(s + (d.t || 0)) % W.titles.length], punch: W.punch[(s + (d.t || 0)) % W.punch.length], met: put(d.h ? A.met : A.pair), quote: A.quotes[s % A.quotes.length], yours: A.yours }; };
 
-// d: { a, b, g: genre, h: how they met, t: title number, d1: b drawn by a, d2: a drawn by b }
+// d: { a, b, l: language, g: genre, h: how they met, t: title number, d1: b drawn by a, d2: a drawn by b }
 const paint = d => {
   const W = 1080, H = 1920, c = make(W, H), x = c.getContext('2d'), G = GENRES[d.g] || GENRES.romance, r = rng(hash(d.a + d.b + d.g)), w = words(d);
   wash(x, W, H, G.sky, W * G.f[0], H * G.f[1], r); G.back(x, W, H, r);
@@ -79,13 +79,13 @@ const paint = d => {
   // star names
   x.lineJoin = 'round'; for (const [t, X] of [[d.a, W * .27], [d.b, W * .73]]) { fit(x, t, BOLD, 82, 430); x.lineWidth = 16; x.strokeStyle = G.edge; x.strokeText(t, X, 122); x.fillStyle = '#fff'; x.fillText(t, X, 122); }
   // title: stacked letters with a painted side
-  const lines = twoLines(w.title), size = Math.min(...lines.map(l => fit(x, l, SHRI, 218, 930))); x.save(); x.translate(W / 2, 1400); x.rotate(-.055); x.font = SHRI(size);
+  const lines = twoLines(w.title), size = Math.min(...lines.map(l => fit(x, l, SHRI, 184, 930))); x.save(); x.translate(W / 2, 1400); x.rotate(-.055); x.font = SHRI(size);
   lines.forEach((l, i) => { const Y = i * size * .92; for (let k = 26; k > 0; k -= 2) { x.fillStyle = x.strokeStyle = k > 20 ? '#0a0410' : G.edge; x.lineWidth = 14; x.strokeText(l, k * .55, Y + k); } x.strokeStyle = '#12060f'; x.lineWidth = 12; x.strokeText(l, 0, Y); const q = x.createLinearGradient(0, Y - size * .75, 0, Y + size * .1); q.addColorStop(0, '#fffbe0'); q.addColorStop(.45, G.face); q.addColorStop(1, mix(G.face, G.edge, .38)); x.fillStyle = q; x.fillText(l, 0, Y); });
   x.restore();
   let y = 1400 + (lines.length - 1) * size * .92 + 118; x.fillStyle = '#fff'; for (const l of [w.met, w.punch]) { fit(x, l, PLAIN, 46, 940); x.fillText(l, W / 2, y); y += 56; }
   // the review every subject would leave
   x.fillStyle = G.face === '#e0263a' ? '#ffd23a' : G.face; { const q = `★☆☆☆☆  “${w.quote}”  ${d.b}`; fit(x, q, PLAIN, 36, 980); x.fillText(q, W / 2, Math.min(Math.max(y + 22, 1760), 1796)); }
-  x.fillStyle = 'rgba(255,255,255,.86)'; x.font = PLAIN(28); x.fillText('Make yours: hellopitara.netlify.app/picture', W / 2, 1862);
+  x.fillStyle = 'rgba(255,255,255,.86)'; x.font = PLAIN(28); x.fillText(w.yours + 'hellopitara.netlify.app/picture', W / 2, 1862);
   return c;
 };
 

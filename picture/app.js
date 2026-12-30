@@ -1,6 +1,11 @@
 (() => {
 const $ = s => document.querySelector(s), P = window.POSTER, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SECONDS = 60, MAXP = 1400, MAXS = 250;
+// Hindi for phones in India, English elsewhere, unless this person has chosen.
+let lang = 'en'; try { lang = localStorage.getItem('lang') || (/^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'hi' : 'en'); } catch {}
+if (!TEXT[lang]) lang = 'en';
+const T = (key, v = {}) => TEXT[lang][key].replace(/{(\w)}/g, (_, k) => v[k]);
+const put = (id, key, v) => { const e = $(id); e.said = key && [key, v]; e.textContent = key ? T(key, v) : ''; };
 let film = {}, who = 1; // who === 1: a draws b. who === 2: b draws a.
 const show = id => { document.querySelectorAll('main > section, #wait').forEach(s => s.hidden = s.id !== id); scrollTo(0, 0); $(`#${id} h2`)?.focus({ preventScroll: true }); };
 const fonts = Promise.race([Promise.all(['80px Shrikhand', '800 80px Mukta', '600 40px Mukta'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 4000))]).catch(() => {});
@@ -31,32 +36,33 @@ $('#thick').onclick = e => { thick ^= 1; e.target.setAttribute('aria-pressed', !
 $('#undo').onclick = () => { live = null; art.pop(); redraw(pad, pen, art); };
 $('#auto').onclick = () => { wake(); live = null; $('#draw-e').hidden = true; art = P.doodle(1 + Math.floor(Math.random() * 9999)); redraw(pad, pen, art); };
 const other = () => who === 1 ? film.b : film.a;
-const draw = () => { art = []; live = null; left = SECONDS; stop(); clock(); $('#draw-e').hidden = true; $('#draw-t').textContent = `Draw ${other()}`; pad.setAttribute('aria-label', `Paper for drawing ${other()}`); redraw(pad, pen, art); show('draw'); };
+const draw = () => { art = []; live = null; left = SECONDS; stop(); clock(); $('#draw-e').hidden = true; put('#draw-t', 'drawWho', { x: other() }); pad.setAttribute('aria-label', T('drawWho', { x: other() })); redraw(pad, pen, art); show('draw'); };
 const finish = timeUp => {
-  if (P.count(art) < 12) { $('#draw-e').textContent = timeUp ? `Time’s up, but ${other()} has no face yet. Have another minute.` : `Draw a little more of ${other()} first.`; $('#draw-e').hidden = false; if (timeUp) { left = SECONDS; clock(); } return; }
-  stop(); if (who === 1) { film.d1 = art; send(); } else { film.d2 = art; mine.add(sign(film)); replay(film.d1, `This is you, according to ${film.a}`); }
+  if (P.count(art) < 12) { put('#draw-e', timeUp ? 'timeUp' : 'more', { x: other() }); $('#draw-e').hidden = false; if (timeUp) { left = SECONDS; clock(); } return; }
+  stop(); if (who === 1) { film.d1 = art; send(); } else { film.d2 = art; mine.add(sign(film)); replay(film.d1, film.a); }
 };
 $('#done').onclick = () => { wake(); live = null; finish(false); };
 
 // ---- sending the first drawing
 const wa = t => `https://wa.me/?text=${encodeURIComponent(t)}`;
-const copy = async (t, out) => { try { await navigator.clipboard.writeText(t); out.textContent = 'Link copied.'; } catch { out.textContent = t; } };
+const copy = async t => { try { await navigator.clipboard.writeText(t); put('#send-n', 'copied'); } catch { put('#send-n'); $('#send-n').textContent = t; } };
 let link = '';
 const send = async () => {
-  $('#send-t').textContent = `Now ${film.b} has to draw you`; $('#send-p').textContent = `${film.b} sees your drawing only after drawing you back. Then the poster opens.`; $('#send-pass').textContent = `${film.b} is here, pass the phone`; $('#send-n').textContent = 'Making your link...';
+  put('#send-t', 'sendT', film); put('#send-p', 'sendP', film); put('#send-pass', 'pass', film); put('#send-n', 'making');
   $('#send-wa').setAttribute('aria-disabled', true); $('#send-wa').removeAttribute('href'); $('#send-copy').disabled = true; show('send'); mine.add(sign(film)); mine.add('a' + sign(film));
-  link = await LINK.save(film); $('#send-wa').href = wa(`${film.b}, I drew you. Draw me back to see it: ${link}`); $('#send-wa').removeAttribute('aria-disabled'); $('#send-copy').disabled = false; $('#send-n').textContent = '';
+  link = await LINK.save(film); sendHref(); $('#send-wa').removeAttribute('aria-disabled'); $('#send-copy').disabled = false; put('#send-n');
 };
-$('#send-copy').onclick = () => copy(link, $('#send-n'));
+const sendHref = () => { $('#send-wa').href = wa(T('sendMsg', { b: film.b, l: link })); };
+$('#send-copy').onclick = () => copy(link);
 $('#send-pass').onclick = () => call();
 
 // ---- the second player
 let next = () => {}; $('#call-go').onclick = () => { wake(); next(); };
-const call = () => { who = 2; $('#call-t').textContent = `${film.b}, ${film.a} drew you`; $('#call-p').textContent = `Draw ${film.a} back to see it. You get ${SECONDS} seconds, and nobody expects talent.`; $('#call-go').textContent = `Draw ${film.a}`; next = draw; show('call'); };
+const call = () => { who = 2; const v = { ...film, x: film.a, n: SECONDS }; put('#call-t', 'callT', v); put('#call-p', 'callP', v); put('#call-go', 'drawWho', v); next = draw; show('call'); };
 
 // ---- the reveal
 let spin = 0;
-const replay = (d, title) => { $('#replay-t').textContent = title; const c = $('#paper'), x = c.getContext('2d'), n = P.count(d), t0 = performance.now(), T = calm ? 1 : 3600; c.setAttribute('aria-label', title); $('#replay-go').hidden = !calm; show('replay'); cancelAnimationFrame(spin); const f = t => { const k = Math.min(1, Math.max(0, t - t0) / T); redraw(c, x, d, Math.ceil(n * k)); if (k < 1) spin = requestAnimationFrame(f); else $('#replay-go').hidden = false; }; spin = requestAnimationFrame(f); };
+const replay = (d, x0) => { put('#replay-t', 'thisIsYou', { x: x0 }); const c = $('#paper'), x = c.getContext('2d'), n = P.count(d), t0 = performance.now(), ms = calm ? 1 : 3600; c.setAttribute('aria-label', T('thisIsYou', { x: x0 })); $('#replay-go').hidden = !calm; show('replay'); cancelAnimationFrame(spin); const f = t => { const k = Math.min(1, Math.max(0, t - t0) / ms); redraw(c, x, d, Math.ceil(n * k)); if (k < 1) spin = requestAnimationFrame(f); else $('#replay-go').hidden = false; }; spin = requestAnimationFrame(f); };
 $('#replay-go').onclick = () => { wake(); premiere(); };
 let art1080 = null, job = 0;
 const develop = async () => {
@@ -64,27 +70,36 @@ const develop = async () => {
   const btn = $('#film-wa'); btn.setAttribute('aria-disabled', true); btn.removeAttribute('href'); $('#film-share').disabled = $('#film-save').disabled = true;
   const blob = await new Promise(r => art1080.toBlob(r, 'image/jpeg', .9)); if (me !== job) return; file = new File([blob], 'hamari-picture.jpg', { type: 'image/jpeg' }); $('#film-share').disabled = $('#film-save').disabled = false;
   await new Promise(r => setTimeout(r, 700)); if (me !== job) return; // a quick run of title changes makes one link
-  const l = await LINK.save(film); if (me !== job) return; btn.href = wa(`Our film is out: ${w.title}. See it here: ${l}`); btn.removeAttribute('aria-disabled');
+  const l = await LINK.save(film); if (me !== job) return; btn.href = wa(T('filmMsg', { w: w.title, l })); btn.removeAttribute('aria-disabled');
 };
 let file = null;
-const premiere = async () => { await fonts; const A = mine.get().includes('a' + sign(film)) && who === 1; $('#film-wa').textContent = `Send the link to ${A ? film.b : film.a}`; const s = $('.screen'); s.classList.remove('open'); $('#film-n').textContent = ''; show('film'); fanfare(film.g); await new Promise(r => setTimeout(r, 60)); develop(); setTimeout(() => { s.classList.add('open'); $('#film-t').focus({ preventScroll: true }); }, calm ? 0 : 1450); };
-const keep = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $('#film-n').textContent = 'Poster saved to your downloads.'; };
+const premiere = async () => { await fonts; const A = mine.get().includes('a' + sign(film)) && who === 1; put('#film-wa', 'sendTo', { x: A ? film.b : film.a }); const s = $('.screen'); s.classList.remove('open'); put('#film-n'); show('film'); fanfare(film.g); await new Promise(r => setTimeout(r, 60)); develop(); setTimeout(() => { s.classList.add('open'); $('#film-t').focus({ preventScroll: true }); }, calm ? 0 : 1450); };
+const keep = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); put('#film-n', 'saved'); };
 $('#film-save').onclick = keep;
 $('#film-share').onclick = async () => { if (!navigator.canShare?.({ files: [file] })) return keep(); try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== 'AbortError') keep(); } };
 $('#film-title').onclick = () => { film.t = ((film.t || 0) + 1) % 60; develop(); };
 
 // ---- starting
 $('#form').addEventListener('input', () => { $('#form-e').hidden = true; });
-Object.entries(WORDS).filter(([, v]) => v.label).forEach(([k, v], i) => { const l = document.createElement('label'), n = document.createElement('input'), s = document.createElement('span'); n.type = 'radio'; n.name = 'g'; n.value = k; n.checked = !i; s.textContent = v.label; l.append(n, s); $('#genres').append(l); });
+P.GENRES.forEach((k, i) => { const l = document.createElement('label'), n = document.createElement('input'), s = document.createElement('span'); n.type = 'radio'; n.name = 'g'; n.value = k; n.checked = !i; s.dataset.g = k; l.append(n, s); $('#genres').append(l); });
 $('#begin').onclick = () => { wake(); show('cast'); };
-$('#form').addEventListener('submit', e => { e.preventDefault(); wake(); const f = e.target, v = n => f[n].value.trim().replace(/\s+/g, ' '); if (!v('a') || !v('b')) { $('#form-e').hidden = false; (v('a') ? f.b : f.a).focus(); return; } $('#form-e').hidden = true; film = { a: v('a'), b: v('b'), g: f.g.value, h: v('h').replace(/[.!]+$/, ''), t: Math.floor(Math.random() * 6), d1: [], d2: [] }; who = 1; $('#call-t').textContent = `You have ${SECONDS} seconds to draw ${film.b}`; $('#call-p').textContent = `The clock starts when your finger touches the paper. ${film.b} won’t see it until they draw you.`; $('#call-go').textContent = 'I’m ready'; next = draw; show('call'); });
+$('#form').addEventListener('submit', e => { e.preventDefault(); wake(); const f = e.target, v = n => f[n].value.trim().replace(/\s+/g, ' '); if (!v('a') || !v('b')) { $('#form-e').hidden = false; (v('a') ? f.b : f.a).focus(); return; } $('#form-e').hidden = true; film = { a: v('a'), b: v('b'), g: f.g.value, h: v('h').replace(/[.!]+$/, ''), l: lang, t: Math.floor(Math.random() * 6), d1: [], d2: [] }; who = 1; const w = { ...film, n: SECONDS }; put('#call-t', 'readyT', w); put('#call-p', 'readyP', w); put('#call-go', 'ready'); next = draw; show('call'); });
+const sample = async () => { await fonts; const s = P.paint({ a: 'Kabir', b: 'Meera', l: lang, g: 'romance', h: lang === 'hi' ? 'library mein' : 'in a library', t: 0, d1: P.doodle(4), d2: P.doodle(3) }), c = $('#sample'); c.width = 720; c.height = 1280; c.getContext('2d').drawImage(s, 0, 0, 720, 1280); };
+const speak = () => {
+  document.documentElement.lang = lang === 'hi' ? 'hi-Latn' : 'en'; document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', b.value === lang));
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); }); document.querySelectorAll('[data-g]').forEach(e => { e.textContent = WORDS[lang][e.dataset.g].label; });
+  document.querySelectorAll('[id]').forEach(e => { if (e.said) e.textContent = T(...e.said); }); $('#h').placeholder = T('whereEg');
+};
+// Choosing a language also changes the poster on screen.
+document.querySelectorAll('#lang button').forEach(b => b.onclick = () => { if (b.value === lang) return; lang = b.value; try { localStorage.setItem('lang', lang); } catch {} speak(); if (!$('#start').hidden) sample(); if (!$('#send').hidden) { film.l = lang; send(); } if (!$('#film').hidden) { film.l = lang; develop(); } });
+speak();
 const open = async () => {
   const h = location.hash.slice(1);
-  if (!h) { show('start'); await fonts; const s = P.paint({ a: 'Kabir', b: 'Meera', g: 'romance', h: 'in a library', t: 0, d1: P.doodle(4), d2: P.doodle(3) }), c = $('#sample'); c.width = 720; c.height = 1280; c.getContext('2d').drawImage(s, 0, 0, 720, 1280); return; }
+  if (!h) { show('start'); sample(); return; }
   show('wait');
-  try { film = await LINK.load(h); } catch (e) { const off = e.message === 'offline'; $('#lost-t').textContent = off ? 'The drawing didn’t load' : 'This link doesn’t open a drawing'; $('#lost-p').textContent = off ? 'Check your internet and try again.' : 'Part of the link may be missing. Ask for it again, or start your own.'; $('#lost-try').hidden = !off; $('#lost-new').hidden = off; show('lost'); return; }
+  try { film = await LINK.load(h); } catch (e) { const off = e.message === 'offline'; put('#lost-t', off ? 'offT' : 'goneT'); put('#lost-p', off ? 'offP' : 'goneP'); $('#lost-try').hidden = !off; $('#lost-new').hidden = off; show('lost'); return; }
   const a = mine.get().includes('a' + sign(film));
-  if (film.d2.length) { who = 1; if (a) replay(film.d2, `This is you, according to ${film.b}`); else { $('#call-t').textContent = `${film.a} and ${film.b} made a film`; $('#call-p').textContent = 'They drew each other in 60 seconds. This is the poster.'; $('#call-go').textContent = 'Open the curtain'; next = premiere; show('call'); } }
+  if (film.d2.length) { who = 1; if (a) replay(film.d2, film.b); else { const w = { ...film, n: SECONDS }; put('#call-t', 'guestT', w); put('#call-p', 'guestP', w); put('#call-go', 'curtain'); next = premiere; show('call'); } }
   else if (a) { who = 1; send(); } else call();
 };
 $('#lost-try').onclick = open; addEventListener('hashchange', () => location.reload());

@@ -18,6 +18,7 @@ Two people draw each other in 60 seconds. Nobody sees their portrait until they 
 
 ![Hamari Picture](picture/share.jpg)
 
+- Play it in English or Hindi. The film titles and jokes change too.
 - The poster is painted on a canvas in the browser: the drawings are cut out, lit and placed in a romance, action, horror or family drama.
 - Drawings are encrypted on the phone before they are saved. The key stays in the link after the `#`, so the server can't open them.
 - If the server is down, the whole drawing travels inside a longer link instead.

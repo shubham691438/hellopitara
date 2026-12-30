@@ -14,31 +14,32 @@
 <link rel="icon" href="../icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;600;800&family=Shrikhand&display=swap">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main>
+  <div id="lang" role="group" aria-label="Language"><button lang="en" value="en">English</button><button lang="hi-Latn" value="hi">Hindi</button></div>
   <section id="start" hidden>
     <div class="hoarding"><canvas id="sample" role="img" aria-label="A film poster made from two finger drawings"></canvas></div>
     <div class="side">
       <h1>Hamari Picture</h1>
-      <p class="lead">Draw each other badly. Get your own film poster.</p>
-      <button class="go" id="begin">Start drawing</button>
+      <p class="lead" data-t="lead">Draw each other badly. Get your own film poster.</p>
+      <button class="go" id="begin" data-t="begin">Start drawing</button>
       <p class="by"><a href="../">Hello Pitara</a></p>
     </div>
   </section>
 
   <section id="cast" hidden>
-    <h2 tabindex="-1">Who is in this film?</h2>
+    <h2 tabindex="-1" data-t="cast">Who is in this film?</h2>
     <form id="form" novalidate>
       <div class="two">
-        <p><label for="a">Your name</label><input id="a" name="a" maxlength="14" autocomplete="given-name" required></p>
-        <p><label for="b">Their name</label><input id="b" name="b" maxlength="14" autocomplete="off" required></p>
+        <p><label for="a" data-t="yourName">Your name</label><input id="a" name="a" maxlength="14" autocomplete="given-name" required></p>
+        <p><label for="b" data-t="theirName">Their name</label><input id="b" name="b" maxlength="14" autocomplete="off" required></p>
       </div>
-      <fieldset><legend>What kind of film?</legend><div id="genres"></div></fieldset>
-      <p><label for="h">Where did you meet? (optional)</label><input id="h" name="h" maxlength="34" autocomplete="off" placeholder="in the hostel mess"></p>
-      <p class="err" id="form-e" role="alert" hidden>Write both names to continue.</p>
-      <button class="go">Next: draw them</button>
+      <fieldset><legend data-t="kind">What kind of film?</legend><div id="genres"></div></fieldset>
+      <p><label for="h" data-t="where">Where did you meet? (optional)</label><input id="h" name="h" maxlength="34" autocomplete="off" placeholder="in the hostel mess"></p>
+      <p class="err" id="form-e" role="alert" hidden data-t="needNames">Write both names to continue.</p>
+      <button class="go" data-t="toDraw">Next: draw them</button>
     </form>
   </section>
 
@@ -51,16 +52,16 @@
   <section id="draw" hidden>
     <div class="top"><h2 tabindex="-1" id="draw-t"></h2><output id="clock" aria-label="Seconds left">60</output></div>
     <canvas id="pad" width="800" height="1000" role="img" aria-label="Drawing paper"></canvas>
-    <div class="tools"><div id="inks" role="group" aria-label="Colour"></div><div class="row"><button id="thick" aria-pressed="false">Thick</button><button id="undo">Undo</button><button id="auto">Draw for me</button></div></div>
+    <div class="tools"><div id="inks" role="group" aria-label="Colour"></div><div class="row"><button id="thick" aria-pressed="false" data-t="thick">Thick</button><button id="undo" data-t="undo">Undo</button><button id="auto" data-t="auto">Draw for me</button></div></div>
     <p class="err" id="draw-e" role="alert" hidden></p>
-    <button class="go" id="done">I’m done</button>
+    <button class="go" id="done" data-t="done">I’m done</button>
   </section>
 
   <section id="send" hidden>
     <h2 tabindex="-1" id="send-t"></h2>
     <p class="lead" id="send-p"></p>
-    <a class="go" id="send-wa" target="_blank" rel="noopener">Send on WhatsApp</a>
-    <button class="soft" id="send-copy">Copy link</button>
+    <a class="go" id="send-wa" target="_blank" rel="noopener" data-t="sendWa">Send on WhatsApp</a>
+    <button class="soft" id="send-copy" data-t="copy">Copy link</button>
     <button class="soft" id="send-pass"></button>
     <p class="note" id="send-n" role="status"></p>
   </section>
@@ -68,31 +69,31 @@
   <section id="replay" hidden>
     <h2 tabindex="-1" id="replay-t"></h2>
     <canvas id="paper" width="800" height="1000" role="img"></canvas>
-    <button class="go" id="replay-go">See the poster</button>
+    <button class="go" id="replay-go" data-t="see">See the poster</button>
   </section>
 
   <section id="film" hidden>
     <div class="screen"><canvas id="poster" role="img"></canvas><i class="cur l"></i><i class="cur r"></i></div>
     <div class="side">
       <h2 tabindex="-1" id="film-t"></h2>
-      <button class="go" id="film-share">Share the poster</button>
+      <button class="go" id="film-share" data-t="share">Share the poster</button>
       <a class="go second" id="film-wa" target="_blank" rel="noopener"></a>
-      <div class="row"><button class="soft" id="film-title">Change the title</button><button class="soft" id="film-save">Save image</button></div>
+      <div class="row"><button class="soft" id="film-title" data-t="retitle">Change the title</button><button class="soft" id="film-save" data-t="save">Save image</button></div>
       <p class="note" id="film-n" role="status"></p>
-      <p><a href="./" id="again">Make one with someone else</a></p>
-      <p class="offer">Want a gift made only for them, with your photos and voice? <a href="../?gift=other#order">Order a custom gift</a></p>
+      <p><a href="./" id="again" data-t="again">Make one with someone else</a></p>
+      <p class="offer"><span data-t="offer">Want a gift made only for them, with your photos and voice?</span> <a href="../?gift=other#order" data-t="order">Order a custom gift</a></p>
     </div>
   </section>
 
   <section id="lost" hidden>
     <h2 tabindex="-1" id="lost-t">This link doesn’t open a drawing</h2>
     <p class="lead" id="lost-p"></p>
-    <button class="go" id="lost-try" hidden>Try again</button>
-    <a class="go" href="./" id="lost-new">Start a new film</a>
+    <button class="go" id="lost-try" hidden data-t="retry">Try again</button>
+    <a class="go" href="./" id="lost-new" data-t="fresh">Start a new film</a>
   </section>
-  <p id="wait" class="lead" hidden>Opening the drawing...</p>
+  <p id="wait" class="lead" hidden data-t="wait">Opening the drawing...</p>
 </main>
 <noscript><p class="lead">Turn on JavaScript to draw.</p></noscript>
-<script src="words.js?v=1"></script><script src="poster.js?v=1"></script><script src="link.js?v=1"></script><script src="app.js?v=1"></script>
+<script src="words.js?v=2"></script><script src="poster.js?v=2"></script><script src="link.js?v=2"></script><script src="app.js?v=2"></script>
 </body>
 </html>
