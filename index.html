@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=9">
+<link rel="stylesheet" href="home.css?v=10">
 </head>
 <body>
 <header class="hero">
@@ -18,9 +18,9 @@
     <h1>Give them a gift they play</h1>
     <p>A small game made from your photos, your voice and the jokes only you two get. It opens from a link on their phone.</p>
     <a class="btn" href="#order">Order a gift</a>
-    <a class="plain" href="picture/">Draw someone for free</a>
+    <span class="free"><a class="plain" href="ninja/">Find your ninja name for free</a><a class="plain" href="picture/">Draw someone for free</a></span>
   </div>
-  <svg class="trunk" viewBox="60 40 520 560" role="group" aria-label="An open trunk with three gifts inside">
+  <svg class="trunk" viewBox="44 34 552 566" role="group" aria-label="An open trunk with four gifts inside">
     <defs>
       <radialGradient id="glow"><stop offset="0" stop-color="#ffe27a"/><stop offset=".45" stop-color="#ffc914" stop-opacity=".55"/><stop offset="1" stop-color="#ffc914" stop-opacity="0"/></radialGradient>
       <radialGradient id="torch"><stop offset="0" stop-color="#ffd9a8"/><stop offset=".6" stop-color="#ffc58f" stop-opacity=".75"/><stop offset="1" stop-color="#ffc58f" stop-opacity="0"/></radialGradient>
@@ -30,19 +30,23 @@
     <circle class="glow" cx="320" cy="330" r="270" fill="url(#glow)"/>
     <g class="lid-in"><path d="M116 392 150 262q170-66 340 0l34 130z" fill="#a62a22"/><path d="M146 392 172 284q148-50 296 0l26 108z" fill="#e0a010"/></g>
     <g clip-path="url(#mouth)">
-      <a class="item one" href="love/" aria-label="Play the love story sample"><g transform="translate(84 158) rotate(-13)">
+      <a class="item one" href="love/" aria-label="Play the love story sample"><g transform="translate(50 180) rotate(-17)">
         <rect width="178" height="236" rx="12" fill="#f3d9c4"/><path d="M0 172h178" stroke="#8a5c40" stroke-width="2.5" stroke-dasharray="7 6"/>
-        <text x="16" y="28" class="s" fill="#6d3f28">One way</text><text x="16" y="74" class="k" font-size="44" fill="#17140f">Meera</text>
-        <text x="16" y="100" class="s" fill="#17140f">Five stops.</text><text x="16" y="119" class="s" fill="#17140f">One is a secret.</text>
-        <g transform="translate(18 131) rotate(-4)"><rect width="92" height="28" rx="5" fill="none" stroke="#b3261e" stroke-width="2.5"/><text x="46" y="20" text-anchor="middle" class="k" font-size="18" fill="#b3261e">From Kabir</text></g>
-        <text x="54" y="203" text-anchor="middle" class="k" font-size="22" fill="#1d4a86">Play it</text></g></a>
-      <a class="item two" href="birthday/" aria-label="Play the birthday sample"><g transform="translate(396 118) rotate(12)">
+        <text x="16" y="28" class="s" fill="#6d3f28">One way</text><text x="16" y="74" class="k" font-size="36" fill="#17140f">Meera</text>
+        <text x="16" y="100" class="s" fill="#17140f">Five stops.</text><text x="16" y="119" class="s" fill="#17140f">One secret.</text>
+        <g transform="translate(12 133) rotate(-4) scale(.84)"><rect width="92" height="28" rx="5" fill="none" stroke="#b3261e" stroke-width="2.5"/><text x="46" y="20" text-anchor="middle" class="k" font-size="18" fill="#b3261e">From Kabir</text></g>
+        <text x="42" y="203" text-anchor="middle" class="k" font-size="22" fill="#1d4a86">Play it</text></g></a>
+      <a class="item two" href="birthday/" aria-label="Play the birthday sample"><g transform="translate(432 132) rotate(16)">
         <g clip-path="url(#night)"><rect width="172" height="230" fill="#23103a"/><circle cx="60" cy="78" r="66" fill="url(#torch)"/><path d="M14 112q0-22 22-22h100q22 0 22 22v40H14z" fill="#0f5c43"/><path d="M14 112q0-22 22-22h52v62H14z" fill="#17a673"/></g>
         <g fill="#fffdf6"><circle cx="78" cy="80" r="6"/><circle cx="92" cy="80" r="6"/><circle cx="118" cy="82" r="6"/><circle cx="132" cy="82" r="6"/></g><g fill="#17140f"><circle cx="76" cy="81" r="3"/><circle cx="90" cy="81" r="3"/><circle cx="116" cy="83" r="3"/><circle cx="130" cy="83" r="3"/></g>
-        <text x="16" y="34" class="k" font-size="25" fill="#fff1e0">Lights out, Riya</text><text x="86" y="182" text-anchor="middle" class="k" font-size="22" fill="#ffd23f">Play it</text></g></a>
-      <a class="item three" href="picture/" aria-label="Play Hamari Picture for free"><g transform="translate(240 62) rotate(-1)">
+        <text x="160" y="34" text-anchor="end" class="k" font-size="25" fill="#fff1e0">Lights out</text><text x="112" y="182" text-anchor="middle" class="k" font-size="22" fill="#ffd23f">Play it</text></g></a>
+      <a class="item three" href="picture/" aria-label="Play Hamari Picture for free"><g transform="translate(166 82) rotate(-5)">
         <rect x="-6" y="-6" width="168" height="289" fill="#3b0719"/><image href="img/picture.jpg" width="156" height="277"/>
         <g transform="translate(16 262) rotate(-4)"><rect width="124" height="42" rx="8" fill="#ffc914"/><text x="62" y="30" text-anchor="middle" class="k" font-size="26" fill="#17140f">Play free</text></g></g></a>
+      <a class="item four" href="ninja/" aria-label="Play The Secret Scroll for free"><g transform="translate(322 66) rotate(5)">
+        <rect x="-6" y="-6" width="168" height="272" rx="6" fill="#17120f"/><rect width="156" height="260" fill="#ff6b1c"/><circle cx="78" cy="134" r="66" fill="#ffe08a"/>
+        <text x="78" y="36" text-anchor="middle" class="k" font-size="31" fill="#17120f">Secret Scroll</text><g transform="translate(78 146) scale(.92)"><g><path d="M-1 44V74" fill="none" stroke="#17120f" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path d="M-25 -6L-27 -78M26 -2L29 -68M-24 -6Q0 -16 26 -4L23 34Q14 46 0 46Q-14 46 -22 36Z" fill="none" stroke="#17120f" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8 -14V2M9 -14V2" fill="none" stroke="#17120f" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 44V74" fill="none" stroke="#fff3d6" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="M-24 -6Q0 -16 26 -4L23 34Q14 46 0 46Q-14 46 -22 36Z" fill="#fff3d6" stroke="#fff3d6" stroke-width="15" stroke-linejoin="round"/><path d="M-25 -6L-27 -78M26 -2L29 -68" fill="none" stroke="#fff3d6" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8 -14V2M9 -14V2" fill="none" stroke="#17120f" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8 -14V2M9 -14V2" fill="none" stroke="#fff3d6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M-22 24L-6 -4" fill="none" stroke="#17120f" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M-22 24L-6 -4" fill="none" stroke="#fff3d6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M-15 62H14" fill="none" stroke="#ff6b1c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        <g transform="translate(16 224) rotate(4)"><rect width="124" height="42" rx="8" fill="#ffc914"/><text x="62" y="30" text-anchor="middle" class="k" font-size="26" fill="#17140f">Play free</text></g></g></a>
     </g>
     <g><path d="M104 392h432v150q0 26-26 26H130q-26 0-26-26z" fill="#c7352e"/><path d="M160 392h26v176h-26zM454 392h26v176h-26zM104 468h432v20H104z" fill="#ffc914"/><rect x="88" y="380" width="464" height="50" rx="16" fill="#e2574b"/></g>
     <g class="lid"><path d="M104 392 118 316q202-58 404 0l14 76z" fill="#c7352e"/><path d="M160 392v-87l26-6v93zM454 392v-93l26 6v87z" fill="#ffc914"/><rect x="88" y="378" width="464" height="26" rx="12" fill="#e2574b"/></g>
@@ -52,6 +56,15 @@
 
 <main>
 <div id="gifts">
+  <section class="gift ninja">
+    <img src="img/ninja.jpg" width="600" height="1067" alt="The ninja gift on a phone: an angry alarm clock over the rooftops, and a card asking for the fox hand sign" loading="lazy">
+    <div><h2>A scroll that opens with hand signs</h2>
+      <p>They make three real hand signs at the camera. The scroll gives them a ninja name and a special move, then they fight the thing they fear most: the Monday alarm. The last scroll is from you.</p>
+      <p>For the friend who runs like a ninja in corridors.</p>
+      <p><b>Customised to what you need:</b> their special move, their boss, your photos and your message.</p>
+      <p class="cost">₹99 each for the first 10 orders</p>
+      <a class="btn" href="ninja/">Find your ninja name, it’s free</a><a class="plain" href="#order" data-pick="ninja">Order this one</a></div>
+  </section>
   <section class="gift film">
     <img src="img/picture.jpg" width="600" height="1067" alt="A painted film poster called Pyaar Mein Low Battery, starring two finger drawings of Kabir and Meera" loading="lazy">
     <div><h2>Draw each other, become a film poster</h2>
@@ -76,15 +89,6 @@
       <p><b>Customised to what you need:</b> their name, your photos, the notes, the gifts and your voices.</p>
       <p class="cost">₹99 each for the first 10 orders</p>
       <a class="btn" href="birthday/">Play the birthday</a><a class="plain" href="#order" data-pick="birthday">Order this one</a></div>
-  </section>
-  <section class="gift ninja">
-    <img src="img/ninja.jpg" width="600" height="1067" alt="The ninja gift on a phone: an angry alarm clock over the rooftops, and a card asking for the fox hand sign" loading="lazy">
-    <div><h2>A scroll that opens with hand signs</h2>
-      <p>They make three real hand signs at the camera. The scroll gives them a ninja name and a special move, then they fight the thing they fear most: the Monday alarm. The last scroll is from you.</p>
-      <p>For the friend who runs like a ninja in corridors.</p>
-      <p><b>Customised to what you need:</b> their special move, their boss, your photos and your message.</p>
-      <p class="cost">₹99 each for the first 10 orders</p>
-      <a class="btn" href="ninja/">Find your ninja name, it’s free</a><a class="plain" href="#order" data-pick="ninja">Order this one</a></div>
   </section>
 </div>
 
