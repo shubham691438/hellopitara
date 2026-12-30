@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=1">
+<link rel="stylesheet" href="home.css?v=4">
 </head>
 <body>
 <header class="hero">
@@ -54,6 +54,7 @@
     <div><h2>One ticket, five memories</h2>
       <p>They tear a ticket and ride a train through your story. Each stop is a small game that opens a memory. The last stop is your voice.</p>
       <p>For anniversaries, long distance, or saying it at last.</p>
+      <p><b>Customised to what you need:</b> your names, places, photos, games and voice.</p>
       <a class="btn" href="love/">Play the love story</a><a class="plain" href="#order" data-pick="love">Order this one</a></div>
   </section>
   <section class="gift night">
@@ -61,6 +62,7 @@
     <div><h2>A birthday that starts with a power cut</h2>
       <p>They search a dark room by torchlight for what their friends hid: old photos, notes, inside jokes. At midnight the lights come back, and they can blow out the candles through the phone.</p>
       <p>For a best friend, a sibling, or the whole gang to send together.</p>
+      <p><b>Customised to what you need:</b> their name, your photos, the notes, the gifts and your voices.</p>
       <a class="btn" href="birthday/">Play the birthday</a><a class="plain" href="#order" data-pick="birthday">Order this one</a></div>
   </section>
 </div>
@@ -70,13 +72,15 @@
     <h2>Order a gift</h2>
     <p class="price"><b>₹99</b> each for the first 10 orders</p>
     <ol>
-      <li><b>You send this form.</b> It opens as a message, so you can read it before it goes.</li>
+      <li><b>You send this form.</b> It reaches me by email, and WhatsApp opens with your order so we can chat.</li>
       <li><b>I reply with a date.</b> Then you share the photos and voice notes, and pay by UPI.</li>
       <li><b>You get a link.</b> Play it first, ask for changes, then send it to them.</li>
     </ol>
     <p>Your gift gets its own link that isn’t listed anywhere, and your photos never appear in a sample. Ask me to delete it and I will.</p>
   </div>
-  <form id="form" novalidate>
+  <form id="form" name="order" method="POST" data-netlify="true" netlify-honeypot="website" novalidate>
+    <input type="hidden" name="subject" value="New gift order">
+    <p class="made">Every gift is customised for you, based on what you need.</p>
     <fieldset><legend>Which gift?</legend><div class="picks">
       <label><input type="radio" name="gift" value="love" checked><span>Love story</span></label>
       <label><input type="radio" name="gift" value="birthday"><span>Birthday</span></label>
@@ -84,14 +88,16 @@
     <div class="two"><p><label for="to">Who is it for?</label><input id="to" name="to" autocomplete="off" maxlength="60" required aria-describedby="to-e"><small id="to-e" class="err" hidden>Write their name.</small></p>
     <p><label for="from">Who is it from?</label><input id="from" name="from" autocomplete="given-name" maxlength="60" required aria-describedby="from-e"><small id="from-e" class="err" hidden>Write your name.</small></p></div>
     <p><label for="when">When do you need it?</label><input id="when" name="when" type="date" required aria-describedby="when-e"><small id="when-e" class="err" hidden>Pick a date from today onwards.</small></p>
+    <p><label for="contact">Your WhatsApp number or email</label><input id="contact" name="contact" autocomplete="tel" maxlength="100" required aria-describedby="contact-e"><small id="contact-e" class="err" hidden>Write a phone number or email I can reply to.</small></p>
     <p><label for="story">Two or three memories or inside jokes <i>(optional)</i></label><textarea id="story" name="story" rows="4" maxlength="800" placeholder="We ran out of petrol near Puri and she pushed the scooter"></textarea></p>
-    <div class="send"><button class="btn" type="submit" data-by="whatsapp">Order on WhatsApp</button><button class="btn" type="submit" data-by="email">Order by email</button></div>
+    <p><label for="custom">What would you like customised? <i>(optional)</i></label><textarea id="custom" name="custom" rows="3" maxlength="500" placeholder="Make it in Hindi, put our dog in it, end the trip in Goa"></textarea></p>
+    <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <div class="send"><button class="btn" type="submit" id="go">Order this gift</button></div>
     <p class="after" id="after" role="status" hidden></p>
-    <button class="plain" type="button" id="copy">Copy my order instead</button>
   </form>
 </section>
 </main>
 <footer><p>Hello Pitara, made in Bangalore.</p><p><a href="mailto:shubhamsingh.builds@gmail.com">shubhamsingh.builds@gmail.com</a></p><p>The people, photos and voices in the samples are made up, and the voices are AI. In yours, they hear you.</p></footer>
-<script src="home.js?v=1"></script>
+<script src="home.js?v=4"></script>
 </body>
 </html>

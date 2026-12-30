@@ -1,6 +1,6 @@
 (() => {
-// Where orders go. Number with country code, digits only, for example 919876543210. Leave empty to hide the WhatsApp button.
-const WHATSAPP = '';
+// Where orders go. Number with country code, digits only.
+const WHATSAPP = '916204111709';
 const EMAIL = 'shubhamsingh.builds@gmail.com';
 
 const $ = s => document.querySelector(s), form = $('#form'), after = $('#after');
@@ -17,27 +17,35 @@ if (location.hash === '#order') addEventListener('load', async () => {
 
 const d = new Date(), today = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 form.when.min = today;
-if (!WHATSAPP) form.querySelector('[data-by=whatsapp]').hidden = true;
 
-const good = f => f.value.trim() && (f !== form.when || f.value >= today);
+const reachable = v => /^\S+@\S+\.\S+$/.test(v) || (/^[+\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 10);
+const good = f => f.value.trim() && (f !== form.when || f.value >= today) && (f !== form.contact || reachable(f.value.trim()));
 const mark = f => { const ok = !!good(f); f.setAttribute('aria-invalid', !ok); $(`#${f.id}-e`).hidden = ok; return ok; };
-const need = [form.to, form.from, form.when];
+const need = [form.to, form.from, form.when, form.contact];
 need.forEach(f => f.addEventListener('input', () => f.getAttribute('aria-invalid') === 'true' && mark(f)));
 const check = () => { const bad = need.filter(f => !mark(f)); if (bad[0]) { bad[0].focus({ preventScroll: true }); bad[0].scrollIntoView({ block: 'center' }); } return !bad.length; };
 const text = () => {
-  const date = new Date(form.when.value + 'T12:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }), s = form.story.value.trim();
-  return `Hi, I'd like to order a gift from Hello Pitara.\n\nGift: ${names[form.gift.value]}\nFor: ${form.to.value.trim()}\nFrom: ${form.from.value.trim()}\nNeeded by: ${date}${s ? `\n\nMemories:\n${s}` : ''}`;
+  const date = new Date(form.when.value + 'T12:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }), s = form.story.value.trim(), c = form.custom.value.trim();
+  return `Hi, I'd like to order a gift from Hello Pitara.\n\nGift: ${names[form.gift.value]}\nFor: ${form.to.value.trim()}\nFrom: ${form.from.value.trim()}\nNeeded by: ${date}\nReply to: ${form.contact.value.trim()}${s ? `\n\nMemories:\n${s}` : ''}${c ? `\n\nCustomise:\n${c}` : ''}`;
 };
-const say = t => { after.textContent = t; after.hidden = false; };
+const say = (t, link) => { after.textContent = t; if (link) { const a = document.createElement('a'); a.href = link; a.textContent = `email it to ${EMAIL}`; after.append(' You can also ', a, '.'); } after.hidden = false; };
 
-form.addEventListener('submit', e => {
+// One press does both: the order is emailed through Netlify Forms, and WhatsApp opens with the same order written out.
+let sent = '';
+const email = async order => {
+  if (order === sent) return true;
+  form.subject.value = `Gift order for ${form.to.value.trim()}`;
+  const body = new URLSearchParams(new FormData(form)); body.set('form-name', 'order');
+  try { const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body, keepalive: true }); if (r.ok) sent = order; return r.ok; } catch { return false; }
+};
+form.addEventListener('submit', async e => {
   e.preventDefault(); if (!check()) return;
-  const m = encodeURIComponent(text());
-  if (WHATSAPP && e.submitter?.dataset.by !== 'email') { window.open(`https://wa.me/${WHATSAPP}?text=${m}`, '_blank', 'noopener'); say('Your order is ready in WhatsApp. Press send there to finish.'); }
-  else { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Gift order for ' + form.to.value.trim())}&body=${m.replace(/%0A/g, '%0D%0A')}`; say(`Your order is ready in your email app. Press send there to finish. Nothing opened? Copy your order and email it to ${EMAIL}.`); }
-});
-$('#copy').addEventListener('click', async () => {
-  if (!check()) return;
-  try { await navigator.clipboard.writeText(text()); say(`Copied. Paste it in an email to ${EMAIL}.`); } catch { say(`Your browser blocked copying. Email the details to ${EMAIL}.`); }
+  const order = text(), go = $('#go'), m = encodeURIComponent(order);
+  go.disabled = true; say('Sending your order...');
+  const mailed = email(order);
+  window.open(`https://wa.me/${WHATSAPP}?text=${m}`, '_blank', 'noopener');
+  if (await mailed) say('Your order is in. WhatsApp has the same order ready, so press send there too and we can chat.');
+  else say('Press send in WhatsApp to place your order. The email copy didn’t go through.', `mailto:${EMAIL}?subject=${encodeURIComponent(form.subject.value)}&body=${m.replace(/%0A/g, '%0D%0A')}`);
+  go.disabled = false;
 });
 })();

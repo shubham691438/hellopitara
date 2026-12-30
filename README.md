@@ -43,7 +43,7 @@ The power goes at 11:58 on the night before your birthday. Pick up the torch, fi
 - Plain HTML, CSS and JavaScript. No framework and no build step.
 - The view from the train window is drawn live on a canvas.
 - Names, places, memories and games for each gift live in one file per gift, `gift.js`.
-- The order form opens a ready-written WhatsApp message or email. Nothing is stored on a server.
+- The order form emails the order through Netlify Forms and opens WhatsApp with the same order written out.
 - Works with touch, mouse and keyboard, and respects reduced motion.
 
 ## Run it
