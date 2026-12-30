@@ -24,7 +24,7 @@ en: {
       family: { punch: ['Forty relatives got involved.', 'The food went cold.', 'The neighbours know everything.'], titles: ['Put The Phone Down', 'When I Was Your Age', 'What Will People Say', 'We Need To Talk', 'Who Is At Home', 'Eat Before You Go'] } }
   },
   notCouple: { 5: 'Seven Missed Calls' },
-  met: { couple: 'They met {h}.', friends: 'They met {h}.', siblings: 'Still fighting about {h}.', parents: '“{h}”' }, pair: '{a} and {b}.', yours: 'Make yours: '
+  met: { couple: 'They met {h}.', friends: 'They met {h}.', siblings: 'Still fighting about {h}.', parents: '“{h}”' }, pair: '{a} and {b}.', yours: 'Who would you draw?  '
 },
 hi: {
   romance: { punch: ['Baat ek message mein ho sakti thi.', 'Koi ek hamesha late aata hai.', 'Tab se neend gayab hai.'],
@@ -48,7 +48,7 @@ hi: {
       family: { punch: ['Chaalis rishtedaar beech mein aa gaye.', 'Khaana thanda ho gaya.', 'Padosiyon ko sab pata hai.'], titles: ['Phone Rakho Beta', 'Hamare Zamane Mein', 'Log Kya Kahenge', 'Baat Karni Hai', 'Ghar Pe Kaun Hai', 'Khaana Kha Ke Jaana'] } }
   },
   notCouple: { 5: 'Saat Missed Call' },
-  met: { couple: 'Pehli mulaqat: {h}.', friends: 'Pehli mulaqat: {h}.', siblings: 'Jhagda jaari hai: {h}.', parents: '“{h}”' }, pair: '{a} aur {b}.', yours: 'Apna banao: '
+  met: { couple: 'Pehli mulaqat: {h}.', friends: 'Pehli mulaqat: {h}.', siblings: 'Jhagda jaari hai: {h}.', parents: '“{h}”' }, pair: '{a} aur {b}.', yours: 'Tum kisko draw karoge?  '
 }
 };
 window.TEXT = {
@@ -59,7 +59,7 @@ en: {
   drawWho: 'Draw {x}', thick: 'Thick', undo: 'Undo', auto: 'Draw for me', done: 'I’m done', more: 'Draw a little more of {x} first.', timeUp: 'Time’s up, but {x} has no face yet. Have another minute.',
   sendT: 'Now {b} has to draw you', sendP: '{b} sees your drawing only after drawing you back. Then the poster opens.', sendWa: 'Send on WhatsApp', copy: 'Copy link', pass: '{b} is here, pass the phone', making: 'Making your link...', copied: 'Link copied.', sendMsg: '{b}, I drew you. Draw me back to see it: {l}',
   callT: '{b}, {a} drew you', callP: 'Draw {a} back to see it. You get {n} seconds, and nobody expects talent.',
-  thisIsYou: 'This is you, according to {x}', see: 'See the poster', share: 'Share the poster', sendTo: 'Send the link to {x}', retitle: 'Change the title', save: 'Save image', saved: 'Poster saved to your downloads.', again: 'Make one with someone else', filmMsg: 'Our film is out: {w}. See it here: {l}',
+  thisIsYou: 'This is you, according to {x}', see: 'See the poster', sendTo: 'Send to {x}', shareFilm: 'Share this film', story: 'Add to my Story', storyTip: 'This copies the game link. In Instagram, tap Stickers, then Link, and paste it.', storyDone: 'Game link copied.', storySaved: 'Poster saved and game link copied.', copyFilm: 'Copy film link', retitle: 'Change the title', save: 'Save image', saved: 'Poster saved to your downloads.', again: 'Draw someone else', own: 'Make your own film', guestMsg: '{a} and {b} made a film: {w}. See it here: {l}', filmMsg: 'Our film is out: {w}. See it here: {l}',
   offer: 'Want a gift made only for them, with your photos and voice?', order: 'Order a custom gift',
   guestT: '{a} and {b} made a film', guestP: 'They drew each other in {n} seconds. This is the poster.', curtain: 'Open the curtain',
   offT: 'The drawing didn’t load', offP: 'Check your internet and try again.', goneT: 'This link doesn’t open a drawing', goneP: 'Part of the link may be missing. Ask for it again, or start your own.', retry: 'Try again', fresh: 'Start a new film', wait: 'Opening the drawing...'
@@ -73,5 +73,5 @@ window.TEXT.hi = { ...window.TEXT.en,
   more: 'Itna sa? {x} ko thoda aur draw karo.', timeUp: 'Time khatam, par {x} ka chehra abhi bana nahi. Ek minute aur lo.',
   sendT: 'Ab {b} ki baari', sendMsg: '{b}, maine tumhe draw kiya hai 😂 Dekhna hai to pehle mujhe draw karo: {l}',
   callT: '{b}, {a} ne tumhe draw kiya', callP: 'Dekhna hai to pehle {a} ko draw karo. {n} seconds hain, aur talent ki zaroorat nahi.',
-  thisIsYou: '{x} ke hisaab se tum aise ho', guestT: '{a} aur {b} ki film aa gayi', filmMsg: 'Hamari film aa gayi: {w}. Yahan dekho: {l}'
+  thisIsYou: '{x} ke hisaab se tum aise ho', guestT: '{a} aur {b} ki film aa gayi', filmMsg: 'Hamari film aa gayi: {w}. Yahan dekho: {l}', guestMsg: '{a} aur {b} ki film: {w}. Yahan dekho: {l}'
 };

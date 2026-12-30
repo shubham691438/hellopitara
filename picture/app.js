@@ -45,7 +45,7 @@ $('#done').onclick = () => { wake(); live = null; finish(false); };
 
 // ---- sending the first drawing
 const wa = t => `https://wa.me/?text=${encodeURIComponent(t)}`;
-const copy = async t => { try { await navigator.clipboard.writeText(t); put('#send-n', 'copied'); } catch { put('#send-n'); $('#send-n').textContent = t; } };
+const copy = async (t, n) => { try { await navigator.clipboard.writeText(t); put(n, 'copied'); } catch { put(n); $(n).textContent = t; } };
 let link = '';
 const send = async () => {
   put('#send-t', 'sendT', film); put('#send-p', 'sendP', film); put('#send-pass', 'pass', film); put('#send-n', 'making');
@@ -53,7 +53,7 @@ const send = async () => {
   link = await LINK.save(film); sendHref(); $('#send-wa').removeAttribute('aria-disabled'); $('#send-copy').disabled = false; put('#send-n');
 };
 const sendHref = () => { $('#send-wa').href = wa(T('sendMsg', { b: film.b, l: link })); };
-$('#send-copy').onclick = () => copy(link);
+$('#send-copy').onclick = () => copy(link, '#send-n');
 $('#send-pass').onclick = () => call();
 
 // ---- the second player
@@ -64,19 +64,28 @@ const call = () => { who = 2; const v = { ...film, x: film.a, n: SECONDS }; put(
 let spin = 0;
 const replay = (d, x0) => { put('#replay-t', 'thisIsYou', { x: x0 }); const c = $('#paper'), x = c.getContext('2d'), n = P.count(d), t0 = performance.now(), ms = calm ? 1 : 3600; c.setAttribute('aria-label', T('thisIsYou', { x: x0 })); $('#replay-go').hidden = !calm; show('replay'); cancelAnimationFrame(spin); const f = t => { const k = Math.min(1, Math.max(0, t - t0) / ms); redraw(c, x, d, Math.ceil(n * k)); if (k < 1) spin = requestAnimationFrame(f); else $('#replay-go').hidden = false; }; spin = requestAnimationFrame(f); };
 $('#replay-go').onclick = () => { wake(); premiere(); };
-let art1080 = null, job = 0;
+let art1080 = null, job = 0, guest = false, filmLink = '', filmText = '';
 const develop = async () => {
   const me = ++job, w = P.words(film); art1080 = P.paint(film); const c = $('#poster'); c.width = art1080.width; c.height = art1080.height; c.getContext('2d').drawImage(art1080, 0, 0); c.setAttribute('aria-label', `Film poster: ${w.title}, starring ${film.a} and ${film.b}`); $('#film-t').textContent = w.title;
-  const btn = $('#film-wa'); btn.setAttribute('aria-disabled', true); btn.removeAttribute('href'); $('#film-share').disabled = $('#film-save').disabled = true;
-  const blob = await new Promise(r => art1080.toBlob(r, 'image/jpeg', .9)); if (me !== job) return; file = new File([blob], 'hamari-picture.jpg', { type: 'image/jpeg' }); $('#film-share').disabled = $('#film-save').disabled = false;
+  const btn = $('#film-wa'); btn.setAttribute('aria-disabled', true); btn.removeAttribute('href'); const buttons = v => { for (const b of ['#film-story', '#film-save']) $(b).disabled = v; }; buttons(true); $('#film-copy').disabled = true;
+  const blob = await new Promise(r => art1080.toBlob(r, 'image/jpeg', .9)); if (me !== job) return; file = new File([blob], 'hamari-picture.jpg', { type: 'image/jpeg' }); buttons(false);
   await new Promise(r => setTimeout(r, 700)); if (me !== job) return; // a quick run of title changes makes one link
-  const l = await LINK.save(film); if (me !== job) return; btn.href = wa(T('filmMsg', { w: w.title, l })); btn.removeAttribute('aria-disabled');
+  const l = await LINK.save(film); if (me !== job) return; filmLink = l; filmText = T(guest ? 'guestMsg' : 'filmMsg', { ...film, w: w.title, l }); btn.href = wa(filmText); btn.removeAttribute('aria-disabled'); $('#film-copy').disabled = false;
 };
 let file = null;
-const premiere = async () => { await fonts; const A = mine.get().includes('a' + sign(film)) && who === 1; put('#film-wa', 'sendTo', { x: A ? film.b : film.a }); const s = $('.screen'); s.classList.remove('open'); put('#film-n'); show('film'); fanfare(film.g); await new Promise(r => setTimeout(r, 60)); develop(); setTimeout(() => { s.classList.add('open'); $('#film-t').focus({ preventScroll: true }); }, calm ? 0 : 1450); };
+const premiere = async () => { await fonts; const A = mine.get().includes('a' + sign(film)) && who === 1; guest = who === 1 && !A && !mine.get().includes(sign(film)); if (guest) put('#film-wa', 'shareFilm'); else put('#film-wa', 'sendTo', { x: A ? film.b : film.a }); $('#own').hidden = !guest; $('#again').hidden = guest; $('#film-wa').classList.toggle('second', guest); const s = $('.screen'); s.classList.remove('open'); put('#film-n'); show('film'); fanfare(film.g); await new Promise(r => setTimeout(r, 60)); develop(); setTimeout(() => { s.classList.add('open'); $('#film-t').focus({ preventScroll: true }); }, calm ? 0 : 1450); };
 const keep = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); put('#film-n', 'saved'); };
 $('#film-save').onclick = keep;
-$('#film-share').onclick = async () => { if (!navigator.canShare?.({ files: [file] })) return keep(); try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== 'AbortError') keep(); } };
+// The poster and the film link go together. Browsers that cannot share a picture open WhatsApp with the link.
+$('#film-wa').onclick = async e => { const d = { files: [file], text: filmText }; if (!e.currentTarget.hasAttribute('href')) return e.preventDefault(); if (!navigator.canShare?.(d)) return; e.preventDefault(); try { await navigator.share(d); } catch (x) { if (x.name !== 'AbortError') copy(filmLink, '#film-n'); } };
+$('#film-copy').onclick = () => copy(filmLink, '#film-n');
+// A Story is public, so it gets the link to the game and never the link to this film. Both calls must start inside the tap.
+$('#film-story').onclick = async () => {
+  const play = location.origin + location.pathname, d = { files: [file] }, can = navigator.canShare?.(d);
+  let copied; try { copied = navigator.clipboard.writeText(play).then(() => true, () => false); } catch { copied = false; }
+  let saved = !can; if (can) await navigator.share(d).catch(x => { saved = x.name !== 'AbortError'; }); if (saved) keep();
+  if (await copied) put('#film-n', saved ? 'storySaved' : 'storyDone'); else { put('#film-n'); $('#film-n').textContent = play; }
+};
 $('#film-title').onclick = () => { film.t = ((film.t || 0) + 1) % 60; develop(); };
 
 // ---- starting
@@ -108,6 +117,6 @@ const open = async () => {
   else if (a) { who = 1; send(); } else call();
 };
 $('#lost-try').onclick = open; addEventListener('hashchange', () => location.reload());
-$('#again').onclick = $('#lost-new').onclick = e => { if (location.hash) { e.preventDefault(); location.href = location.pathname; } };
+$('#again').onclick = $('#own').onclick = $('#lost-new').onclick = e => { if (location.hash) { e.preventDefault(); location.href = location.pathname; } };
 open();
 })();

@@ -42,7 +42,7 @@ fieldset{border:0;margin:0;padding:0}
 #inks{display:flex;justify-content:space-between}
 #inks button{width:38px;height:38px;border-radius:50%;border:3px solid #ffffff90;padding:0;cursor:pointer}
 #inks [aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 4px var(--gold)}
-.row{display:flex;gap:8px}.row button{flex:1;padding:8px 4px;font-size:17px;white-space:nowrap}
+.row{display:flex;gap:8px}.row>*{flex:1;padding:8px 4px;font-size:17px;white-space:nowrap}a.soft{display:grid;place-items:center;text-decoration:none}.soft:disabled{opacity:.6}.tip{font-size:17px;line-height:1.35}
 .row [aria-pressed=true]{background:var(--paper);color:var(--ink)}
 .note:empty{display:none}.note{overflow-wrap:anywhere}
 .screen{position:relative;overflow:hidden;justify-self:center;line-height:0;border:7px solid var(--deep);box-shadow:0 0 0 3px var(--gold)}

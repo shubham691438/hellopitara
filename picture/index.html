@@ -14,7 +14,7 @@
 <link rel="icon" href="../icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;600;800&family=Shrikhand&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <main>
@@ -77,11 +77,13 @@
     <div class="screen"><canvas id="poster" role="img"></canvas><i class="cur l"></i><i class="cur r"></i></div>
     <div class="side">
       <h2 tabindex="-1" id="film-t"></h2>
-      <button class="go" id="film-share" data-t="share">Share the poster</button>
-      <a class="go second" id="film-wa" target="_blank" rel="noopener"></a>
-      <div class="row"><button class="soft" id="film-title" data-t="retitle">Change the title</button><button class="soft" id="film-save" data-t="save">Save image</button></div>
+      <a class="go" href="./" id="own" data-t="own" hidden>Make your own film</a>
+      <a class="go" id="film-wa" target="_blank" rel="noopener"></a>
+      <button class="go second" id="film-story" aria-describedby="story-tip" data-t="story">Add to my Story</button>
+      <p class="tip" id="story-tip" data-t="storyTip"></p>
+      <div class="row"><button class="soft" id="film-copy" data-t="copyFilm">Copy film link</button><button class="soft" id="film-save" data-t="save">Save image</button></div>
       <p class="note" id="film-n" role="status"></p>
-      <p><a href="./" id="again" data-t="again">Make one with someone else</a></p>
+      <div class="row"><button class="soft" id="film-title" data-t="retitle">Change the title</button><a class="soft" href="./" id="again" data-t="again">Draw someone else</a></div>
       <p class="offer"><span data-t="offer">Want a gift made only for them, with your photos and voice?</span> <a href="../?gift=other#order" data-t="order">Order a custom gift</a></p>
     </div>
   </section>
@@ -95,6 +97,6 @@
   <p id="wait" class="lead" hidden data-t="wait">Opening the drawing...</p>
 </main>
 <noscript><p class="lead">Turn on JavaScript to draw.</p></noscript>
-<script src="words.js?v=3"></script><script src="poster.js?v=3"></script><script src="link.js?v=3"></script><script src="app.js?v=3"></script>
+<script src="words.js?v=4"></script><script src="poster.js?v=4"></script><script src="link.js?v=4"></script><script src="app.js?v=4"></script>
 </body>
 </html>

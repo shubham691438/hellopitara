@@ -89,7 +89,8 @@ const paint = d => {
   let y = 1400 + (lines.length - 1) * size * .92 + 118; x.fillStyle = '#fff'; for (const l of [w.met, w.punch]) { fit(x, l, PLAIN, 46, 940); x.fillText(l, W / 2, y); y += 56; }
   // the review every subject would leave
   x.fillStyle = G.face === '#e0263a' ? '#ffd23a' : G.face; { const q = `★☆☆☆☆  “${w.quote}”  ${d.b}`; fit(x, q, PLAIN, 36, 980); x.fillText(q, W / 2, Math.min(Math.max(y + 22, 1760), 1796)); }
-  x.fillStyle = 'rgba(255,255,255,.86)'; x.font = PLAIN(28); x.fillText(w.yours + 'hellopitara.netlify.app/picture', W / 2, 1862);
+  // The poster travels without its link, so the invitation has to be readable on its own.
+  x.fillStyle = '#ffd23a'; x.fillRect(0, 1830, W, 90); x.fillStyle = '#1a0a12'; { const q = w.yours + 'hellopitara.netlify.app/picture'; fit(x, q, BOLD, 44, 1000); x.fillText(q, W / 2, 1890); }
   return c;
 };
 
