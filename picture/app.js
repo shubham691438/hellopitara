@@ -81,7 +81,10 @@ $('#film-wa').onclick = async e => { const d = { files: [file], text: filmText }
 $('#film-copy').onclick = () => copy(filmLink, '#film-n');
 // A Story is public, so it gets the link to the game and never the link to this film. Both calls must start inside the tap.
 $('#film-story').onclick = async () => {
-  const play = location.origin + location.pathname, d = { files: [file] }, can = navigator.canShare?.(d);
+  const play = location.origin + location.pathname, d = { files: [file] };
+  // WhatsApp Status shows this text with a working link. Instagram ignores it, and on iPhones extra text can hide Instagram from the menu.
+  if (/Android/.test(navigator.userAgent)) d.text = T('storyMsg', { l: play });
+  const can = navigator.canShare?.(d);
   let copied; try { copied = navigator.clipboard.writeText(play).then(() => true, () => false); } catch { copied = false; }
   let saved = !can; if (can) await navigator.share(d).catch(x => { saved = x.name !== 'AbortError'; }); if (saved) keep();
   if (await copied) put('#film-n', saved ? 'storySaved' : 'storyDone'); else { put('#film-n'); $('#film-n').textContent = play; }
