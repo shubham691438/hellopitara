@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=4">
+<link rel="stylesheet" href="home.css?v=6">
 </head>
 <body>
 <header class="hero">
@@ -49,6 +49,13 @@
 
 <main>
 <div id="gifts">
+  <section class="gift film">
+    <img src="img/picture.jpg" width="600" height="1067" alt="A painted film poster called Pyaar Mein Low Battery, starring two finger drawings of Kabir and Meera" loading="lazy">
+    <div><h2>Draw each other, become a film poster</h2>
+      <p>You get 60 seconds to draw them with your finger. They can’t see it until they draw you back. Then the curtain opens on your own film poster.</p>
+      <p>For couples, friends, siblings and very patient parents. It’s free.</p>
+      <a class="btn" href="picture/">Draw someone</a></div>
+  </section>
   <section class="gift love">
     <img src="img/love.jpg" width="600" height="1000" alt="The love story on a phone: a photo of a couple with a scooter at the beach, and the memory that goes with it" loading="lazy">
     <div><h2>One ticket, five memories</h2>
@@ -72,8 +79,8 @@
     <h2>Order a gift</h2>
     <p class="price"><b>₹99</b> each for the first 10 orders</p>
     <ol>
-      <li><b>You send this form.</b> It reaches me by email, and WhatsApp opens with your order so we can chat.</li>
-      <li><b>I reply with a date.</b> Then you share the photos and voice notes, and pay by UPI.</li>
+      <li><b>You send this form.</b> It reaches me straight away.</li>
+      <li><b>I message you with a date.</b> Then you share the photos and voice notes, and pay by UPI.</li>
       <li><b>You get a link.</b> Play it first, ask for changes, then send it to them.</li>
     </ol>
     <p>Your gift gets its own link that isn’t listed anywhere, and your photos never appear in a sample. Ask me to delete it and I will.</p>
@@ -88,7 +95,7 @@
     <div class="two"><p><label for="to">Who is it for?</label><input id="to" name="to" autocomplete="off" maxlength="60" required aria-describedby="to-e"><small id="to-e" class="err" hidden>Write their name.</small></p>
     <p><label for="from">Who is it from?</label><input id="from" name="from" autocomplete="given-name" maxlength="60" required aria-describedby="from-e"><small id="from-e" class="err" hidden>Write your name.</small></p></div>
     <p><label for="when">When do you need it?</label><input id="when" name="when" type="date" required aria-describedby="when-e"><small id="when-e" class="err" hidden>Pick a date from today onwards.</small></p>
-    <p><label for="contact">Your WhatsApp number or email</label><input id="contact" name="contact" autocomplete="tel" maxlength="100" required aria-describedby="contact-e"><small id="contact-e" class="err" hidden>Write a phone number or email I can reply to.</small></p>
+    <p><label for="contact">Your phone number <i>(WhatsApp if you have it)</i></label><input id="contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required aria-describedby="contact-h contact-e"><small id="contact-h">I’ll message you here about your gift.</small><small id="contact-e" class="err" hidden>Write a phone number with at least 10 digits.</small></p>
     <p><label for="story">Two or three memories or inside jokes <i>(optional)</i></label><textarea id="story" name="story" rows="4" maxlength="800" placeholder="We ran out of petrol near Puri and she pushed the scooter"></textarea></p>
     <p><label for="custom">What would you like customised? <i>(optional)</i></label><textarea id="custom" name="custom" rows="3" maxlength="500" placeholder="Make it in Hindi, put our dog in it, end the trip in Goa"></textarea></p>
     <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
@@ -98,6 +105,6 @@
 </section>
 </main>
 <footer><p>Hello Pitara, made in Bangalore.</p><p><a href="mailto:shubhamsingh.builds@gmail.com">shubhamsingh.builds@gmail.com</a></p><p>The people, photos and voices in the samples are made up, and the voices are AI. In yours, they hear you.</p></footer>
-<script src="home.js?v=4"></script>
+<script src="home.js?v=5"></script>
 </body>
 </html>

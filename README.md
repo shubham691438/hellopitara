@@ -10,6 +10,18 @@ A gift you play, not unwrap.
 
 **Play the birthday:** https://hellopitara.netlify.app/birthday/
 
+**Draw someone:** https://hellopitara.netlify.app/picture/
+
+## Hamari Picture
+
+Two people draw each other in 60 seconds. Nobody sees their portrait until they draw back, and then both drawings star in a painted film poster.
+
+![Hamari Picture](picture/share.jpg)
+
+- The poster is painted on a canvas in the browser: the drawings are cut out, lit and placed in a romance, action, horror or family drama.
+- Drawings are encrypted on the phone before they are saved. The key stays in the link after the `#`, so the server can't open them.
+- If the server is down, the whole drawing travels inside a longer link instead.
+
 ## One Ticket For You
 
 Tear the ticket and ride a train through a love story. There are five stops. Each one is a small game that unlocks a memory, and the last stop is a secret.
@@ -40,10 +52,10 @@ The power goes at 11:58 on the night before your birthday. Pick up the torch, fi
 
 ## How it works
 
-- Plain HTML, CSS and JavaScript. No framework and no build step.
+- Plain HTML, CSS and JavaScript. No framework and no build step. Short links use one Netlify Function with Netlify Blobs.
 - The view from the train window is drawn live on a canvas.
 - Names, places, memories and games for each gift live in one file per gift, `gift.js`.
-- The order form emails the order through Netlify Forms and opens WhatsApp with the same order written out.
+- The order form emails the order through Netlify Forms.
 - Works with touch, mouse and keyboard, and respects reduced motion.
 
 ## Run it
@@ -53,5 +65,7 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000
+
+The short links need Netlify, so on a local server Hamari Picture uses its longer links.
 
 The people, the photos and the voices in these samples are made up.
