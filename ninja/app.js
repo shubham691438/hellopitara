@@ -4,8 +4,15 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, wait = ms =>
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NAMES = { palm: ['Palm', 'Open your hand wide.'], fox: ['Fox', 'First and little finger up. Pinch the rest.'], blade: ['Blade', 'Two fingers up, the rest closed.'], stone: ['Stone', 'Make a fist.'] };
 const SEALS = ['palm', 'fox', 'blade'];
-let me = null, gift = false, taps = false, shot = null, run = 0;
+const PLAY = location.origin + location.pathname;
+let me = null, gift = false, clock = 0, taps = false, shot = null, run = 0;
 $('#scene').innerHTML = A.scene; foe.innerHTML = A.boss;
+
+/* A dare link carries a name, a village and a time after the #, so none of it reaches the server. Anyone can edit a link, so it is checked here. */
+const secs = n => `${n.toFixed(1)} seconds`;
+const dare = (() => { try { const [n, h, t, tap] = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))); return typeof n === 'string' && n.trim() && Object.hasOwn(HB, h) && t > 0 && t < 1000 ? { name: n.trim().slice(0, 14), village: HB[h].village, time: +t, tap: !!tap } : null; } catch { return null; } })();
+const dareLink = () => PLAY + '#' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([me.name, me.habit, me.time, me.tap ? 1 : 0])))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+if (dare) track('ninja_dare_opened');
 
 /* sound, made in the browser */
 let ac, out; const snd = () => { try { if (!ac) { ac = new (window.AudioContext || webkitAudioContext)(); out = ac.createDynamicsCompressor(); out.connect(ac.destination); } ac.resume(); } catch {} };
@@ -68,12 +75,13 @@ const snap = () => { if (!video.videoWidth) return; const s = Math.min(video.vid
 const shut = n => `<div class="shut" role="img" aria-label="A scroll with ${3 - n} of 3 seals left"><i></i><div class="ties">${SEALS.map((s, i) => `<b class="${i < n ? (i === n - 1 ? 'cut' : 'off') : ''}"${i < n - 1 ? ' style="visibility:hidden"' : ''}>${A.sign(s)}</b>`).join('')}</div></div>`;
 const start = () => {
   H.stop(); cam.hidden = foe.hidden = true; music(0); shot = null; run++;
+  if (dare) { show(`<div class="scroll"><div class="paper"><h1>${esc(dare.name)} dares you</h1><p>${esc(dare.name)} of the ${esc(dare.village)} beat the Monday Alarm in <b>${secs(dare.time)}</b>, ${dare.tap ? 'by tapping the signs' : 'with real hand signs'}. Get your own ninja name, then beat that time.</p><button class="go" id="mine">Take the dare</button><p>It’s free and takes about two minutes.</p></div></div>`); return on('#mine', form); }
   show(`<div class="scroll"><div class="paper"><h1>The Secret Scroll</h1><p>It opens only with hand signs. Real ones, made with your own hand.</p><button class="go" id="mine">Find my ninja name</button><button class="go two" id="his">Open ${esc(G.to)}’s gift</button><p>The first is free. The second is a sample of a custom gift, made by ${esc(G.from)} for a birthday.</p></div></div>`);
   on('#mine', form); on('#his', () => { gift = true; me = { name: G.to, ...G.ninja }; ready(); });
 };
 const form = () => {
   gift = false; show(`<form class="scroll" novalidate><div class="paper"><h2>Who is asking?</h2><label>Your name<input type="text" id="who" maxlength="14" autocomplete="given-name"></label><fieldset><legend>What are you best at?</legend>${Object.entries(HB).map(([k, v], i) => `<label><input type="radio" name="h" value="${k}"${i ? '' : ' checked'}><span>${v.say}</span></label>`).join('')}</fieldset><p class="err" role="alert" hidden>Write your name first.</p><button class="go">Bring me the scroll</button></div></form>`);
-  ui.querySelector('form').onsubmit = e => { e.preventDefault(); snd(); const n = $('#who').value.trim().replace(/\s+/g, ' '); if (!n) { ui.querySelector('.err').hidden = false; $('#who').focus(); return; } const h = HB[e.target.h.value]; let q = 7; for (const c of n.toLowerCase()) q = (q * 31 + c.codePointAt(0)) % 9973; me = { name: n, village: h.village, weak: h.weak, move: h.moves[q % 3] }; ready(); };
+  ui.querySelector('form').onsubmit = e => { e.preventDefault(); snd(); const n = $('#who').value.trim().replace(/\s+/g, ' '); if (!n) { ui.querySelector('.err').hidden = false; $('#who').focus(); return; } const h = HB[e.target.h.value]; let q = 7; for (const c of n.toLowerCase()) q = (q * 31 + c.codePointAt(0)) % 9973; me = { name: n, habit: e.target.h.value, village: h.village, weak: h.weak, move: h.moves[q % 3] }; ready(); };
 };
 const ready = () => {
   taps = false; show(`${shut(0)}<div class="scroll"><div class="paper"><h2>${gift ? `Only ${esc(G.to)} can open this` : 'Three seals. Three signs.'}</h2><p>Hold the phone in one hand and make the signs with the other. The camera picture stays on this phone.</p><button class="go" id="cam-on">Use my hand</button><button class="plain" id="tap">No camera? Tap the signs</button></div></div>`);
@@ -101,20 +109,21 @@ const reveal = () => {
 };
 const ATTACK = { palm: 'Snooze Wind', fox: 'Fox Fire', blade: 'Cut The Wire' };
 const fight = async () => {
-  const me0 = run, B = G.boss, dead = () => run !== me0, name = esc(B.name); let life = 4, miss = 0;
+  const me0 = run, B = G.boss, dead = () => run !== me0, name = esc(B.name); let life = 4, miss = 0; clock = 0;
+  const timed = async (s, ms) => { const t = performance.now(), r = await ask(s, ms); clock += performance.now() - t; return r; };
   const screen = (say, s, extra = '', timed = 0) => { show(`<div class="bar"><span class="big">${name}</span><div class="life" role="img" aria-label="${life} of 4 left">${[0, 1, 2, 3].map(i => `<i class="${i < life ? '' : 'off'}"></i>`).join('')}</div>${say ? `<p class="say">${esc(say)}</p>` : ''}</div>${s ? `<div class="ask">${A.sign(s)}<h2>${extra || NAMES[s][0]}</h2><p>${extra ? NAMES[s][0] + '. ' : ''}${NAMES[s][1]}</p><p class="hint" role="status"></p>${timed ? '<div class="time"><i></i></div>' : ''}</div>${picks()}${taps ? '' : '<button class="plain below" id="tap">Tap instead</button>'}` : ''}`, 'fight'); on('#tap', toTaps); };
   screen('', null); foe.hidden = false; foe.className = 'in'; cam.hidden = taps; air(0, .6, .4, 2000, 200); drum(.5, 1, 70); again(app, 'shake', 400); for (let i = 0; i < 14; i++) bell(.6 + i * .07, .12); await wait(700); if (dead()) return;
   screen(gift ? B.hello : `Wake up, ${me.name}. You have a 9 am.`, null); await wait(2300); if (dead()) return; music(1);
   const order = ['fox', 'palm', 'blade'];
   for (let i = 0; i < 3; i++) {
     const s = order[i], ms = (taps ? 4500 : 8000) + miss * 3000; screen(i || miss ? B.taunts[(i + miss) % 3] : B.taunts[0], s, ATTACK[s], ms); const bar = ui.querySelector('.time i'); bar.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: ms, fill: 'forwards' });
-    const ok = await ask(s, ms); if (dead()) return; if (ok === 'tap') { i--; continue; }
+    const ok = await timed(s, ms); if (dead()) return; if (ok === 'tap') { i--; continue; }
     if (!ok) { miss++; again(app, 'shake', 400); for (let j = 0; j < 8; j++) bell(j * .06, .1, .07); drum(0, 1, 60); burst(W / 2, Ht * .8, 16, ['#c8261d']); screen(B.hits[miss % 2], null); await wait(1500); if (dead()) return; i--; continue; }
     life--; miss = 0; screen('', null); caught(1.6); foe.className = ''; again(foe, 'hit', 500); await shout(ATTACK[s] + '!', 950); if (dead()) return;
   }
   screen('Is that all?', null); await wait(1100); if (dead()) return; shout('Special move', 800); drum(0, 1, 70); await wait(850); if (dead()) return;
-  for (let i = 0; i < 3; i++) { screen('', SEALS[i], `${i + 1} of 3`); const r = await ask(SEALS[i]); if (dead()) return; if (r === 'tap') { i--; continue; } navigator.vibrate?.(30); drum(0, .7, 120 + i * 40); pluck(S[3 + i * 2], 0, .4); burst(W / 2, Ht * .42, 14, ['#ffe08a']); if (i === 2 && !taps) snap(); }
-  life = 0; music(0); H.stop(); cam.hidden = true; screen('', null); air(0, 1, .6, 200, 4000); drum(0, 1, 60); await shout(me.move + '!', calm ? 900 : 1700); if (dead()) return;
+  for (let i = 0; i < 3; i++) { screen('', SEALS[i], `${i + 1} of 3`); const r = await timed(SEALS[i]); if (dead()) return; if (r === 'tap') { i--; continue; } navigator.vibrate?.(30); drum(0, .7, 120 + i * 40); pluck(S[3 + i * 2], 0, .4); burst(W / 2, Ht * .42, 14, ['#ffe08a']); if (i === 2 && !taps) snap(); }
+  life = 0; me.time = Math.max(.1, Math.round(clock / 100) / 10); me.tap = taps; music(0); H.stop(); cam.hidden = true; screen('', null); air(0, 1, .6, 200, 4000); drum(0, 1, 60); await shout(me.move + '!', calm ? 900 : 1700); if (dead()) return;
   foe.className = 'gone'; white = calm ? 0 : 20; again(app, 'shake', 400); drum(0, 1.2, 60); drum(.12, 1, 50); burst(W / 2, Ht * .4, 90, ['#ff6b1c', '#c8261d', '#fff3d6', '#ffe08a'], 15); for (let i = 0; i < 10; i++) bell(.2 + i * .1, .1, .05 - i * .004); track('ninja_won', { gift, by: taps ? 'taps' : 'camera' }); await wait(1200); if (dead()) return; foe.hidden = true; screen(B.bye, null); tune([7, 5, 4, 3, 1, 0], .14); await wait(1700); if (dead()) return; gift ? last() : card();
 };
 const last = async () => {
@@ -125,10 +134,15 @@ const last = async () => {
 };
 
 /* ---- the card */
-let file = null; const PLAY = location.origin + location.pathname;
+let file = null;
 const card = async () => {
   H.stop(); await Promise.race([Promise.all(['80px "Potta One"', '700 38px "Zen Kaku Gothic New"', '900 44px "Zen Kaku Gothic New"'].map(f => document.fonts.load(f))), wait(3000)]).catch(() => {});
-  show(`<canvas id="card" width="1080" height="1920" role="img" aria-label="Ninja card: ${esc(me.name)} of the ${esc(me.village)}. Special move: ${esc(me.move)}. Weakness: ${esc(me.weak)}."></canvas><button class="go" id="story" disabled>Add to my Story</button><p class="tip">We copy the game link for you. On Instagram, tap Stickers, then Link, and paste it.</p><button class="go two" id="save" disabled>Save my card</button><p class="tip" id="note" role="status"></p>${gift ? '<button class="go two" id="own">Find my own ninja name</button>' : `<button class="go two" id="gift">Open ${esc(G.to)}’s gift</button>`}<p class="offer">Want one made for a friend, with their boss, your photos and your message? <a href="../?gift=ninja#order">Order a custom gift</a></p><button class="plain" id="re">Start again</button>`, 'done');
+  const diff = dare && !gift ? Math.round((dare.time - me.time) * 10) / 10 : 0; if (dare && !gift) track('ninja_dare_done', { won: diff > 0 });
+  const result = gift ? '' : `<h2 class="res">${!dare ? `You won in ${secs(me.time)}` : diff > 0 ? `You beat ${esc(dare.name)} by ${secs(diff)}` : diff < 0 ? `${esc(dare.name)} is still faster by ${secs(-diff)}` : `A tie with ${esc(dare.name)}`}</h2>`;
+  show(`${result}<canvas id="card" width="1080" height="1920" role="img" aria-label="Ninja card: ${esc(me.name)} of the ${esc(me.village)}. Special move: ${esc(me.move)}. Weakness: ${esc(me.weak)}."></canvas>${gift ? '' : `<button class="go" id="dare">${dare ? `Dare ${esc(dare.name)} back` : 'Dare a friend'}</button><p class="tip" id="dared" role="status">They get your time to beat.</p>`}<button class="go${gift ? '' : ' two'}" id="story" disabled>Add to my Story</button><p class="tip">We copy the game link for you. On Instagram, tap Stickers, then Link, and paste it. Tag @hellopitara so we can see it.</p><button class="go two" id="save" disabled>Save my card</button><p class="tip" id="note" role="status"></p>${gift ? '<button class="go two" id="own">Find my own ninja name</button>' : ''}<p class="offer">More free games are coming. <a href="https://www.instagram.com/hellopitara/" target="_blank" rel="noopener">Follow @hellopitara on Instagram</a></p><p class="offer">Want one made for a friend, with their boss, your photos and your message? <a href="../?gift=ninja#order">Order a custom gift</a></p>${gift ? '' : `<button class="plain" id="gift">See ${esc(G.to)}’s sample gift</button>`}<button class="plain" id="re">Start again</button>`, 'done');
+  const text = `I’m ${me.name} of the ${me.village}. I beat the Monday Alarm in ${secs(me.time || 0)}. Beat my time: `;
+  // Sharing has to start inside the tap. Without a share menu, the message is copied instead.
+  on('#dare', async () => { const say = t => { const n = $('#dared'); if (n) n.textContent = t; }, msg = text + dareLink(); track('ninja_dare_sent', { back: !!dare }); if (navigator.share) { try { return await navigator.share({ text: msg }); } catch (e) { if (e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(msg); say('Dare copied. Paste it to a friend.'); } catch { say(msg); } });
   on('#own', form); on('#gift', () => { shot = null; gift = true; me = { name: G.to, ...G.ninja }; ready(); }); on('#re', start); tune([0, 3, 5, 7], .12);
   const c = await A.card({ ...me, shot }), v = $('#card'); if (!v) return; v.getContext('2d').drawImage(c, 0, 0); const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .9)); file = new File([b], 'ninja-card.jpg', { type: 'image/jpeg' });
   const note = t => { const n = $('#note'); if (n) n.textContent = t; }, keep = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
@@ -136,6 +150,7 @@ const card = async () => {
   // Both the copy and the share have to start inside the tap.
   on('#story', async () => { track('ninja_card', { by: 'story' }); const d = { files: [file] }; if (/Android/.test(navigator.userAgent)) d.text = `What is your ninja name? Find out free: ${PLAY}`; const can = navigator.canShare?.(d); let ok; try { ok = navigator.clipboard.writeText(PLAY).then(() => true, () => false); } catch { ok = false; } let saved = !can; if (can) await navigator.share(d).catch(e => { saved = e.name !== 'AbortError'; }); if (saved) keep(); note(await ok ? (saved ? 'Card saved and game link copied.' : 'Game link copied. Paste it with the Link sticker.') : PLAY); }).disabled = false;
 };
+addEventListener('hashchange', () => location.reload());
 addEventListener('pagehide', () => H.stop());
 addEventListener('pageshow', e => { if (e.persisted) start(); });
 start();
