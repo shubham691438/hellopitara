@@ -7,7 +7,9 @@ const KINDS = {
   crush: { name: 'My crush', crime: f => `stealing ${f}’s attention and refusing to give it back`, plan: ['One coffee with me, no phones', 'A long walk and one very good dessert'], ev: ['Laughed at my joke. It wasn’t even good', 'Smiled at me and ruined my whole Tuesday', 'Replied “haha” and I told three friends', 'Looks that nice on a Monday. On purpose', 'Remembered my coffee order. Who does that?'] },
   love: { name: 'My partner', crime: f => `stealing ${f}’s heart, and most of the fries`, plan: ['Dinner, dessert and holding my hand all the way home', 'Pizza in bed and you choose the film'], ev: ['Said “I’m not hungry”, then ate my fries', 'Ate the last slice. Blamed the dog. We have no dog', 'Steals the whole blanket at 3 am', 'Took my hoodie. It has never come home', 'Fell asleep in the film you chose', 'Makes every boring day better, without warning'] },
   friend: { name: 'My friend', crime: f => `being ${f}’s favourite person without a licence`, plan: ['Pizza, a terrible film and no talking about exes', 'Brunch with me, and you’re not allowed to be late'], ev: ['Said “five minutes away” from the shower', 'Sent a nine-minute voice note and called it quick', 'Knows far too much about me', 'Laughs before finishing the joke, every time', 'Says “one episode”. It has never been one'] } };
-const fresh = () => ({ k: 'love', to: '', from: '', ev: KINDS.love.ev.slice(0, 3), plan: KINDS.love.plan[0] });
+// A name typed on the homepage's quick trial is filled in here. It stays in this browser tab.
+const known = () => { try { return tidy(sessionStorage.getItem('court-name'), 18); } catch { return ''; } };
+const fresh = () => ({ k: 'love', to: known(), from: '', ev: KINDS.love.ev.slice(0, 3), plan: KINDS.love.plan[0] });
 let d = fresh(), preview = false, end = '', sign = [];
 
 /* links */
