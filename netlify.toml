@@ -5,3 +5,14 @@
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
+
+[[redirects]]
+  from = "https://hellopitara.netlify.app/google8aea0ee021132488.html"
+  to = "/google8aea0ee021132488.html"
+  status = 200
+
+[[redirects]]
+  from = "https://hellopitara.netlify.app/*"
+  to = "https://hellopitara.com/:splat"
+  status = 301
+  force = true

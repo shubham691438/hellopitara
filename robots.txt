@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /api/
 
-Sitemap: https://hellopitara.netlify.app/sitemap.xml
+Sitemap: https://hellopitara.com/sitemap.xml

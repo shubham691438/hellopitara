@@ -4,17 +4,17 @@ A gift you play, not unwrap.
 
 ![Hello Pitara](share.jpg)
 
-**See the gifts and order:** https://hellopitara.netlify.app
+**See the gifts and order:** https://hellopitara.com
 
-**Play the love story:** https://hellopitara.netlify.app/love/
+**Play the love story:** https://hellopitara.com/love/
 
-**Play the birthday:** https://hellopitara.netlify.app/birthday/
+**Play the birthday:** https://hellopitara.com/birthday/
 
-**Make a wedding invite:** https://hellopitara.netlify.app/shaadi/
+**Make a wedding invite:** https://hellopitara.com/shaadi/
 
-**Draw someone:** https://hellopitara.netlify.app/picture/
+**Draw someone:** https://hellopitara.com/picture/
 
-**Find your ninja name:** https://hellopitara.netlify.app/ninja/
+**Find your ninja name:** https://hellopitara.com/ninja/
 
 ## Joota Chupai
 

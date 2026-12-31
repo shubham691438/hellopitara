@@ -80,7 +80,7 @@ const draw = (cv, d, o = {}) => {
     text(x, name, cx, 1784, `700 40px ${HAND}`, i ? INK.blue : INK.red, 380); text(x, role, cx, 1813, `23px ${TYPE}`, INK.black, 380);
   }
   if (d.stamped) aunty(x, 540, 1668, L.seen); if (d.signed) done(x, 792, 1052, L.done);
-  x.fillStyle = INK.green; x.fillRect(94, 1824, W - 188, 4); x.fillStyle = INK.paper; x.fillRect(180, 1838, W - 360, 46); text(x, 'hellopitara.netlify.app/joota-chupai', W / 2, 1871, '600 31px Hind', INK.green, 700);
+  x.fillStyle = INK.green; x.fillRect(94, 1824, W - 188, 4); x.fillStyle = INK.paper; x.fillRect(180, 1838, W - 360, 46); text(x, 'hellopitara.com/joota-chupai', W / 2, 1871, '600 31px Hind', INK.green, 700);
 };
 const ready = Promise.race([Promise.all([`84px ${HEAD}`, '31px "Special Elite"', `700 44px ${HAND}`, '700 26px Hind', '600 31px Hind'].map(f => document.fonts.load(f, 'A₹शा'))), new Promise(r => setTimeout(r, 4000))]).catch(() => {}).then(() => { top = stampTop(); });
 return { draw, ready, INK, rs };

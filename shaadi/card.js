@@ -14,7 +14,7 @@ const draw = async ({ name, side, score, job, bride, groom }) => {
   const fit = (t, y, s, w, f = F, lines = 1, min = 34) => { let L; do { x.font = f(s); L = wrap(x, t, w); s -= 3; } while ((L.length > lines || L.some(l => x.measureText(l).width > w)) && s > min); s += 3; L.forEach((l, i) => x.fillText(l, W / 2, y + i * s * 1.12)); return y + (L.length - 1) * s * 1.12; };
   x.fillStyle = C.cloth; fit('Official wedding duty', 246, 62, 840); x.fillStyle = main; let y = fit(name, 1112, 128, 790); x.fillStyle = C.ink; y = fit(job[0], y + 118, 88, 790, F, 2, 46); y = fit(job[1], y + 84, 42, 770, s => B(s, 500), 2);
   x.fillStyle = b ? C.rani : C.leaf; fit(`${b ? 'Ladkiwale' : 'Ladkewale'}. ${score} ${score === 1 ? 'shoe' : 'shoes'} ${b ? 'stolen' : 'saved'}.`, 1574, 54, 800);
-  x.fillStyle = C.cloth; fit(`${bride} weds ${groom}`, 1732, 56, 900); x.fillStyle = C.haldi; x.fillRect(0, 1800, W, 120); x.fillStyle = C.ink; fit('Your wedding next? hellopitara.netlify.app/shaadi', 1875, 46, 1000, s => B(s, 800)); return c;
+  x.fillStyle = C.cloth; fit(`${bride} weds ${groom}`, 1732, 56, 900); x.fillStyle = C.haldi; x.fillRect(0, 1800, W, 120); x.fillStyle = C.ink; fit('Your wedding next? hellopitara.com/shaadi', 1875, 46, 1000, s => B(s, 800)); return c;
 };
 return { draw };
 })();

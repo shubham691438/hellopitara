@@ -1,7 +1,7 @@
 // Shared by every page: visitor counting, and links that carry something private.
 (() => {
 const ID = 'G-F2LJKHS0V3'; // Google Analytics measurement ID. It is public, not a password.
-const LIVE = location.hostname === 'hellopitara.netlify.app';
+const LIVE = location.hostname === 'hellopitara.com';
 const get = k => { try { return localStorage.getItem(k); } catch { return null; } }, set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
 // A message link holds the film's key or a whole order. It is only put on the link after every other click listener has run,
@@ -10,6 +10,13 @@ addEventListener('click', e => {
   const a = e.target.closest?.('a[data-to]'); if (!a || e.defaultPrevented) return;
   const plain = a.getAttribute('href'); a.href = a.dataset.to; setTimeout(() => a.setAttribute('href', plain));
 });
+
+// Prices: rupees in India, dollars everywhere else. The page is written for India, and data-abroad holds the text for everyone else.
+// The clock's time zone decides, so nothing is looked up or sent. Add ?gift-from=abroad or ?gift-from=india to a link to see the other version.
+const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '', asked = new URLSearchParams(location.search).get('gift-from');
+window.abroad = asked ? asked === 'abroad' : !/^Asia\/(Kolkata|Calcutta)$/.test(zone);
+window.PRICES = abroad ? { gift: '$19', invite: '$39' } : { gift: '₹99', invite: '₹499' };
+if (abroad) document.querySelectorAll('[data-abroad]').forEach(e => { e.innerHTML = e.dataset.abroad.replace('{gift}', PRICES.gift).replace('{invite}', PRICES.invite); });
 
 let on = false;
 window.count = (name, about) => { if (on) window.gtag('event', name, about); };

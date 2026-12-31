@@ -59,7 +59,7 @@ const card = async ({ name, village, move, weak, shot }) => {
   big(name, 1216, 190, 960); x.fillStyle = SUN; x.font = F(58); x.fillText(`of the ${village}`, W / 2, 1318);
   x.fillStyle = '#ffb27a'; x.font = B(38); x.fillText('Special move', W / 2, 1416); let s = 80, L; do { x.font = F(s); L = wrap(x, move, 940); s -= 4; } while ((L.length > 2 || L.some(l => x.measureText(l).width > 940)) && s > 40); s += 4; x.fillStyle = PAPER; L.forEach((l, i) => x.fillText(l, W / 2, 1504 + i * s * 1.12)); const y = 1504 + (L.length - 1) * s * 1.12;
   x.fillStyle = '#ffb27a'; x.font = B(38); x.fillText(`Weakness: ${weak}`, W / 2, Math.max(y + 92, 1690));
-  x.fillStyle = SUN; x.fillRect(0, 1812, W, 108); x.fillStyle = INK; let k = 44; const q = 'What is your ninja name?  hellopitara.netlify.app/ninja'; do x.font = B(k, 900); while (x.measureText(q).width > 1000 && (k -= 1)); x.fillText(q, W / 2, 1881);
+  x.fillStyle = SUN; x.fillRect(0, 1812, W, 108); x.fillStyle = INK; let k = 44; const q = 'What is your ninja name?  hellopitara.com/ninja'; do x.font = B(k, 900); while (x.measureText(q).width > 1000 && (k -= 1)); x.fillText(q, W / 2, 1881);
   return c;
 };
 return { sign, scene, boss, photos, card, print, tank };
