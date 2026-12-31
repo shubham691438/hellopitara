@@ -2,15 +2,6 @@
 window.PAPER = (() => {
 const W = 1080, H = 1920, TAU = Math.PI * 2;
 const INK = { green: '#1c6a52', rose: '#b5305a', black: '#1b1a22', purple: '#4a2f9e', red: '#c4202c', blue: '#1c3fa0', paper: '#dcefe0' };
-const RULES = [
-  'The groom will not complain to the bride. She already knew.', 'If payment is late, the left shoe leaves the city.', 'Cash, UPI and gold are accepted. Excuses are not.', 'Any discount must be earned by dancing in public.',
-  'The best man is responsible for all shouting.', 'Fake shoes will be laughed at, then kept.', 'Crying is allowed. Refunds are not.', 'Calling Mummy will double the price.',
-  'The money will be shared equally. This is also a joke.', 'The groom may not wear bathroom slippers in photos.', 'Socks are not part of this deal.', 'One gulab jamun will be charged for every hour of delay.',
-];
-const SAYS = [
-  ['The left shoe just moved further away.', 'Our sister is priceless. The shoes are not.', 'Nani heard your offer. Nani is hurt.', 'That is the price of one shoelace.', 'Nice try. Come back with an adult.', 'Every minute you think, it goes up.'],
-  ['I came here by train.', 'I am already paying with my whole life.', 'The band took everything.', 'My CA is standing right here.', 'These are last year’s shoes.', 'I can marry in socks. Watch me.'],
-];
 const rs = n => '₹' + Number(n).toLocaleString('en-IN');
 const seed = s => { let h = 9; for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) % 2147483647; return () => (h = h * 48271 % 2147483647) / 2147483647; };
 const layer = f => { const c = document.createElement('canvas'); c.width = W; c.height = H; f(c.getContext('2d')); return c; };
@@ -55,42 +46,42 @@ const thumb = (x, cx, cy, name, k = 1, tilt = -.12, col = INK.purple) => {
 };
 // Rubber stamps are worn: small gaps are cut out of the ink.
 const rubber = (x, cx, cy, rot, w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const k = c.getContext('2d'); k.translate(w / 2, h / 2); k.scale(.88, .88); f(k); k.setTransform(1, 0, 0, 1, 0, 0); k.globalCompositeOperation = 'destination-out'; const r = seed(w + 'x' + h); for (let i = 0; i < w * h / 260; i++) { k.globalAlpha = r(); k.beginPath(); k.arc(r() * w, r() * h, r() * 2.1, 0, TAU); k.fill(); } x.save(); x.translate(cx, cy); x.rotate(rot); x.globalAlpha = .86; x.drawImage(c, -w / 2, -h / 2); x.restore(); };
-const aunty = (x, cx, cy) => rubber(x, cx, cy, -.2, 300, 300, k => {
+const aunty = (x, cx, cy, seen) => rubber(x, cx, cy, -.2, 300, 300, k => {
   k.strokeStyle = k.fillStyle = INK.purple; for (const [r, w] of [[142, 7], [130, 2.5], [88, 2.5]]) { k.lineWidth = w; k.beginPath(); k.arc(0, 0, r, 0, TAU); k.stroke(); }
   k.font = `700 26px Hind`; k.textAlign = 'center'; const t = 'MAUSI APPROVED  ★  NO REFUNDS  ★  '; [...t].forEach((c, i) => { k.save(); k.rotate(i / t.length * TAU - 1.42); k.fillText(c, 0, -99); k.restore(); });
-  k.font = `44px ${HEAD}`; k.fillText('Bua ji', 0, 4); k.font = '700 21px Hind'; k.fillText('has seen this', 0, 36);
+  k.font = `44px ${HEAD}`; k.fillText('Bua ji', 0, 4); k.font = '700 21px Hind'; k.fillText(seen, 0, 36);
 });
-const done = (x, cx, cy) => rubber(x, cx, cy, -.13, 440, 170, k => { k.strokeStyle = k.fillStyle = INK.red; k.lineWidth = 9; k.strokeRect(-208, -74, 416, 148); k.lineWidth = 3; k.strokeRect(-194, -60, 388, 120); k.textAlign = 'center'; k.font = `86px ${HEAD}`; k.fillText('DEAL DONE', 0, 30, 360); });
+const done = (x, cx, cy, t) => rubber(x, cx, cy, -.13, 440, 170, k => { k.strokeStyle = k.fillStyle = INK.red; k.lineWidth = 9; k.strokeRect(-208, -74, 416, 148); k.lineWidth = 3; k.strokeRect(-194, -60, 388, 120); k.textAlign = 'center'; k.font = `86px ${HEAD}`; k.fillText(t, 0, 30, 360); });
 
 // d: {b, g, s, rules: [], own, offers: [[price, line]], signed}. Even offers come from the bride's side. `ink` is 0 to 1 while a thumb is being pressed.
 const draw = (cv, d, o = {}) => {
-  const x = cv.getContext('2d'); cv.width = W; cv.height = H; x.drawImage(base, 0, 0); if (top) x.drawImage(top, 0, 0);
+  const w0 = window.WORDS[d.hi ? 'hi' : 'en'], L = w0.paper, x = cv.getContext('2d'); cv.width = W; cv.height = H; x.drawImage(base, 0, 0); if (top) x.drawImage(top, 0, 0);
   const b = d.b || 'the bride', g = d.g || 'the groom', s = d.s || 'her cousins', n = d.offers.length;
-  text(x, 'Joota Chupai Agreement', W / 2, 738, `76px ${HEAD}`, INK.black, 850);
-  x.font = `30px ${TYPE}`; x.fillStyle = INK.black; x.textAlign = 'left'; let y = 792; for (const l of wrap(x, `This deal is made at the wedding of ${b} and ${g}, between ${s}, who will have the shoes, and ${g}, who will have only socks.`, 830)) { x.fillText(l, 126, y); y += 40; }
+  text(x, L.title, W / 2, 738, `76px ${HEAD}`, INK.black, 850);
+  x.font = `30px ${TYPE}`; x.fillStyle = INK.black; x.textAlign = 'left'; let y = 792; for (const l of wrap(x, L.intro(b, g, s), 830)) { x.fillText(l, 126, y); y += 40; }
 
   // the money: every refused price stays on the paper, crossed out by hand
   const py = 966; x.fillStyle = '#ffffff8c'; x.fillRect(122, py - 22, W - 244, 262); x.strokeStyle = INK.black; x.lineWidth = 3; x.strokeRect(122, py - 22, W - 244, 262);
-  text(x, 'Price for two shoes', 148, py + 22, `29px ${TYPE}`, INK.black, 400, 'left');
+  text(x, L.price, 148, py + 22, `29px ${TYPE}`, INK.black, 400, 'left');
   const [now, line] = d.offers[n - 1], who = (n - 1) % 2, old = d.offers.slice(0, -1).slice(-4); let ox = 148;
   if (old.length) { const size = d.signed ? (old.length > 3 ? 29 : 36) : old.length > 3 ? 38 : 44, gap = d.signed ? 22 : 34; for (const [i, [p]] of old.entries()) { const k = n - 1 - old.length + i, c = k % 2 ? INK.blue : INK.red, w = text(x, rs(p), ox, py + 82, `700 ${size}px ${HAND}`, k ? c : INK.black, 0, 'left'); x.strokeStyle = k % 2 ? INK.red : INK.blue; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.moveTo(ox - 8, py + 74); x.bezierCurveTo(ox + w * .3, py + 58, ox + w * .6, py + 80, ox + w + 10, py + 62); x.stroke(); ox += w + gap; } }
   text(x, rs(now), 146, py + (old.length ? 176 : 152), old.length ? `700 104px ${HAND}` : `126px ${HEAD}`, old.length ? (who ? INK.blue : INK.red) : INK.black, d.signed ? 480 : 780, 'left');
-  if (n > 1) text(x, `“${SAYS[who][line]}” ${who ? g : s}`, 148, py + 222, `700 31px ${HAND}`, who ? INK.blue : INK.red, 784, 'left'); else text(x, 'Two shoes. One payment. No tears.', 148, py + 214, `29px ${TYPE}`, INK.black, 784, 'left');
+  if (n > 1) text(x, `“${w0.says[who][line]}” ${who ? g : s}`, 148, py + 222, `700 31px ${HAND}`, who ? INK.blue : INK.red, 784, 'left'); else text(x, L.first, 148, py + 214, `29px ${TYPE}`, INK.black, 784, 'left');
 
-  y = 1266; const all = [...d.rules.map(i => RULES[i])]; if (d.own) all[all.length - 1] = d.own;
+  y = 1266; const all = [...d.rules.map(i => w0.rules[i])]; if (d.own) all[all.length - 1] = d.own;
   // the biggest lettering that still leaves room for the thumbs
   const size = [34, 32, 30, 28].find(z => { x.font = `${z}px ${TYPE}`; return all.reduce((h, t) => h + wrap(x, t, 786).length * z * 1.21 + 13, 0) < 292; }) || 27, step = size * 1.21;
   all.forEach((t, i) => { text(x, `${i + 1}.`, 126, y, `${size + 6}px ${HEAD}`, INK.rose, 0, 'left'); x.font = `${size}px ${TYPE}`; x.fillStyle = INK.black; for (const l of wrap(x, t, 786)) { x.fillText(l, 174, y); y += step; } y += 13; });
 
   // thumbs
-  for (const [i, cx, name, role] of [[0, 290, s, 'For the bride’s side'], [1, 790, g, 'The barefoot groom']]) {
+  for (const [i, cx, name, role] of [[0, 290, s, L.bride], [1, 790, g, L.groom]]) {
     x.setLineDash([9, 8]); x.strokeStyle = INK.black; x.lineWidth = 2.4; x.strokeRect(cx - 80, 1562, 160, 180); x.setLineDash([]);
-    const on = i ? d.signed : d.stamped, press = o.press === i ? o.ink : 0; if (on || press) { x.save(); x.globalAlpha = 1; if (!on) { x.beginPath(); x.rect(cx - 80, 1742 - 180 * press, 160, 180 * press); x.clip(); } thumb(x, cx, 1652, name + i, .98, i ? .14 : -.12); x.restore(); } else text(x, 'thumb here', cx, 1660, `25px ${TYPE}`, '#1b1a2299', 150);
+    const on = i ? d.signed : d.stamped, press = o.press === i ? o.ink : 0; if (on || press) { x.save(); x.globalAlpha = 1; if (!on) { x.beginPath(); x.rect(cx - 80, 1742 - 180 * press, 160, 180 * press); x.clip(); } thumb(x, cx, 1652, name + i, .98, i ? .14 : -.12); x.restore(); } else text(x, L.thumb, cx, 1660, `25px ${TYPE}`, '#1b1a2299', 150);
     text(x, name, cx, 1784, `700 40px ${HAND}`, i ? INK.blue : INK.red, 380); text(x, role, cx, 1813, `23px ${TYPE}`, INK.black, 380);
   }
-  if (d.stamped) aunty(x, 540, 1668); if (d.signed) done(x, 792, 1052);
+  if (d.stamped) aunty(x, 540, 1668, L.seen); if (d.signed) done(x, 792, 1052, L.done);
   x.fillStyle = INK.green; x.fillRect(94, 1824, W - 188, 4); x.fillStyle = INK.paper; x.fillRect(180, 1838, W - 360, 46); text(x, 'hellopitara.netlify.app/joota-chupai', W / 2, 1871, '600 31px Hind', INK.green, 700);
 };
 const ready = Promise.race([Promise.all([`84px ${HEAD}`, '31px "Special Elite"', `700 44px ${HAND}`, '700 26px Hind', '600 31px Hind'].map(f => document.fonts.load(f, 'A₹शा'))), new Promise(r => setTimeout(r, 4000))]).catch(() => {}).then(() => { top = stampTop(); });
-return { draw, ready, thumb, RULES, SAYS, INK, rs };
+return { draw, ready, INK, rs };
 })();

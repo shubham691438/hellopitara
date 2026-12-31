@@ -1,21 +1,27 @@
-// The deal: the bride's side stamps a price, the groom signs or bargains, and the link carries everything back and forth.
+// The deal happens face to face: one phone is held between both sides, the screen turns to whoever's turn it is, and both thumbs seal it.
+// If the two sides are apart, a link carries the same deal back and forth instead.
 // All of it travels after the # in the link, so nothing typed here reaches the server. Anyone can edit a link, so it is checked in read().
 (() => {
+let W = WORDS.en; // the lines in the chosen language
 const P = window.PAPER, $ = s => document.querySelector(s), desk = $('#desk'), view = $('#view'), cv = $('#paper'), ui = $('#ui'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), track = (n, v) => window.count?.(n, v), wait = ms => new Promise(r => setTimeout(r, ms));
 const HOME = location.origin + location.pathname, MAX = 999999999, ROUNDS = 8, tidy = (s, n) => String(s ?? '').trim().replace(/\s+/g, ' ').slice(0, n);
-const pick = n => { const a = P.RULES.map((_, i) => i), o = []; while (o.length < n) o.push(...a.splice(Math.floor(Math.random() * a.length), 1)); return o; };
-const fresh = () => ({ b: 'Meera', g: 'Arjun', s: 'Riya', rules: [1, 2, 7, 3], own: '', offers: [[21000, 0]], stamped: false, signed: false });
+const pick = n => { const a = W.rules.map((_, i) => i), o = []; while (o.length < n) o.push(...a.splice(Math.floor(Math.random() * a.length), 1)); return o; };
+const fresh = () => ({ b: 'Meera', g: 'Arjun', s: 'Riya', rules: [1, 2, 7, 3], own: '', hi: W === WORDS.hi, offers: [[21000, 0]], stamped: false, signed: false });
 let d = fresh(), press = null;
+// `here` means both sides share this screen. `still` stops it turning, for people standing side by side.
+let here = false, still = false; const small = () => matchMedia('(max-width:899px)').matches, play = v => { document.body.classList.toggle('play', v); if (v) scrollTo(0, 0); }, face = groom => desk.classList.toggle('flip', here && !still && small() && groom);
 
 /* links */
-const pack = () => HOME + '#' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([1, d.b, d.g, d.s, d.rules, d.own, d.offers, d.signed ? 1 : 0])))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const pack = () => HOME + '#' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([1, d.b, d.g, d.s, d.rules, d.own, d.offers, d.signed ? 1 : 0, d.hi ? 1 : 0])))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const speak = hi => { W = hi ? WORDS.hi : WORDS.en; d.hi = hi; $('#desk h1').textContent = W.h1; ui.lang = hi ? 'hi-Latn' : 'en'; try { localStorage.setItem('deal-lang', hi ? 'hi' : 'en'); } catch {} };
 const read = () => { try {
-  const [v, b, g, s, rules, own, offers, signed] = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
-  const o = { b: tidy(b, 16), g: tidy(g, 16), s: tidy(s, 20), rules, own: tidy(own, 70), offers, stamped: true, signed: signed === 1 };
-  const good = v === 1 && o.b && o.g && o.s && Array.isArray(rules) && rules.length === 4 && rules.every(i => Number.isInteger(i) && P.RULES[i]) && Array.isArray(offers) && offers.length && offers.length <= ROUNDS && offers.every(x => Array.isArray(x) && Number.isInteger(x[0]) && x[0] > 0 && x[0] <= MAX && Number.isInteger(x[1]) && P.SAYS[0][x[1]]);
+  const [v, b, g, s, rules, own, offers, signed, hi] = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+  const o = { b: tidy(b, 16), g: tidy(g, 16), s: tidy(s, 20), rules, own: tidy(own, 70), offers, stamped: true, signed: signed === 1, hi: hi === 1 };
+  const good = v === 1 && o.b && o.g && o.s && Array.isArray(rules) && rules.length === 4 && rules.every(i => Number.isInteger(i) && WORDS.en.rules[i]) && Array.isArray(offers) && offers.length && offers.length <= ROUNDS && offers.every(x => Array.isArray(x) && Number.isInteger(x[0]) && x[0] > 0 && x[0] <= MAX && Number.isInteger(x[1]) && WORDS.en.says[0][x[1]]);
   return good ? o : null;
 } catch { return null; } };
+const kept = { get: () => { try { return localStorage.getItem('deal-here'); } catch { return null; } }, set: v => { try { v ? localStorage.setItem('deal-here', v) : localStorage.removeItem('deal-here'); } catch {} } }; // a deal survives a closed tab
 const mine = { get: () => { try { return localStorage.getItem('deal'); } catch { return null; } }, set: v => { try { localStorage.setItem('deal', v); } catch {} } };
 
 /* sound */
@@ -30,37 +36,38 @@ const aim = () => {
   const y = spot && !wide ? Math.min(0, Math.max(h - tall, h / 2 - SPOTS[spot] / 1920 * tall)) : (h - tall) / 2; cv.style.width = k + 'px'; cv.style.transform = `translate(${(w - k) / 2}px,${y}px)`;
 };
 const draw = () => P.draw(cv, d, press || {}); new ResizeObserver(aim).observe(view);
-const show = (html, where = null) => { spot = where; ui.innerHTML = html; aim(); draw(); ui.querySelector('h2')?.focus({ preventScroll: true }); };
+const far = document.createElement('div'); far.id = 'far'; desk.insertBefore(far, view);
+const show = (html, where = null) => { desk.classList.remove('both'); far.innerHTML = ''; spot = where; ui.innerHTML = html; aim(); draw(); ui.querySelector('h2')?.focus({ preventScroll: true }); };
 const on = (s, f, ev = 'click') => ui.querySelectorAll(s).forEach(e => e.addEventListener(ev, x => { wake(); f(x.currentTarget, x); }));
 const say = t => { const n = ui.querySelector('.note'); if (n) n.textContent = t; };
 const jolt = () => { if (calm) return; view.classList.remove('jolt'); void view.offsetWidth; view.classList.add('jolt'); };
 
 /* making one */
 const who = () => {
-  show(`<h2 tabindex="-1">Whose shoes are in danger?</h2><div class="two"><label>Groom<input name="g" maxlength="16" value="${esc(d.g)}" autocomplete="off"></label><label>Bride<input name="b" maxlength="16" value="${esc(d.b)}" autocomplete="off"></label></div><label>Who will steal them?<input name="s" maxlength="20" value="${esc(d.s)}" autocomplete="off"></label><p class="note" role="status"></p><button class="go">Name the price</button>`, 'names');
-  on('input', e => { d[e.name] = tidy(e.value, e.maxLength); draw(); }, 'input'); on('input', e => e.select(), 'focus');
-  on('.go', () => { const e = [...ui.querySelectorAll('input')].find(i => !tidy(i.value, 20)); if (e) { say('Fill in all three names.'); return e.focus(); } price(); });
+  show(`<div class="lang" role="group" aria-label="Language"><button data-l="" aria-pressed="${!d.hi}">English</button><button data-l="1" aria-pressed="${d.hi}">Hinglish</button></div><h2 tabindex="-1">${W.who}</h2><div class="two"><label>${W.groom}<input name="g" maxlength="16" value="${esc(d.g)}" autocomplete="off"></label><label>${W.bride}<input name="b" maxlength="16" value="${esc(d.b)}" autocomplete="off"></label></div><label>${W.thief}<input name="s" maxlength="20" value="${esc(d.s)}" autocomplete="off"></label><p class="note" role="status"></p><button class="go">${W.toPrice}</button>`, 'names');
+  on('[data-l]', b => { speak(!!b.dataset.l); who(); }); on('input', e => { d[e.name] = tidy(e.value, e.maxLength); draw(); }, 'input'); on('input', e => e.select(), 'focus');
+  on('.go', () => { const e = [...ui.querySelectorAll('input')].find(i => !tidy(i.value, 20)); if (e) { say(W.names); return e.focus(); } price(); });
 };
 const price = () => {
-  show(`<h2 tabindex="-1">What will ${esc(d.g)} pay?</h2><label>Opening price in ₹<input name="n" inputmode="numeric" maxlength="13" value="${d.offers[0][0].toLocaleString('en-IN')}" autocomplete="off"></label><div class="chips">${[5101, 21000, 51000, 1000001].map(n => `<button type="button" data-n="${n}">${P.rs(n)}</button>`).join('')}</div><p class="note" role="status">Start silly. They will bargain.</p><button class="go">Write the rules</button><button class="plain">Back</button>`, 'price');
+  show(`<h2 tabindex="-1">${W.pay(esc(d.g))}</h2><label>${W.opening}<input name="n" inputmode="numeric" maxlength="13" value="${d.offers[0][0].toLocaleString('en-IN')}" autocomplete="off"></label><div class="chips">${[5101, 21000, 51000, 1000001].map(n => `<button type="button" data-n="${n}">${P.rs(n)}</button>`).join('')}</div><p class="note" role="status">${W.silly}</p><button class="go">${W.toRules}</button><button class="plain">${W.back}</button>`, 'price');
   const i = ui.querySelector('input'), set = n => { d.offers = [[Math.min(MAX, n), 0]]; draw(); };
   on('input', () => { const n = Number(i.value.replace(/\D/g, '')); i.value = n ? n.toLocaleString('en-IN') : ''; if (n) set(n); }, 'input'); on('[data-n]', b => { set(+b.dataset.n); i.value = d.offers[0][0].toLocaleString('en-IN'); });
-  on('.go', () => { if (!i.value) { say('Write a price first.'); return i.focus(); } rules(); }); on('.plain', who);
+  on('.go', () => { if (!i.value) { say(W.noPrice); return i.focus(); } rules(); }); on('.plain', who);
 };
 const rules = () => {
-  show(`<h2 tabindex="-1">Set the terms</h2><label>Add your own rule (optional)<input name="o" maxlength="70" value="${esc(d.own)}" placeholder="Jiju pays for our Goa trip" autocomplete="off"></label><button class="go two" id="mix">Give me funnier rules</button><button class="go" id="next">Make it official</button><button class="plain">Back</button>`, 'rules');
+  show(`<h2 tabindex="-1">${W.terms}</h2><label>${W.own}<input name="o" maxlength="70" value="${esc(d.own)}" placeholder="${W.ownEg}" autocomplete="off"></label><button class="go two" id="mix">${W.mix}</button><button class="go" id="next">${W.official}</button><button class="plain">${W.back}</button>`, 'rules');
   on('input', e => { d.own = tidy(e.value, 70); draw(); }, 'input'); on('#mix', () => { d.rules = pick(4); thud(.3); draw(); }); on('#next', () => sign(0)); on('.plain', price);
 };
 
 /* the thumb: hold it down and the print fills in */
 const sign = side => {
   const mine = side === 1, name = mine ? d.g : d.s;
-  show(`<h2 tabindex="-1">${esc(name)}, ${side && !mine ? 'press to seal the deal' : 'put your thumb here'}</h2><button class="pad" aria-label="Press and hold to sign as ${esc(name)}"><span></span></button><p class="note" role="status">Press and hold. It’s ink, so there’s no going back.</p><button class="plain">Back</button>`, 'thumb');
+  show(`<h2 tabindex="-1">${side && !mine ? W.seal(esc(name)) : W.put(esc(name))}</h2><button class="pad" aria-label="${W.signAs(esc(name))}"><span></span></button><p class="note" role="status">${W.hold}</p><button class="plain">${W.back}</button>`, 'thumb');
   const pad = ui.querySelector('.pad'), T = 900; let t0 = 0, raf = 0, over = false;
-  const finish = async () => { if (over) return; over = true; cancelAnimationFrame(raf); press = null; if (side) d.signed = true; else d.stamped = true; draw(); thud(1.2); jolt(); track(side || d.offers.length > 1 ? 'contract_signed' : 'contract_stamped', { rounds: d.offers.length }); pad.disabled = true; await wait(calm ? 400 : 1000); d.signed ? deal() : send(); };
+  const finish = async () => { if (over) return; over = true; cancelAnimationFrame(raf); press = null; if (side) d.signed = true; else d.stamped = true; draw(); thud(1.2); jolt(); track(side || d.offers.length > 1 ? 'contract_signed' : 'contract_stamped', { rounds: d.offers.length }); pad.disabled = true; await wait(calm ? 400 : 1000); d.signed ? deal() : meet(); };
   const tick = t => { const k = Math.min(1, (t - t0) / T); press = { press: side ? 1 : 0, ink: k }; pad.style.setProperty('--k', k); draw(); if (k >= 1) return finish(); raf = requestAnimationFrame(tick); };
   const down = e => { if (over) return; e.preventDefault(); wake(); try { pad.setPointerCapture(e.pointerId); } catch {} t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
-  const up = () => { if (over || !t0) return; t0 = 0; cancelAnimationFrame(raf); press = null; pad.style.setProperty('--k', 0); draw(); say('Hold a little longer.'); };
+  const up = () => { if (over || !t0) return; t0 = 0; cancelAnimationFrame(raf); press = null; pad.style.setProperty('--k', 0); draw(); say(W.longer); };
   pad.addEventListener('pointerdown', down); for (const e of ['pointerup', 'pointercancel']) pad.addEventListener(e, up); pad.addEventListener('contextmenu', e => e.preventDefault());
   pad.addEventListener('click', e => { if (e.detail === 0) { wake(); finish(); } }); // keyboard and screen readers sign with one press
   on('.plain', () => { over = true; cancelAnimationFrame(raf); press = null; d.offers.length > 1 || side ? turn() : rules(); });
@@ -68,41 +75,61 @@ const sign = side => {
 
 /* sending it across */
 const other = () => d.offers.length % 2 ? d.g : d.s; // whose turn it is after the last price
-const letter = () => { const [n, l] = d.offers.at(-1), p = P.rs(n); return d.signed ? `Deal done! ${d.g} will pay ${p} for two shoes. See the signed contract: ` : d.offers.length === 1 ? `${d.g}, your shoes will not survive this wedding. ${d.s} wants ${p}. Sign the contract or bargain: ` : d.offers.length % 2 ? `“${P.SAYS[0][l]}” ${d.s} now wants ${p}. Your move, ${d.g}: ` : `“${P.SAYS[1][l]}” ${d.g} will pay ${p}. Your move, ${d.s}: `; };
+const letter = () => { const [n, l] = d.offers.at(-1), p = P.rs(n), L = W.letter; return d.signed ? L.done(d.g, p) : d.offers.length === 1 ? L.first(d.g, d.s, p) : d.offers.length % 2 ? L.bride(W.says[0][l], d.s, p, d.g) : L.groom(W.says[1][l], d.g, p, d.s); };
 // Sharing has to start inside the tap. Without a share menu, the message is copied instead.
-const pass = async () => { const msg = letter() + pack(); mine.set(pack().split('#')[1]); track('contract_sent', { rounds: d.offers.length }); if (navigator.share) { try { await navigator.share({ text: msg }); return say('Sent. Now wait for the reply.'); } catch (e) { if (e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(msg); say(`Message copied. Paste it to ${other()}.`); } catch { say(msg); } };
+const pass = async () => { const msg = letter() + pack(); mine.set(pack().split('#')[1]); track('contract_sent', { rounds: d.offers.length }); if (navigator.share) { try { await navigator.share({ text: msg }); return say(W.sent); } catch (e) { if (e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(msg); say(W.copied(other())); } catch { say(msg); } };
 let file = null; const make = () => cv.toBlob(b => { file = new File([b], 'joota-chupai-contract.jpg', { type: 'image/jpeg' }); }, 'image/jpeg', .92);
 const picture = async () => {
-  if (!file) return say('Still drying. Try again in a second.'); track('contract_saved', { signed: d.signed }); const s = { files: [file] }; if (/Android/.test(navigator.userAgent)) s.text = `Make your own joota chupai contract, free: ${HOME}`;
+  if (!file) return say(W.wet); track('contract_saved', { signed: d.signed }); const s = { files: [file] }; if (/Android/.test(navigator.userAgent)) s.text = `${W.make} ${HOME}`;
   if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.(s)) { try { return await navigator.share(s); } catch (e) { if (e.name === 'AbortError') return; } }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); say('Contract saved.');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); say(W.saved);
 };
-const tools = () => { file = null; make(); on('#send', pass); on('#pic', picture); on('#print', () => { track('contract_printed'); print(); }); on('#new', () => { if (location.hash) { history.pushState(null, '', location.pathname); } d = fresh(); who(); }); };
-const send = () => {
-  const first = d.offers.length === 1; show(`<h2 tabindex="-1">${first ? `Now warn ${esc(d.g)}` : `Send it back to ${esc(other())}`}</h2><p>${first ? `${esc(d.g)} opens the link, then signs or bargains. Every refused price stays on the paper.` : 'They can sign it or fight for a better price.'}</p><button class="go" id="send">Send to ${esc(other())}</button><p class="note" role="status"></p><div class="row"><button class="plain" id="pic">Share the picture</button><button class="plain" id="print">Print</button><button class="plain" id="new">Start again</button></div>`); tools();
+// the contract is stamped: go and find the groom
+const meet = () => {
+  show(`<h2 tabindex="-1">${W.find(esc(d.g))}</h2><p>${small() ? W.flat : W.sit}</p><button class="go" id="now">${W.start(esc(d.g))}</button><button class="go two" id="send">${W.apart}</button><p class="note" role="status"></p><div class="row"><button class="plain" id="print">${W.print}</button><button class="plain" id="pic">${W.picture}</button><button class="plain" id="new">${W.again}</button></div>`); tools();
+  on('#now', () => { here = true; kept.set(pack().split('#')[1]); track('contract_face_to_face'); play(true); turn(); });
 };
+const tools = () => { file = null; make(); on('#send', pass); on('#pic', picture); on('#print', () => { track('contract_printed'); print(); }); on('#new', () => { if (location.hash) { history.pushState(null, '', location.pathname); } d = fresh(); here = false; kept.set(''); play(false); face(false); who(); }); };
+const send = () => { show(`<h2 tabindex="-1">${W.back2(esc(other()))}</h2><p>${W.back2p}</p><button class="go" id="send">${W.sendTo(esc(other()))}</button><p class="note" role="status"></p><div class="row"><button class="plain" id="pic">${W.picture}</button><button class="plain" id="new">${W.again}</button></div>`); tools(); };
 
 /* the other side opens it */
 const turn = () => {
-  const n = d.offers.length, [p, l] = d.offers.at(-1), groom = n % 2 === 1, name = groom ? d.g : d.s, end = n >= ROUNDS || (n > 1 && Math.abs(d.offers.at(-1)[0] - d.offers.at(-2)[0]) < 200);
-  show(`<h2 tabindex="-1">${n === 1 ? `${esc(name)}, your shoes are in danger` : `${esc(name)}, the price is now ${P.rs(p)}`}</h2><p>${n === 1 ? `${esc(d.s)} will steal them at the wedding and wants <b>${P.rs(p)}</b>.` : `“${esc(P.SAYS[groom ? 0 : 1][l])}” says ${esc(groom ? d.s : d.g)}.`}${end ? ' This is the last round.' : ''}</p>${end ? '' : `<button class="go" id="bar">${groom ? 'Bargain' : 'Ask for more'}</button>`}<button class="go${end ? '' : ' two'}" id="sig">${groom ? `Sign and pay ${P.rs(p)}` : `Accept ${P.rs(p)}`}</button>`);
+  const n = d.offers.length, [p, l] = d.offers.at(-1), groom = n % 2 === 1; face(groom); const name = groom ? d.g : d.s, end = n >= ROUNDS || (n > 1 && Math.abs(d.offers.at(-1)[0] - d.offers.at(-2)[0]) < 200);
+  show(`<h2 tabindex="-1">${n === 1 ? W.danger(esc(name)) : W.now(esc(name), P.rs(p))}</h2><p>${n === 1 ? W[here ? 'has' : 'will'](esc(d.s), P.rs(p)) : W.quote(esc(W.says[groom ? 0 : 1][l]), esc(groom ? d.s : d.g))}${end ? ' ' + W.last : ''}</p>${end ? '' : `<button class="go" id="bar">${groom ? W.bargain : W.more}</button>`}<button class="go${end ? '' : ' two'}" id="sig">${groom ? W.sign(P.rs(p)) : W.accept(P.rs(p))}</button>${here ? `<div class="row">${small() ? `<button class="plain" id="still">${still ? W.turns : W.still}</button>` : ''}<button class="plain" id="new">${W.again}</button></div>` : ''}`);
+  if (here) { on('#new', () => { d = fresh(); here = false; kept.set(''); play(false); face(false); who(); }); on('#still', () => { still = !still; turn(); }); }
   // When her side accepts, the groom already named this price, so his thumb goes on too.
-  on('#bar', bargain); on('#sig', () => groom ? sign(1) : sign(1.5));
+  on('#bar', bargain); on('#sig', () => here && small() ? both(groom ? 1 : 1.5) : groom ? sign(1) : sign(1.5));
 };
+// Prices people really say out loud: they end in one, for luck.
+const LUCKY = [11, 51, 101, 251, 501, 1101, 2101, 3101, 5101, 7101, 11001, 15001, 21001, 25001, 31001, 41001, 51001, 75001, 101001, 151001, 251001, 501001, 1000001, 2100001, 5100001, 10000001, 51000001, 100000001];
 const bargain = () => {
-  const groom = d.offers.length % 2 === 1, last = d.offers.at(-1)[0], prev = d.offers.at(-2)?.[0], lo = groom ? (prev || Math.max(1, Math.round(last * .01))) : last, hi = groom ? last : prev, keep = d.offers, round = v => { const s = hi - lo > 20000 ? 1000 : hi - lo > 2000 ? 100 : 50, n = Math.round(v / s) * s + 1; return Math.max(lo + 1, Math.min(hi - 1, n)); };
-  let line = Math.floor(Math.random() * 6), at = groom ? 12 : 72; const put = () => { d.offers = [...keep, [round(lo + (hi - lo) * at / 100), line]]; draw(); const o = ui.querySelector('output'); if (o) o.textContent = P.rs(d.offers.at(-1)[0]); };
-  put(); show(`<h2 tabindex="-1">${groom ? 'What will you really pay?' : 'How much will you come down?'}</h2><label>Your price <output>${P.rs(d.offers.at(-1)[0])}</output><input type="range" min="2" max="98" value="${at}"></label><button class="go two" id="why">Change my excuse</button><button class="go" id="ok">Cross it out and send</button><button class="plain">Back</button>`, 'price');
-  if (!groom) ui.querySelector('#why').textContent = 'Change my insult';
-  on('input', e => { at = +e.value; put(); }, 'input'); on('#why', () => { line = (line + 1) % 6; thud(.25); put(); }); on('#ok', async () => { thud(1); jolt(); track('contract_countered', { round: d.offers.length }); await wait(calm ? 100 : 550); send(); }); on('.plain', () => { d.offers = keep; turn(); });
+  const groom = d.offers.length % 2 === 1, last = d.offers.at(-1)[0], prev = d.offers.at(-2)?.[0], lo = groom ? (prev || Math.max(0, Math.round(last * .008))) : last, hi = groom ? last : prev, keep = d.offers, fit = n => Math.max(lo + 1, Math.min(hi - 1, n));
+  let all = LUCKY.filter(n => n > lo && n < hi); if (all.length < 4) all = [...new Set([...all, ...[.2, .4, .6, .8].map(k => fit(Math.round((lo + (hi - lo) * k) / 100) * 100 + 1))])].sort((a, b) => a - b);
+  const some = all.length > 6 ? [...Array(6)].map((_, i) => all[Math.round(i * (all.length - 1) / 5)]) : all, step = [10, 50, 100, 500, 1000, 5000, 10000, 100000, 1000000].findLast(s => s <= Math.max(10, (hi - lo) / 15)); let line = Math.floor(Math.random() * 6), now = some[groom ? Math.min(1, some.length - 1) : Math.max(0, some.length - 2)];
+  const put = () => { d.offers = [...keep, [now, line]]; draw(); const o = ui.querySelector('output'); if (o) o.textContent = P.rs(now); ui.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === now)); };
+  put(); show(`<h2 tabindex="-1">${groom ? W.really : W.down}</h2><div class="step"><button data-by="-1" aria-label="${W.less}">−</button><output>${P.rs(now)}</output><button data-by="1" aria-label="${W.plus}">+</button></div><div class="chips six">${some.map(n => `<button type="button" data-n="${n}">${P.rs(n)}</button>`).join('')}</div><button class="go two" id="why">${groom ? W.excuse : W.insult}</button><button class="go" id="ok">${here ? W.say : W.cross}</button><button class="plain">${W.back}</button>`, 'price'); put();
+  on('[data-n]', b => { now = +b.dataset.n; put(); }); on('[data-by]', b => { now = fit(Math.round((now - 1) / step + +b.dataset.by) * step + 1); put(); }); on('#why', () => { line = (line + 1) % 6; thud(.25); put(); }); on('.plain', () => { d.offers = keep; turn(); });
+  on('#ok', async b => { if (b.disabled) return; b.disabled = true; thud(1); jolt(); track('contract_countered', { round: d.offers.length, here }); if (here) kept.set(pack().split('#')[1]); await wait(calm ? 300 : here ? 1100 : 550); here ? turn() : send(); });
+};
+
+/* face to face, the deal is sealed by both sides at once: one thumb at each end of the phone */
+const both = side => {
+  face(false); show(`<button class="pad" data-i="0" aria-label="${W.signAs(esc(d.s))}"><span></span></button><h2 tabindex="-1">${W.thumb(esc(d.s))}</h2><p class="note" role="status">${W.both}</p><div class="row"><button class="plain" id="back">${W.back}</button><button class="plain" id="one">${W.one}</button></div>`, 'price');
+  far.innerHTML = `<button class="pad" data-i="1" aria-label="${W.signAs(esc(d.g))}"><span></span></button><h2>${W.thumb(esc(d.g))}</h2>`; desk.classList.add('both'); aim();
+  const pads = [...desk.querySelectorAll('.pad')], held = {}, T = 1300; let t0 = 0, raf = 0, over = false; const fill = k => pads.forEach(p => p.style.setProperty('--k', k));
+  const finish = async () => { over = true; press = null; d.signed = true; draw(); thud(1.3); jolt(); track('contract_signed', { rounds: d.offers.length, here: true }); await wait(calm ? 400 : 1100); deal(); };
+  const tick = t => { if (over) return; const k = Math.min(1, (t - t0) / T); press = { press: 1, ink: k }; fill(k); draw(); if (k >= 1) return finish(); raf = requestAnimationFrame(tick); };
+  const check = () => { if (over) return; cancelAnimationFrame(raf); if (held[0] && held[1]) { say(W.holdIt); t0 = performance.now(); raf = requestAnimationFrame(tick); } else { press = null; fill(0); draw(); say(held[0] ? W.you(d.g) : held[1] ? W.you(d.s) : W.both); } pads.forEach((p, i) => p.classList.toggle('on', !!held[p.dataset.i])); };
+  for (const p of pads) { const i = p.dataset.i; p.addEventListener('pointerdown', e => { e.preventDefault(); wake(); try { p.setPointerCapture(e.pointerId); } catch {} held[i] = true; navigator.vibrate?.(20); check(); }); for (const e of ['pointerup', 'pointercancel']) p.addEventListener(e, () => { held[i] = false; check(); }); p.addEventListener('contextmenu', e => e.preventDefault()); p.addEventListener('click', e => { if (e.detail === 0) sign(side); }); }
+  on('#back', () => { over = true; cancelAnimationFrame(raf); press = null; turn(); }); on('#one', () => { over = true; cancelAnimationFrame(raf); press = null; face(side === 1); sign(side); });
 };
 const deal = () => {
-  const p = P.rs(d.offers.at(-1)[0]); dhol(); confetti(); show(`<h2 tabindex="-1">Deal done at ${p}</h2><p>${d.offers.length > 1 ? `It started at ${P.rs(d.offers[0][0])}. ${esc(d.g)} may keep both feet.` : `${esc(d.g)} didn’t even bargain. This family will remember.`}</p><button class="go" id="pic">Show the whole family</button><button class="go two" id="send">Send the signed deal</button><p class="note" role="status"></p><p>Next, let every guest join the shoe war. <a href="../shaadi/">Make a free wedding invite they can play</a></p><div class="row"><button class="plain" id="new">Make another</button><button class="plain" id="print">Print</button><a class="plain" href="https://www.instagram.com/hellopitara/">@hellopitara</a></div>`); tools();
+  const p = P.rs(d.offers.at(-1)[0]), met = here; here = false; kept.set(''); play(false); face(false); dhol(); confetti(); show(`<h2 tabindex="-1">${W.done(p)}</h2><p>${d.offers.length > 1 ? W.from(P.rs(d.offers[0][0]), esc(d.g)) : W.easy(esc(d.g))}${met ? W.photo : ''}</p><button class="go" id="pic">${W.family}</button>${met ? '' : `<button class="go two" id="send">${W.signed}</button>`}<p class="note" role="status"></p><p>${W.next} <a href="../shaadi/">${W.invite}</a></p><div class="row"><button class="plain" id="new">${W.another}</button><button class="plain" id="print">${W.printIt}</button><a class="plain" href="https://www.instagram.com/hellopitara/">@hellopitara</a></div>`); tools();
 };
-const waiting = () => { show(`<h2 tabindex="-1">Waiting for ${esc(other())}</h2><p>You’ve sent this one. When they reply, open the new link they send you.</p><button class="go" id="send">Send it again</button><p class="note" role="status"></p><div class="row"><button class="plain" id="pic">Share the picture</button><button class="plain" id="me">I’m ${esc(other())}</button><button class="plain" id="new">Start again</button></div>`); tools(); on('#me', turn); };
+const waiting = () => { show(`<h2 tabindex="-1">${W.wait(esc(other()))}</h2><p>${W.waitP}</p><button class="go" id="send">${W.resend}</button><p class="note" role="status"></p><div class="row"><button class="plain" id="pic">${W.picture}</button><button class="plain" id="me">${W.iam(esc(other()))}</button><button class="plain" id="new">${W.again}</button></div>`); tools(); on('#me', turn); };
 const confetti = () => { if (calm) return; const box = document.createElement('div'); box.className = 'rain'; box.setAttribute('aria-hidden', 'true'); const c = ['#ffb300', '#f4661b', '#b5305a', '#4a2f9e']; box.innerHTML = [...Array(46)].map((_, i) => `<i style="left:${Math.random() * 100}%;background:${c[i % 4]};animation-delay:${Math.random() * .9}s;animation-duration:${1.8 + Math.random() * 1.6}s"></i>`).join(''); desk.append(box); setTimeout(() => box.remove(), 4600); };
 
-const open = () => { const got = read(); if (got) { d = got; document.body.classList.add('guest'); if (d.signed) return deal(); if (mine.get() === location.hash.slice(1)) return waiting(); track('contract_opened', { round: d.offers.length }); return turn(); } d = fresh(); who(); if (location.hash.length > 1) say('That link was cut short, so here’s a new contract.'); };
+const open = () => { const got = read(); if (got) { d = got; speak(d.hi); document.body.classList.add('guest'); if (d.signed) return deal(); if (mine.get() === location.hash.slice(1)) return waiting(); track('contract_opened', { round: d.offers.length }); return turn(); } const old = location.hash.length > 1 ? null : kept.get(); if (old) { history.replaceState(null, '', '#' + old); const back = read(); history.replaceState(null, '', location.pathname); if (back) { d = back; speak(d.hi); here = true; document.body.classList.add('guest'); play(true); return turn(); } } let hi = false; try { hi = localStorage.getItem('deal-lang') === 'hi'; } catch {} speak(hi); d = fresh(); who(); if (location.hash.length > 1) say(W.cut); };
 addEventListener('hashchange', () => location.reload()); addEventListener('popstate', () => location.reload());
 P.ready.then(open);
 })();
