@@ -9,7 +9,8 @@ const KINDS = {
   friend: { name: 'My friend', crime: f => `being ${f}’s favourite person without a licence`, plan: ['Pizza, a terrible film and no talking about exes', 'Brunch with me, and you’re not allowed to be late'], ev: ['Said “five minutes away” from the shower', 'Sent a nine-minute voice note and called it quick', 'Knows far too much about me', 'Laughs before finishing the joke, every time', 'Says “one episode”. It has never been one'] } };
 // A name typed on the homepage's quick trial is filled in here. It stays in this browser tab.
 const known = () => { try { return tidy(sessionStorage.getItem('court-name'), 18); } catch { return ''; } };
-const fresh = () => ({ k: 'love', to: known(), from: '', ev: KINDS.love.ev.slice(0, 3), plan: KINDS.love.plan[0] });
+const kind = () => { try { const k = sessionStorage.getItem('court-kind'); return Object.hasOwn(KINDS, k) ? k : 'love'; } catch { return 'love'; } };
+const fresh = () => { const k = kind(); return { k, to: known(), from: '', ev: KINDS[k].ev.slice(0, 3), plan: KINDS[k].plan[0] }; };
 let d = fresh(), preview = false, end = '', sign = [];
 
 /* links */
