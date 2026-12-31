@@ -10,9 +10,29 @@ A gift you play, not unwrap.
 
 **Play the birthday:** https://hellopitara.netlify.app/birthday/
 
+**Make a wedding invite:** https://hellopitara.netlify.app/shaadi/
+
 **Draw someone:** https://hellopitara.netlify.app/picture/
 
 **Find your ninja name:** https://hellopitara.netlify.app/ninja/
+
+## Joota Chupai
+
+A wedding invite that guests play. The bride's side steals the groom's shoes, the groom's side guards them, and one live score runs until the wedding.
+
+![Joota Chupai](shaadi/share.jpg)
+
+| Page | What it does |
+|---|---|
+| The tent | Opens into the dates, places, maps and a reply form |
+| Steal | Hold to reach for the shoes, and let go when uncle turns around |
+| Guard | Tap the hands, but not the aunty bringing sweets |
+| The card | A funny wedding duty for each guest, made for Stories |
+| The couple's page | Who is coming, the live score, and changes to the invite |
+
+- Names, places and replies are encrypted on the phone with AES-GCM. The key stays in the link after the `#`, so the server only counts shoes.
+- Every guest's score is its own file, so many guests can play at once without overwriting each other.
+- The dhol and shehnai are made live with the Web Audio API.
 
 ## Hamari Picture
 
@@ -77,7 +97,7 @@ A scroll that opens only with real hand signs, made at the phone's camera. It gi
 - Plain HTML, CSS and JavaScript. No framework and no build step. Short links use one Netlify Function with Netlify Blobs.
 - The view from the train window is drawn live on a canvas.
 - Names, places, memories and games for each gift live in one file per gift, `gift.js`.
-- The order form emails the order through Netlify Forms.
+- The order form emails the shop from a Netlify Function, and keeps a copy in Netlify Forms. The function needs `GMAIL_APP_PASSWORD` in the environment.
 - Works with touch, mouse and keyboard, and respects reduced motion.
 
 ## Run it
@@ -88,6 +108,6 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000
 
-The short links need Netlify, so on a local server Hamari Picture uses its longer links.
+The short links need Netlify, so on a local server Hamari Picture uses its longer links and wedding invites can only be played as the sample.
 
 The people, the photos and the voices in these samples are made up.

@@ -1,9 +1,9 @@
 (() => {
-// Orders are emailed here through Netlify Forms.
+// Orders are emailed here.
 const EMAIL = 'shubhamsingh.builds@gmail.com';
 
 const $ = s => document.querySelector(s), form = $('#form'), after = $('#after');
-const names = { love: 'Love story', birthday: 'Birthday', ninja: 'The Secret Scroll', other: 'Another idea' };
+const names = { love: 'Love story', birthday: 'Birthday', ninja: 'The Secret Scroll', shaadi: 'Wedding invite', other: 'Another idea' };
 const pick = g => { const r = form.querySelector(`[value="${g}"]`); if (r) r.checked = true; };
 pick(new URLSearchParams(location.search).get('gift') in names ? new URLSearchParams(location.search).get('gift') : 'love');
 document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => { pick(a.dataset.pick); count('order_click', { gift: a.dataset.pick }); }));
@@ -34,7 +34,14 @@ const email = async order => {
   if (order === sent) return true;
   form.subject.value = `Gift order for ${form.to.value.trim()}`;
   const body = new URLSearchParams(new FormData(form)); body.set('form-name', 'order');
-  try { const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body, keepalive: true }); if (r.ok) { sent = order; count('order_sent', { gift: form.gift.value }); } return r.ok; } catch { return false; }
+  // Netlify's spam filter silently drops orders with no sentences in them, and then no email is sent. So every order carries one.
+  const day = new Date(form.when.value + 'T12:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }), asked = form.custom.value.trim();
+  body.set('custom', `Hi, I'm ${form.from.value.trim()}. I'd like to order ${{ other: 'a custom gift', shaadi: 'a custom wedding invite' }[form.gift.value] || `the ${names[form.gift.value]} gift`} for ${form.to.value.trim()}, and I need it by ${day}. Please message me on this number so we can plan it together.${asked ? `\n\nWhat I'd like customised: ${asked}` : ''}`);
+  // Two copies: an email straight to the shop, and one saved in Netlify Forms. Either one is enough for the order to count.
+  const say = (url, type, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': type }, body, keepalive: true }).then(r => r.ok, () => false);
+  const done = await Promise.all([say('/api/order', 'application/json', JSON.stringify(Object.fromEntries(new FormData(form)))), say('/', 'application/x-www-form-urlencoded', body)]);
+  if (done.includes(true)) { sent = order; count('order_sent', { gift: form.gift.value }); return true; }
+  return false;
 };
 form.addEventListener('submit', async e => {
   e.preventDefault(); if (!check()) return;

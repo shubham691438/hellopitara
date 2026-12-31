@@ -1,0 +1,17 @@
+// Dhol, shehnai and bangles, all made in the browser.
+window.SOUND = (() => {
+let ac, out, beat = 0; const on = () => { try { if (!ac) { ac = new (window.AudioContext || webkitAudioContext)(); out = ac.createDynamicsCompressor(); out.connect(ac.destination); } ac.resume(); } catch {} };
+const env = (n, at, v, d) => { const g = ac.createGain(), t = ac.currentTime + at; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .004); g.gain.exponentialRampToValueAtTime(.0006, t + d); n.connect(g).connect(out); n.start(t); n.stop(t + d + .02); };
+const osc = (f, at, v, d, to, type = 'sine') => { if (!ac) return; const o = ac.createOscillator(), t = ac.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d * .6); env(o, at, v, d); };
+const slap = (at, v, f = 1500, d = .06) => { if (!ac) return; const n = ac.createBufferSource(), b = ac.createBuffer(1, Math.ceil(d * ac.sampleRate), ac.sampleRate), c = b.getChannelData(0), q = ac.createBiquadFilter(); for (let i = 0; i < c.length; i++) c[i] = Math.random() * 2 - 1; n.buffer = b; q.type = 'bandpass'; q.frequency.value = f; n.connect(q); const g = ac.createGain(), t = ac.currentTime + at; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); q.connect(g).connect(out); n.start(t); };
+const dha = (at = 0, v = .7) => { osc(135, at, v, .3, 62); slap(at, v * .5, 900); osc(390, at, v * .18, .08); }, na = (at = 0, v = .4) => { slap(at, v, 1900); osc(430, at, v * .5, .09, 380, 'triangle'); };
+// a reed: two sawtooths, a slide into every note, a little shake
+const reed = (f, at, d, v = .09, from) => { if (!ac) return; const t = ac.currentTime + at, g = ac.createGain(), q = ac.createBiquadFilter(), l = ac.createOscillator(), lg = ac.createGain(); q.type = 'bandpass'; q.frequency.value = 1500; q.Q.value = .8; l.frequency.value = 5.6; lg.gain.value = f * .011; l.connect(lg); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .05); g.gain.setValueAtTime(v, t + d - .06); g.gain.linearRampToValueAtTime(0, t + d); for (const k of [1, 1.006]) { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime((from || f * .94) * k, t); o.frequency.exponentialRampToValueAtTime(f * k, t + .09); lg.connect(o.frequency); o.connect(q); o.start(t); o.stop(t + d + .02); } q.connect(g).connect(out); l.start(t); l.stop(t + d + .02); };
+const tune = (a, v) => { let t = 0, p; for (const [f, d] of a) { if (f) reed(f, t, d * .97, v, p); p = f || p; t += d; } };
+const P = [1, 0, .5, 0, .5, 1, 0, .5, 1, 0, .5, .5, 1, 0, .5, 0]; // how hard, even = low drum
+return { on, dha, na,
+  open: () => { [0, .12, .24, .5, .62].forEach((t, i) => i % 2 ? na(t) : dha(t)); tune([[523, .3], [587, .2], [659, .5], [784, .25], [698, .2], [659, .3], [587, .25], [523, .9]]); },
+  good: () => { osc(1175, 0, .12, .16, 0, 'triangle'); osc(1760, .06, .12, .3, 0, 'triangle'); dha(0, .5); }, bad: () => { reed(233, 0, .16, .13); reed(196, .15, .34, .13); dha(0, .6); }, tick: () => na(0, .3), hush: () => osc(620, 0, .05, .12, 720),
+  win: () => { [0, .1, .2, .4, .5, .6, .8].forEach((t, i) => i % 3 ? na(t, .5) : dha(t, .9)); tune([[784, .2], [880, .2], [1047, .5], [880, .2], [1047, .7]]); },
+  music: go => { clearInterval(beat); if (!go || !ac) return; let i = 0; beat = setInterval(() => { if (document.hidden) return; const v = P[i % 16]; if (v === 1) dha(0, .45); else if (v) na(0, .2); i++; }, 118); } };
+})();

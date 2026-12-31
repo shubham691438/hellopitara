@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=10">
+<link rel="stylesheet" href="home.css?v=11">
 </head>
 <body>
 <header class="hero">
@@ -18,7 +18,7 @@
     <h1>Give them a gift they play</h1>
     <p>A small game made from your photos, your voice and the jokes only you two get. It opens from a link on their phone.</p>
     <a class="btn" href="#order">Order a gift</a>
-    <span class="free"><a class="plain" href="ninja/">Find your ninja name for free</a><a class="plain" href="picture/">Draw someone for free</a></span>
+    <span class="free"><a class="plain" href="shaadi/">Make a wedding invite for free</a><a class="plain" href="ninja/">Find your ninja name for free</a><a class="plain" href="picture/">Draw someone for free</a></span>
   </div>
   <svg class="trunk" viewBox="44 34 552 566" role="group" aria-label="An open trunk with four gifts inside">
     <defs>
@@ -56,6 +56,15 @@
 
 <main>
 <div id="gifts">
+  <section class="gift shaadi">
+    <img src="img/shaadi.jpg" width="600" height="1067" alt="The wedding invite on a phone: a pink wedding tent with elephants and marigolds, and a button that says Open the tent" loading="lazy">
+    <div><h2>A wedding invite your guests can play</h2>
+      <p>Guests open the tent, then pick a side. The bride’s side steals the groom’s shoes, the groom’s side guards them, and the score runs until the wedding.</p>
+      <p>You get one link for everyone, and a private page that shows who’s coming.</p>
+      <p><b>Want it customised?</b> We add your photos, your voice and funny duties for your own cousins.</p>
+      <p class="cost">Free to make. Custom from ₹499.</p>
+      <a class="btn" href="shaadi/">Make a wedding invite, it’s free</a><a class="plain" href="#order" data-pick="shaadi">Order a custom one</a></div>
+  </section>
   <section class="gift ninja">
     <img src="img/ninja.jpg" width="600" height="1067" alt="The ninja gift on a phone: an angry alarm clock over the rooftops, and a card asking for the fox hand sign" loading="lazy">
     <div><h2>A scroll that opens with hand signs</h2>
@@ -96,6 +105,7 @@
   <div class="terms">
     <h2>Order a gift</h2>
     <p class="price"><b>₹99</b> each for the first 10 orders</p>
+    <p style="margin:-14px 0 22px">Custom wedding invites start at ₹499.</p>
     <ol>
       <li><b>You send this form.</b> It reaches me straight away.</li>
       <li><b>I message you with a date.</b> Then you share the photos and voice notes, and pay by UPI.</li>
@@ -110,6 +120,7 @@
       <label><input type="radio" name="gift" value="love" checked><span>Love story</span></label>
       <label><input type="radio" name="gift" value="birthday"><span>Birthday</span></label>
       <label><input type="radio" name="gift" value="ninja"><span>Secret scroll</span></label>
+      <label><input type="radio" name="gift" value="shaadi"><span>Wedding invite</span></label>
       <label><input type="radio" name="gift" value="other"><span>Another idea</span></label></div></fieldset>
     <div class="two"><p><label for="to">Who is it for?</label><input id="to" name="to" autocomplete="off" maxlength="60" required aria-describedby="to-e"><small id="to-e" class="err" hidden>Write their name.</small></p>
     <p><label for="from">Who is it from?</label><input id="from" name="from" autocomplete="given-name" maxlength="60" required aria-describedby="from-e"><small id="from-e" class="err" hidden>Write your name.</small></p></div>
@@ -124,6 +135,6 @@
 </section>
 </main>
 <footer><p>Hello Pitara, made in Bangalore.</p><p><a href="mailto:shubhamsingh.builds@gmail.com">shubhamsingh.builds@gmail.com</a></p><p><a href="privacy/">Privacy</a></p><p>The people, photos and voices in the samples are made up, and the voices are AI. In yours, they hear you.</p></footer>
-<script src="common.js?v=1"></script><script src="home.js?v=7"></script>
+<script src="common.js?v=1"></script><script src="home.js?v=8"></script>
 </body>
 </html>

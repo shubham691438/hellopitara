@@ -2,5 +2,8 @@
   "name": "hellopitara",
   "private": true,
   "type": "module",
-  "dependencies": { "@netlify/blobs": "^11.1.15" }
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "nodemailer": "^11.4.1"
+  }
 }
