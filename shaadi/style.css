@@ -45,4 +45,5 @@ legend{padding:0}fieldset{border:0;padding:0;min-width:0;display:grid;gap:10px}.
 .hintline{color:var(--cloth);text-align:center;padding:8px 16px max(12px,env(safe-area-inset-bottom));font-weight:700;min-height:54px}
 .shook{animation:shook .35s}@keyframes shook{25%{transform:translate(-9px,5px)}50%{transform:translate(8px,-6px)}75%{transform:translate(-5px,-3px)}}
 .end{padding:18px 16px 30px;color:var(--cloth)}.end canvas{display:block;margin:auto;height:min(52dvh,520px);width:auto;border:5px solid var(--ink)}.end h2{text-align:center}
+@media(max-width:350px),(max-height:600px){.how{gap:9px;padding-top:12px;padding-bottom:12px}.how .cloth{padding:13px 16px 13px 12px}.rule{grid-template-columns:70px 1fr;gap:12px}.rule svg{width:70px;height:70px}.rule h3{font-size:20px;margin-bottom:2px}.rule p{font-size:15.5px;line-height:1.22}}
 @media(prefers-reduced-motion:reduce){*,*:after{animation-duration:.01s!important;transition-duration:.01s!important}}

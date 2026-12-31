@@ -69,3 +69,6 @@ h1,h2{font-weight:800;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}h
 #app.end #panel{height:auto}.end .talk+.go{margin-top:14px}.made{margin-top:12px;font-size:17px}.made .go{margin-top:12px}.made .row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}.made .quiet{margin:6px 0 0}
 @media(max-height:680px){h1{font-size:34px}h2{font-size:27px}body{font-size:17px}#panel{padding-top:12px;padding-bottom:14px}.go{padding:11px;font-size:19px}#panel .slip,.talk{font-size:21px}.quiet{font-size:16px;margin-top:2px}.things b{font-size:18px}.things{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
+#mute::before{content:"";position:absolute;inset:-6px -4px}
+/* a phone held sideways: picture on the left, words on the right */
+@media(orientation:landscape) and (max-height:500px){#app{max-width:780px;flex-direction:row}#stage{flex:0 0 46%}#panel,#app.end #panel{flex:1;height:auto;overflow-y:auto;padding-right:calc(22px + env(safe-area-inset-right))}}

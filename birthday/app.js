@@ -51,13 +51,14 @@ function search() { return new Promise(res => {
 const close = {
   photo() { return new Promise(res => { const g = G.photo;
     near('', `<div class="frame"><img src="${esc(g.src)}" alt="${esc(g.alt)}"><canvas></canvas></div>`); show(`<h2>${esc(g.title)}</h2><p>${esc(g.how)}</p>`);
-    const f = over.firstChild, c = f.querySelector('canvas'), r = c.clientWidth, x = c.getContext('2d'), seen = new Set(), N = 9; let last, done = false; c.width = c.height = r;
+    const f = over.firstChild, c = f.querySelector('canvas'), r = c.clientWidth, x = c.getContext('2d'), seen = new Set(), N = 9, gone = new AbortController(); let last, done = false; c.width = c.height = r;
     x.fillStyle = '#a8978f'; x.fillRect(0, 0, r, r); for (let i = 0; i < 1500; i++) { x.fillStyle = `rgba(${Math.random() > .5 ? '255,255,255' : '80,60,60'},${Math.random() * .16})`; x.beginPath(); x.arc(Math.random() * r, Math.random() * r, Math.random() * 5, 0, 7); x.fill(); }
     x.globalCompositeOperation = 'destination-out'; x.lineCap = 'round'; x.lineWidth = r * .24;
-    const end = async () => { if (done) return; done = true; stop(); f.classList.add('ok'); ding(); $('#i-photo image').setAttribute('href', g.src); await wait(calm ? 50 : 700); show(`<p class="slip">${esc(g.memory)}</p><button class="go" type="button">Keep looking</button>`); await press('.go'); res(); };
+    const end = async () => { if (done) return; done = true; stop(); gone.abort(); f.classList.add('ok'); ding(); $('#i-photo image').setAttribute('href', g.src); await wait(calm ? 50 : 700); show(`<p class="slip">${esc(g.memory)}</p><button class="go" type="button">Keep looking</button>`); await press('.go'); res(); };
     const stop = helper('Wipe it for me', 9000, end);
     const rub = e => { if (done || (e.pointerType === 'mouse' && !e.buttons)) { last = null; return; } const b = f.getBoundingClientRect(), k = r / (b.width - 32), p = [(e.clientX - b.x - 16) * k, (e.clientY - b.y - 16) * k]; x.beginPath(); x.moveTo(...(last || p)); x.lineTo(p[0] + .1, p[1]); x.stroke(); if (last && Math.hypot(p[0] - last[0], p[1] - last[1]) > 7) hiss(.07, .05, 1900); const q = last || p; for (let u = 0; u <= 1; u += .25) { const cx0 = (q[0] + (p[0] - q[0]) * u) / r * N, cy0 = (q[1] + (p[1] - q[1]) * u) / r * N; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const a = Math.floor(cx0 + i * .8), d = Math.floor(cy0 + j * .8); if (a >= 0 && d >= 0 && a < N && d < N) seen.add(a + d * N); } } last = p; if (seen.size > N * N * .72) end(); };
-    c.addEventListener('pointerdown', e => { last = null; rub(e); }); c.addEventListener('pointermove', rub); c.addEventListener('pointerup', () => last = null);
+    // Listening on the whole screen, so a wipe that starts on the frame still counts.
+    const o = { signal: gone.signal }; over.addEventListener('pointerdown', e => { last = null; rub(e); }, o); over.addEventListener('pointermove', rub, o); for (const t of ['pointerup', 'pointercancel']) over.addEventListener(t, () => last = null, o);
   }); },
   balloons() { return new Promise(res => { const g = G.balloons, P = [[24, 27], [72, 22], [49, 50], [21, 74], [77, 72]], C = ['#ff5f7a', '#ffd23f', '#2f7bd9', '#17a673', '#ff9d2e']; let n = 0;
     near('air', ''); show(`<h2>${esc(g.title)}</h2><p>${esc(g.how)}</p>`);
