@@ -12,12 +12,14 @@
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=17">
+<link rel="stylesheet" href="home.css?v=18">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hello Pitara","alternateName":["HelloPitara","hellopitara.com"],"url":"https://hellopitara.com/","publisher":{"@type":"Organization","name":"Hello Pitara","url":"https://hellopitara.com/","logo":"https://hellopitara.com/icon.png","description":"Hello Pitara makes small games you send as gifts. Some are free to play with friends. The custom ones are made from your photos, your voice and your inside jokes.","disambiguatingDescription":"A digital gift maker in Bangalore, India. Not related to Pitara, the Vividh Bharati radio programme.","sameAs":["https://www.instagram.com/hellopitara/","https://www.youtube.com/@hellopitara","https://in.pinterest.com/hellopitara/"]}}</script>
 </head>
 <body>
 <header class="hero">
   <div class="top"><span class="brand">Hello Pitara</span><a href="#order">Order a gift</a></div>
+  <a class="today" id="today" href="newyear/" hidden><img src="img/newyear.jpg" width="600" height="600" alt=""><span><b>Happy New Year!</b> Put their name in fireworks, free</span></a>
+  <script>if (new Date() < new Date(2027, 0, 2)) document.getElementById('today').hidden = false; // gone on 2 January, wherever the visitor is</script>
   <div class="say">
     <h1>Give them a gift they play</h1>
     <p data-abroad="A small game made from your photos, your voice and the jokes only you two get. It opens from a link on their phone. Pitara is Hindi for treasure box.">A small game made from your photos, your voice and the jokes only you two get. It opens from a link on their phone.</p>
