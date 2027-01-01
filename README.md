@@ -16,6 +16,20 @@ A gift you play, not unwrap.
 
 **Find your ninja name:** https://hellopitara.com/ninja/
 
+**Bake a birthday cake:** https://hellopitara.com/cake/
+
+**Say sorry:** https://hellopitara.com/sorry/
+
+**Send a photo puzzle:** https://hellopitara.com/puzzle/
+
+## Gifts people make themselves
+
+The cake, the broken mug and the photo puzzle share one form, link and ending in `make/`.
+
+- Words travel inside the link, after the `#`, so they never reach the server.
+- Photos are made smaller and locked with AES-GCM on the phone. The server keeps the locked copy, and only the link has the key.
+- A gift can stay shut until midnight in the time zone of the person who opens it.
+
 ## Joota Chupai
 
 A wedding invite that guests play. The bride's side steals the groom's shoes, the groom's side guards them, and one live score runs until the wedding.

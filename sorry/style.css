@@ -1,0 +1,12 @@
+:root{--bg:#b9d7d0;--ink:#172a52;--card:#fdfbf3;--cardink:#172a52;--go:#2447a5;--gotext:#fff;--head:"Young Serif",Georgia,serif;--text:Figtree,system-ui,sans-serif}
+#fix{width:100%;max-width:520px;min-height:100svh;padding:56px 0 20px;display:grid;grid-template-rows:auto 1fr;gap:4px;user-select:none;-webkit-user-select:none}
+#fix h2{font-size:30px;padding:0 22px;min-height:136px;display:grid;align-content:center;text-align:center;overflow-wrap:anywhere}
+#fix h2.new{animation:rise .5s}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+#fix svg{width:100%;height:100%;max-height:calc(100svh - 216px);align-self:start;touch-action:none;overflow:visible}
+.piece{cursor:grab;transition:transform .35s cubic-bezier(.2,1.2,.4,1)}.piece.held{cursor:grabbing;transition:none}.piece.in{cursor:default;pointer-events:none}.piece,.piece *{outline:0!important}.piece:focus-visible .edge{stroke:#d9980f;stroke-width:7}
+.seam{fill:none;stroke:#e2a51f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s .2s}.seam.on{stroke-dashoffset:0}
+.steam{fill:none;stroke:#fdfbf3;stroke-width:9;stroke-linecap:round;opacity:0}.warm .steam{animation:steam 2.4s ease-in-out infinite}.warm .steam:nth-of-type(2){animation-delay:-1.2s}@keyframes steam{0%{opacity:0;transform:translateY(16px)}50%{opacity:.9}100%{opacity:0;transform:translateY(-18px)}}
+.tea{opacity:0;transition:opacity .8s}.warm .tea{opacity:1}
+@media (max-height:480px) and (orientation:landscape){#fix{max-width:900px;grid-template:1fr/1fr 1fr;padding-bottom:0}#fix h2{font-size:25px;z-index:1;align-content:start;padding-top:20px}#fix svg{max-height:calc(100svh - 56px)}}
+#scene svg{overflow:hidden}
+#fix h2.long{font-size:22px}
