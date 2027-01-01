@@ -10,18 +10,18 @@ const IDEAS = {
   puzzle: 'puzzle jigsaw solve brain riddle', ninja: 'ninja anime manga scroll hand signs fighting hero power', funny: 'funny fun joke jokes laugh prank roast masti comedy silly bored', voice: 'voice audio record recording personal personalised personalized custom customised customized special', court: 'court judge trial lawyer law', free: 'free muft cheap budget', play: 'game games play together multiplayer two player',
 };
 const G = [
-  { n: 'Midnight together', u: 'midnight/', i: 'img/midnight.jpg', t: 'They sit next to you on a roof and hold your hand until midnight.', c: 1, is: 'newyear far', fits: 'partner love photo' },
-  { n: 'New Year fireworks', u: 'newyear/', i: 'img/newyear.jpg', t: 'Their name bursts open in the sky, with your words.', c: 1, is: 'newyear', fits: 'family friend partner' },
-  { n: 'Birthday cake', u: 'cake/', i: 'img/cake.jpg', t: 'They blow out the candles and find your memories in the slices.', c: 1, is: 'birthday', fits: 'friend partner family photo far' },
-  { n: 'Lights out, a birthday game', u: 'birthday/', i: 'img/birthday.jpg', t: 'They search a dark room for what their friends hid. The lights come back at midnight.', is: 'birthday voice', fits: 'friend family photo play' },
-  { n: 'Say sorry', u: 'sorry/', i: 'img/sorry.jpg', t: 'They mend a broken mug. Each piece has one honest line from you.', c: 1, is: 'sorry', fits: 'partner friend' },
-  { n: 'Photo puzzle', u: 'puzzle/', i: 'img/puzzle.jpg', t: 'They solve it to see your photo, then read the back.', c: 1, is: 'photo puzzle', fits: 'friend family partner far play' },
-  { n: 'Love story', u: 'love/', i: 'img/love.jpg', t: 'They ride a train through your memories. The last stop is your voice.', is: 'love voice', fits: 'partner far photo valentine play' },
-  { n: 'Valentine’s court', u: 'valentine/', i: 'img/valentine.jpg', t: 'Charge them with stealing your heart. Their sentence is a date with you.', c: 1, is: 'valentine crush court', fits: 'partner love funny friend play' },
-  { n: 'Hamari Picture', u: 'picture/', i: 'img/picture.jpg', t: 'Draw each other in 60 seconds and become a film poster.', c: 1, is: 'draw', fits: 'friend partner family funny play far' },
-  { n: 'The Secret Scroll', u: 'ninja/', i: 'img/ninja.jpg', t: 'They make real hand signs, get a ninja name and fight the Monday alarm.', c: 1, is: 'ninja', fits: 'friend funny play voice' },
-  { n: 'Playable wedding invite', u: 'shaadi/', i: 'img/shaadi.jpg', t: 'Guests pick a side and steal the groom’s shoes. You see who’s coming.', c: 1, is: 'wedding', fits: 'family friend funny play voice' },
-  { n: 'Joota chupai contract', u: 'joota-chupai/', i: 'joota-chupai/share.jpg', t: 'Bargain for the groom’s shoes face to face, on one phone.', c: 1, is: 'money wedding', fits: 'family funny play' },
+  { n: 'Midnight together', u: 'midnight/', i: 'img/midnight.webp', t: 'They sit next to you on a roof and hold your hand until midnight.', c: 1, is: 'newyear far', fits: 'partner love photo' },
+  { n: 'New Year fireworks', u: 'newyear/', i: 'img/newyear.webp', t: 'Their name bursts open in the sky, with your words.', c: 1, is: 'newyear', fits: 'family friend partner' },
+  { n: 'Birthday cake', u: 'cake/', i: 'img/cake.webp', t: 'They blow out the candles and find your memories in the slices.', c: 1, is: 'birthday', fits: 'friend partner family photo far' },
+  { n: 'Lights out, a birthday game', u: 'birthday/', i: 'img/birthday.webp', t: 'They search a dark room for what their friends hid. The lights come back at midnight.', is: 'birthday voice', fits: 'friend family photo play' },
+  { n: 'Say sorry', u: 'sorry/', i: 'img/sorry.webp', t: 'They mend a broken mug. Each piece has one honest line from you.', c: 1, is: 'sorry', fits: 'partner friend' },
+  { n: 'Photo puzzle', u: 'puzzle/', i: 'img/puzzle.webp', t: 'They solve it to see your photo, then read the back.', c: 1, is: 'photo puzzle', fits: 'friend family partner far play' },
+  { n: 'Love story', u: 'love/', i: 'img/love.webp', t: 'They ride a train through your memories. The last stop is your voice.', is: 'love voice', fits: 'partner far photo valentine play' },
+  { n: 'Valentine’s court', u: 'valentine/', i: 'img/valentine.webp', t: 'Charge them with stealing your heart. Their sentence is a date with you.', c: 1, is: 'valentine crush court', fits: 'partner love funny friend play' },
+  { n: 'Hamari Picture', u: 'picture/', i: 'img/picture.webp', t: 'Draw each other in 60 seconds and become a film poster.', c: 1, is: 'draw', fits: 'friend partner family funny play far' },
+  { n: 'The Secret Scroll', u: 'ninja/', i: 'img/ninja.webp', t: 'They make real hand signs, get a ninja name and fight the Monday alarm.', c: 1, is: 'ninja', fits: 'friend funny play voice' },
+  { n: 'Playable wedding invite', u: 'shaadi/', i: 'img/shaadi.webp', t: 'Guests pick a side and steal the groom’s shoes. You see who’s coming.', c: 1, is: 'wedding', fits: 'family friend funny play voice' },
+  { n: 'Joota chupai contract', u: 'joota-chupai/', i: 'img/joota.webp', t: 'Bargain for the groom’s shoes face to face, on one phone.', c: 1, is: 'money wedding', fits: 'family funny play' },
 ];
 const SKIP = new Set('a an the for to of my me our your in on at is are it and or with from who whom that this what some something anything gift gifts present surprise want need send make give wish wishes happy best ke ki ka ko liye mere meri mera apni apne who whose lives live very so i you we us one'.split(' '));
 const words = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']s?\b/g, '').split(/[^a-z0-9\u0900-\u097f]+/).filter(Boolean);

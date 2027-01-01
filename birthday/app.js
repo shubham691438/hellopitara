@@ -117,7 +117,7 @@ async function message() {
 
 async function start() {
   if (!document.querySelector('link[rel=canonical]')) document.title = `For ${G.to}, from ${G.from} and everyone`;
-  show(`<h1>${esc(G.to)}, get the light</h1><p>It’s 11:58 at night, and your room is far too quiet.</p><button class="go" type="button">Flip the switch</button>`);
+  show(`<h2 class="h1">${esc(G.to)}, get the light</h2><p>It’s 11:58 at night, and your room is far too quiet.</p><button class="go" type="button">Flip the switch</button>`);
   await press('.go'); snd(); tone(900, .03, .2, 'square'); app.className = 'lit'; show('<h2>There we go</h2>'); await wait(calm ? 400 : 1000);
   for (const f of calm ? [0] : [0, 1, 0, 1, 1, 0]) { app.className = f ? 'flash' : 'out'; tone(100, .05, .09, 'sawtooth'); await wait(90 + Math.random() * 90); } tone(320, .8, .12, 'sawtooth', 0, 40); app.className = 'out'; crickets(true);
   await wait(calm ? 100 : 700); app.className = 'out watch'; show('<h2>Power cut</h2><p>Tonight, of all nights. At least your phone has a torch.</p><button class="go" type="button">Turn on the torch</button>'); await press('.go'); tone(1200, .03, .15, 'square');

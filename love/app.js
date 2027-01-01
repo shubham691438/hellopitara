@@ -129,7 +129,7 @@ async function finale() {
 
 async function start() {
   if (!document.querySelector('link[rel=canonical]')) document.title = `${G.from} sent you a journey`; mode('cover'); sky = 'dawn'; cur = SKY.dawn.map(hex); goal = calm ? 0 : 60;
-  show(`<div class="ticket"><div class="t1"><div class="rail"><span>One way</span><span>Train ${esc(G.trainNo)}</span></div><h1>${esc(G.to)}</h1><p class="to">Every stop is somewhere we’ve been. ${esc(G.note)}</p><span class="stamp">From ${esc(G.from)}</span></div><div class="t2"><button class="go" type="button">Tear the ticket</button><p class="hint">About 3 minutes. Better with sound.</p></div></div>`);
+  show(`<div class="ticket"><div class="t1"><div class="rail"><span>One way</span><span>Train ${esc(G.trainNo)}</span></div><h2 class="h1">${esc(G.to)}</h2><p class="to">Every stop is somewhere we’ve been. ${esc(G.note)}</p><span class="stamp">From ${esc(G.from)}</span></div><div class="t2"><button class="go" type="button">Tear the ticket</button><p class="hint">About 3 minutes. Better with sound.</p></div></div>`);
   await press('.go'); snd(); horn(); panel.firstChild.classList.add('torn'); await wait(calm ? 50 : 800);
   for (let i = 0; i < G.stops.length; i++) { const s = G.stops[i]; await travel(s, i); show(`<h2>${esc(s.game.title)}</h2><p>${esc(s.game.how)}</p><button class="go" type="button">Play</button>`); await press('.go'); snd(); music(.14); await games[s.game.type](s.game, s); await memory(s, i); }
   await finale();

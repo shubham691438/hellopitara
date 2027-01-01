@@ -39,7 +39,7 @@ h1,h2,.sign b,.sign span{font-family:Khand,sans-serif;line-height:1.05}
 .ticket>div{background:var(--ticket);padding:22px 22px 18px;transition:transform .8s cubic-bezier(.5,0,.8,.4),opacity .8s}
 .t1{border-radius:12px 12px 0 0;border-bottom:3px dashed #a5745a}.t2{border-radius:0 0 12px 12px}
 .ticket .rail{display:flex;justify-content:space-between;font-size:15px;color:#7a4632}
-#panel .ticket h1{font-size:56px;margin:16px 0 0;font-weight:700}
+#panel .ticket .h1{font-size:56px;margin:16px 0 0;font-weight:700}
 .ticket p{font-size:19px}.ticket .to{margin-top:14px}
 .stamp{display:inline-block;margin-top:16px;color:var(--stamp);border:3px solid;border-radius:8px;padding:3px 12px;font:600 21px Khand,sans-serif;transform:rotate(-4deg)}
 .ticket .go{margin-top:0;background:var(--seat);color:#fff}
@@ -86,7 +86,7 @@ h1,h2,.sign b,.sign span{font-family:Khand,sans-serif;line-height:1.05}
 .wave i{flex:1;background:#6d94c7;border-radius:3px}.wave i.on{background:var(--board)}
 .line{min-height:84px;font-size:21px;margin-top:8px}
 .made{border-top:1px solid #4a77b3;margin-top:18px;padding-top:14px;font-size:17px}
-@media(max-height:680px){#panel{padding:16px 20px}.go{padding:12px;margin-top:12px}#panel p.mem{font-size:18px}#panel .ticket h1{font-size:46px}.bubble{font-size:32px;padding:22px}}
+@media(max-height:680px){#panel{padding:16px 20px}.go{padding:12px;margin-top:12px}#panel p.mem{font-size:18px}#panel .ticket .h1{font-size:46px}.bubble{font-size:32px;padding:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important}}
 
 .made a.go{text-align:center;text-decoration:none;margin-top:12px}

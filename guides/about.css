@@ -1,0 +1,9 @@
+/* What a full-screen game is, below its start screen. Once it starts, this is gone. A customer's own copy has no canonical link, so it never shows there. */
+#about,.what{display:none}
+html:has(link[rel=canonical]) body:has(#app.dusk,#app.cover,#his,#try,#start:not([hidden])){overflow:auto;height:auto}
+html:has(link[rel=canonical]) body:has(#app.dusk,#app.cover,#his,#try,#start:not([hidden])) #about{display:block}
+html:has(link[rel=canonical]) body:has(#app.dusk,#app.cover,#his,#try,#start:not([hidden])) .what{display:block}
+.what{position:absolute;z-index:6;left:10px;top:calc(6px + env(safe-area-inset-top));min-height:44px;padding:8px 14px;border:0;border-radius:99px;background:var(--pill,#17140fb8);color:var(--pillink,#fff);font:inherit;font-size:16px;line-height:1.1;cursor:pointer;text-decoration:none}
+#about{background:var(--about,#fff);color:var(--aboutink,#17140f);padding:56px max(20px,calc(50% - 324px)) 64px;font-size:18px;line-height:1.55;position:relative}
+#about h1,#about h2{line-height:1.1;text-wrap:balance;color:inherit}#about h1{font-size:clamp(34px,6vw,48px)}#about h2{font-size:28px;margin-top:38px}#about h1+h2{margin-top:30px}
+#about p,#about ul,#about ol{margin-top:12px}#about ul,#about ol{padding-left:1.2em}#about li{margin-top:8px}#about a{color:inherit}#about .foot2{margin-top:40px;font-size:16px}#about .foot2 a{display:inline-block;padding:8px 14px 8px 0}

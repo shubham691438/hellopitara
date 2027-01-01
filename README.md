@@ -105,6 +105,12 @@ A scroll that opens only with real hand signs, made at the phone's camera. It gi
 - Hand signs are read on the phone with MediaPipe Hand Landmarker. The camera picture is never uploaded.
 - Every sign can be tapped instead, so it works without a camera.
 
+## Text for search engines
+
+The full-screen games keep a short explanation below their start screen (`guides/about.css`). It goes away once the game starts. It shows only on a page with a canonical link, so leave that link out of a customer's own copy.
+
+The ideas pages share `guides/guide.css`.
+
 ## How it works
 
 - Visits are counted with Google Analytics (`common.js`). Names, drawings, film links and order details are kept out of it, and `/privacy/` has a switch to turn it off.

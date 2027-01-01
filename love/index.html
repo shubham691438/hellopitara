@@ -3,21 +3,37 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d4a86">
-<title>Love story game made from your memories | Hello Pitara</title>
-<meta name="description" content="An online gift for a girlfriend, boyfriend or anniversary. They ride a train through your story, and each stop is a small game. Play the sample.">
+<title>Online anniversary gift: your love story as a game | Hello Pitara</title>
+<meta name="description" content="A personalised online gift for an anniversary, a partner far away, or Valentine’s Day. They ride a train through your memories. Play the sample first.">
 <meta property="og:site_name" content="Hello Pitara"><meta property="og:title" content="A gift you play, not unwrap"><meta property="og:description" content="Tear the ticket and ride through a love story. The last stop is a secret."><meta property="og:image" content="https://hellopitara.com/love/share.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://hellopitara.com/love/"><meta property="og:url" content="https://hellopitara.com/love/">
 <link rel="icon" href="../icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Kalam&family=Khand:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="../guides/about.css?v=1"><style>:root{--pill:#1d4a86e0;--about:#fffdf6}</style>
 </head>
 <body>
 <main id="app">
+  <button class="what" type="button" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">What is this?</button>
   <header id="route" hidden><ol></ol><button id="mute" type="button" aria-pressed="false">Sound on</button></header>
   <div id="window"><canvas id="view" aria-hidden="true"></canvas><div class="bars" aria-hidden="true"></div><div id="sign"></div></div>
   <section id="panel" tabindex="-1" aria-live="polite"></section>
 </main>
-<script src="../common.js?v=2"></script><script src="gift.js?v=7"></script><script src="voice.js?v=7"></script><script src="app.js?v=9"></script>
+<article id="about">
+<h1>An online anniversary gift made from your love story</h1>
+<p>This is the sample, a ticket from Kabir to Meera. In yours, every station is a place you two have really been.</p>
+<h2>What happens in it</h2>
+<ol><li>They tear a train ticket with their name on it.</li><li>The train stops at four places from your story. At each one they play a small game: catch falling books, put a photo back together, guess who said it, join the stars.</li><li>Each game opens a photo and the memory that goes with it.</li><li>The last stop is a secret. It’s your voice.</li></ol>
+<p>It takes about three minutes and opens from a link, so it reaches another country as easily as the next room.</p>
+<h2>When people send it</h2>
+<ul><li><b>An anniversary,</b> the first or the thirtieth.</li><li><b>Long distance,</b> when a parcel would take two weeks.</li><li><b>Valentine’s Day,</b> or a birthday for the person you love.</li><li><b>Saying it at last.</b> The last stop can be a question.</li></ul>
+<h2>What we need from you</h2>
+<p>Four or five memories, a photo for each, and a short voice note. Small and true is best: what they ordered, what went wrong, who pushed the scooter. You play it first and ask for changes. <span data-abroad="{gift} each for the first 10 orders.">₹99 each for the first 10 orders.</span> <a href="../?gift=love#order">Order a love story</a>.</p>
+<h2>Want something free first?</h2>
+<p>Send <a href="../puzzle/">a photo puzzle</a> with a message on the back, or <a href="../valentine/">take them to court</a> for stealing your heart.</p>
+<p class="foot2">Made by <a href="../" style="padding:0">Hello Pitara</a>, small games you give as gifts.<br><a href="../birthday/">Birthday game</a> <a href="../long-distance-valentine/">Long-distance Valentine’s ideas</a> <a href="../virtual-gifts/">Free virtual gifts</a> <a href="../privacy/">Privacy</a></p>
+</article>
+<script src="../common.js?v=2"></script><script src="gift.js?v=7"></script><script src="voice.js?v=7"></script><script src="app.js?v=10"></script>
 </body>
 </html>

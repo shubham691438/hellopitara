@@ -3,21 +3,37 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#23103a">
-<title>Online birthday surprise game | Hello Pitara</title>
-<meta name="description" content="A birthday surprise that opens from a link. They search a dark room for photos and notes from friends, then blow out the candles. Play the sample.">
+<title>Personalised birthday surprise game from friends | Hello Pitara</title>
+<meta name="description" content="A birthday surprise made from your photos, notes and voices. They search a dark room by torchlight, then blow out the candles. Play the sample.">
 <meta property="og:site_name" content="Hello Pitara"><meta property="og:title" content="A birthday that starts with a power cut"><meta property="og:description" content="Pick up the torch and find what your friends hid. Something is giggling behind the sofa."><meta property="og:image" content="https://hellopitara.com/birthday/share.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://hellopitara.com/birthday/"><meta property="og:url" content="https://hellopitara.com/birthday/">
 <link rel="icon" href="../icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="../guides/about.css?v=1"><style>:root{--pill:#23103ab8;--about:#fff1e0;--aboutink:#23103a}#app{position:relative}</style>
 </head>
 <body>
 <main id="app" class="dusk">
+  <button class="what" type="button" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">What is this?</button>
   <div id="stage"><div id="room"></div><div id="dark"></div><div id="eyes" aria-hidden="true"></div><div id="spots"></div><div id="over"></div><canvas id="bits" aria-hidden="true"></canvas>
     <button id="mute" type="button" aria-pressed="false">Sound on</button></div>
   <section id="panel" tabindex="-1" aria-live="polite"></section>
 </main>
-<script src="../common.js?v=2"></script><script src="gift.js?v=1"></script><script src="voice.js?v=1"></script><script src="art.js?v=1"></script><script src="app.js?v=5"></script>
+<article id="about">
+<h1>A birthday surprise game made from your photos</h1>
+<p>This is the sample, made for someone called Riya. In yours, everything is about your person: the name, the photos, the notes, the voices.</p>
+<h2>What happens in it</h2>
+<ol><li>It’s 11:58, the night before their birthday, and the power goes out.</li><li>They use the phone as a torch and search a dark room for three things you hid.</li><li>They rub the dust off an old photo, pop balloons with notes inside, and shake a box they were told not to shake.</li><li>At midnight the lights come back, and everybody is behind the sofa.</li><li>They blow out the candles through the phone, then hear your voices.</li></ol>
+<p>It takes a few minutes and opens from a link on any phone.</p>
+<h2>Good for a group</h2>
+<p>It works best when several people join in. Five friends write one note each, and somebody finds the worst old photo. It suits a best friend, a brother or sister, a partner or a colleague who is leaving. Nobody needs to be in the same city.</p>
+<h2>How to get one</h2>
+<p>You tell us who it’s for and when you need it. Then you share the photos and voice notes. You play it first and ask for changes, and then you send the link. <span data-abroad="{gift} each for the first 10 orders.">₹99 each for the first 10 orders.</span> <a href="../?gift=birthday#order">Order a birthday game</a>.</p>
+<h2>Need something free, tonight?</h2>
+<p>Make a <a href="../cake/">virtual birthday cake</a> with your photos in the slices. It takes two minutes. Or read our <a href="../birthday-surprise/">long-distance birthday ideas</a>.</p>
+<p class="foot2">Made by <a href="../" style="padding:0">Hello Pitara</a>, small games you give as gifts.<br><a href="../love/">Love story game</a> <a href="../virtual-gifts/">Free virtual gifts</a> <a href="../privacy/">Privacy</a></p>
+</article>
+<script src="../common.js?v=2"></script><script src="gift.js?v=1"></script><script src="voice.js?v=1"></script><script src="art.js?v=1"></script><script src="app.js?v=6"></script>
 </body>
 </html>

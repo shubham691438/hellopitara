@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17120f">
-<title>What’s your ninja name? Free game with real hand signs | Hello Pitara</title>
-<meta name="description" content="Make three real hand signs at your camera and get your ninja name and special move. Then beat the Monday Alarm and dare a friend. Free, with no app to install.">
+<title>What’s your ninja name? Free game with real hand signs</title>
+<meta name="description" content="Make three real hand signs at your camera and get your ninja name and special move. Then beat the Monday Alarm and dare a friend. Free, no app to install.">
 <meta property="og:site_name" content="Hello Pitara"><meta property="og:title" content="This scroll opens with your hands"><meta property="og:description" content="Make the signs. Get your ninja name. Beat the Monday Alarm."><meta property="og:type" content="website"><meta property="og:image" content="https://hellopitara.com/ninja/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://hellopitara.com/ninja/"><meta property="og:url" content="https://hellopitara.com/ninja/">
 <link rel="icon" href="../icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Potta+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "The Secret Scroll", "url": "https://hellopitara.com/ninja/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Hello Pitara", "url": "https://hellopitara.com/"}}</script>
+<link rel="stylesheet" href="../guides/about.css?v=1"><style>:root{--about:#fff3d6;--aboutink:#17120f}@media(max-height:640px){body .what{display:none!important}}</style>
 </head>
 <body>
 <main id="app">
+  <button class="what" type="button" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">What is this?</button>
   <div id="scene"></div>
   <div id="foe" hidden></div>
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -21,6 +24,18 @@
   <section id="ui" tabindex="-1"></section>
   <div id="cam" hidden><video muted playsinline></video><canvas></canvas><svg id="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="96" height="96" pathLength="100"/></svg></div>
 </main>
+<article id="about">
+<h2>Find your ninja name with real hand signs</h2>
+<p>Most ninja name generators ask you to press a button. This one watches your hand. Make the palm, fox and blade signs at your camera, and the scroll opens with your ninja name, your special move and your weakness.</p>
+<h2>How to play</h2>
+<ol><li>Type your name and pick one habit, like sleeping, being late or borrowing things.</li><li>Copy the three hand signs on the screen. No camera? Tap the signs instead.</li><li>Get your ninja name and your hidden village.</li><li>Fight the Monday Alarm with the same signs, against the clock.</li><li>Send your time to a friend as a dare.</li></ol>
+<p>It’s free and takes about two minutes. There’s no app and no sign-up.</p>
+<h2>Is the camera safe?</h2>
+<p>Yes. Your hand is read on your own phone, and the picture is never uploaded. You can say no to the camera and still play.</p>
+<h2>As a gift</h2>
+<p>We make a custom scroll for a birthday or a best friend, with their special move, their own monster, your photos and your message at the end. <span data-abroad="{gift} each for the first 10 orders.">₹99 each for the first 10 orders.</span> <a href="../?gift=ninja#order">Order a scroll</a>.</p>
+<p class="foot2">Made by <a href="../" style="padding:0">Hello Pitara</a>, small games you give as gifts.<br><a href="../picture/">Draw each other</a> <a href="../virtual-gifts/">Free virtual gifts</a> <a href="../privacy/">Privacy</a></p>
+</article>
 <noscript><p>Turn on JavaScript to open the scroll.</p></noscript>
 <script src="../common.js?v=2"></script><script src="gift.js?v=1"></script><script src="hand.js?v=1"></script><script src="art.js?v=2"></script><script src="app.js?v=2"></script>
 </body>

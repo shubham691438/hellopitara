@@ -1,5 +1,8 @@
 :root{--ink:#2a1140;--paper:#fff8ea;--main:#b8135f;--deep:#7a0c40;--gold:#ffc42e;--head:"Yatra One",serif}
 .bday{--ink:#23103a;--paper:#fff6ea;--main:#23103a;--deep:#120720;--gold:#ffc914;--head:Khand,sans-serif}
+.val{--ink:#2b0a14;--paper:#fff;--main:#c8102e;--deep:#7d0719;--gold:#ffd3dc;--head:Caprasimo,Georgia,serif}.val .btn{box-shadow:0 5px 0 #d58c9b}.val .btn:active{box-shadow:0 1px 0 #d58c9b}
+.mug{--ink:#16242c;--paper:#f6faf8;--main:#1f4f63;--deep:#12323f;--gold:#f0b83c;--head:"Young Serif",Georgia,serif}
+.box{--ink:#17140f;--paper:#fffdf6;--main:#1d4a86;--deep:#143563;--gold:#ffc914;--head:Khand,sans-serif}.box h1,.box h2{font-weight:700}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
 body{font:400 19px/1.6 Hind,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 header,footer{background:var(--main);color:var(--paper)}header a,footer a{color:inherit}
@@ -18,6 +21,7 @@ aside{background:var(--main);color:var(--paper);margin:60px 0 0;padding:34px 28p
 form{display:grid;gap:14px}label{font-weight:600}input:not([type=checkbox]){display:block;width:100%;min-height:50px;font:400 19px Hind,sans-serif;color:inherit;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:8px 12px;margin-top:4px}
 fieldset{border:0;padding:0;min-width:0}legend{font-weight:600;padding:0}fieldset label{font-weight:400;display:flex;gap:10px;align-items:center;min-height:44px}input[type=checkbox]{width:22px;height:22px;accent-color:var(--main);flex:none}form .btn{justify-self:start}form .plain{justify-self:start;margin:0}
 footer{padding:34px 20px 48px;text-align:center}footer p+p{margin-top:10px}footer a{display:inline-block;padding:8px 6px}
+.gl{list-style:none;padding:0!important}.gl li{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;margin-top:20px}.gl img{width:104px;height:104px;object-fit:cover;object-position:50% 30%;border-radius:10px}.gl a{font-weight:600}
 @media(min-width:900px){.maker{margin-inline:-90px}}
 @media(max-width:640px){main{padding-top:30px}.maker{grid-template-columns:1fr}aside{grid-template-columns:1fr;margin-inline:-20px;padding:36px 20px}aside img{width:200px;margin:auto}}
 @media print{body>*:not(main),main>*:not(.maker),.maker>div{display:none!important}.maker{display:block;margin:0}main{padding:0;max-width:none}.maker canvas{width:auto;height:96vh;margin:auto}}

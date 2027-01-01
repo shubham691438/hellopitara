@@ -11,7 +11,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
 #mute{position:absolute;right:8px;top:calc(6px + env(safe-area-inset-top));padding:10px 13px;font-size:15px;line-height:1;border-radius:99px;background:rgba(35,16,58,.72);z-index:2}
 #panel{flex:0 0 auto;height:clamp(218px,31dvh,280px);padding:16px 22px calc(18px + env(safe-area-inset-bottom));background:var(--night2);display:flex;flex-direction:column;transition:background .5s}
 .lit #panel{background:var(--floor)}
-h1,h2{font-weight:800;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}h1{font-size:40px}h2{font-size:31px}
+h1,h2{font-weight:800;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}h1,h2.h1{font-size:40px}h2{font-size:31px}
 #panel p{margin-top:7px;text-wrap:pretty}
 .go{display:block;width:100%;margin-top:auto;background:var(--sun);color:var(--night);font-weight:700;font-size:21px;line-height:1.2;padding:14px;border-radius:999px;text-align:center;text-decoration:none;user-select:none;-webkit-user-select:none}
 .go:active{transform:scale(.98)}
