@@ -23,7 +23,7 @@ const clean = (d, pics) => {
 const plain = d => { const { pics, ...rest } = d; return { v: 1, ...rest }; };
 const save = async d => {
   const here = location.origin + location.pathname, json = te.encode(JSON.stringify(plain(d))), have = d.pics.filter(Boolean);
-  if (!have.length) return `${here}#~${b64(json)}`;
+  if (!have.length && !o.store) return `${here}#~${b64(json)}`;
   const parts = [json, ...d.pics.map(p => p ? p.bytes : new Uint8Array())], raw = new Uint8Array(1 + parts.reduce((n, p) => n + 4 + p.length, 0)); raw[0] = 2;
   let i = 1; for (const p of parts) { new DataView(raw.buffer).setUint32(i, p.length); raw.set(p, i + 4); i += 4 + p.length; }
   const key = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), k = await crypto.subtle.importKey('raw', key, 'AES-GCM', false, ['encrypt']);
@@ -102,7 +102,7 @@ const make = (d, warn = '') => {
     if (miss.length) { say('Fill in the boxes marked in red.'); miss[0].focus(); return; } if (o.needPhoto && !shots[0]) { say('Choose a photo first.'); $('.photo input').focus(); return; }
     if (form.on?.value && form.on.value < iso(new Date())) { say('That day has passed. Pick today or later.'); form.on.focus(); return; }
     const raw = Object.fromEntries(new FormData(form)); raw.n = +raw.n; draft = clean(raw, [...Array(o.photos)].map((_, i) => shots[i] || null)); const b = $('.go', form); b.disabled = true; say(shots.some(Boolean) ? 'Locking your photos' : '');
-    try { link = await save(draft); track('made_gift'); ready(); } catch { b.disabled = false; say('The photos didn’t save. Check your internet and try again.'); }
+    try { link = await save(draft); track('made_gift'); ready(); } catch { b.disabled = false; say('It didn’t save. Check your internet and try again.'); }
   };
 };
 
@@ -110,7 +110,7 @@ const open = async () => {
   const hash = location.hash.slice(1); if (!hash || hash[0] !== '~' && !hash.includes('.')) return make();
   playing(true); screen('<div class="panel"><p role="status">Opening your gift</p></div>', 'over');
   try { const d = await load(hash); if (d.on && midnight(d) > Date.now()) closed(d); else {
-    const q = screen(`<div class="panel first"><div id="scene"></div><h2>${esc(d.to)}, ${esc(o.hello)}</h2><p>From ${esc(d.from)}. It takes about a minute.</p><button class="go">Open it</button></div>`, 'over'); o.scene?.(q('#scene'), d.to); q('.go').onclick = () => { note(660, 0, .3); play(d, 'gift'); }; } }
+    const q = screen(`<div class="panel first"><div id="scene"></div><h2>${esc(d.to)}, ${esc(o.hello)}</h2><p>From ${esc(d.from)}. It takes about ${o.time || 'a minute'}.</p><button class="go">Open it</button></div>`, 'over'); try { o.scene?.(q('#scene'), d.to); } catch {} q('.go').onclick = () => { note(660, 0, .3); play(d, 'gift'); }; } }
   catch (e) { if (e.message === 'offline') { const q = screen('<div class="panel"><h2>No connection</h2><p>The gift is safe. Check your internet and try again.</p><button class="go">Try again</button></div>', 'over'); q('.go').onclick = open; } else make(null, 'That link looks cut off. Ask them to send it again, or make your own here.'); }
 };
 addEventListener('hashchange', open); addEventListener('popstate', () => { if (!location.hash) make(); }); open();
