@@ -31,7 +31,7 @@ const scene = el => {
 
 MAKE({
   kind: 'midnight', time: 'three minutes', photos: 3, store: true, scene, ideas, hello: 'someone’s waiting outside', again: 'Make one for someone',
-  fields: [...['la', 'lb'].map(id => ({ id, max: 6 })), { id: 'sa', max: 1 }, { id: 'sb', max: 1 }, { id: 'lang', max: 2 }, ...['c1', 'c2', 'c3'].map(id => ({ id, max: 90 })), { id: 'letter', max: 320 }, ...['p1', 'p2', 'p3'].map(id => ({ id, max: 60 }))],
+  fields: [...['la', 'lb'].map(id => ({ id, max: 6 })), { id: 'sa', max: 1 }, { id: 'sb', max: 1 }, { id: 'lang', max: 2 }, ...['c1', 'c2', 'c3'].map(id => ({ id, max: 5000 })), { id: 'letter', max: 5000 }, ...['p1', 'p2', 'p3'].map(id => ({ id, max: 5000 }))],
   sample: () => ({ to: 'Meera', from: 'Kabir', on: '', n: 12, la: 'long', lb: 'short', sa: '2', sb: '3', lang: 'en', ...Object.fromEntries(KEYS.map(k => [k, IDEAS.en[k][0]])), pics: [{ url: '../cake/sample-1.jpg' }, { url: '../puzzle/sample.jpg' }, null] }),
   message: d => d.lang === 'hi' ? `${d.to}, midnight par hum saath nahi the. Yeh kholo, sound on rakhna.` : `${d.to}, we missed midnight together. I saved it for you. Keep the sound on.`,
   reply: d => (SAY[d.lang] || SAY.en).same,
@@ -42,6 +42,8 @@ MAKE({
     const s = stage.firstChild, h = s.querySelector('h2'), act = s.querySelector('.do'), w = World(s.querySelector('.world'), d, { start: { z: 0, buzz: 1 } }), cv = s.querySelector('.sky'); w.fire = cv; document.fonts.load('700 40px Figtree').catch(() => {});
     const say = (x, cls = '') => { h.className = ''; void h.offsetWidth; h.className = `new ${cls} ${x.length > 58 ? 'long' : ''}`; h.innerHTML = `<span>${esc(x)}</span>`; }, hush = () => { h.innerHTML = ''; };
     const button = (x, alt = '') => new Promise(r => { const b = document.createElement('button'); b.type = 'button'; b.className = alt || 'go'; b.textContent = x; b.onclick = () => { act.innerHTML = ''; r(x); }; act.append(b); act.classList.remove('new'); void act.offsetWidth; act.classList.add('new'); if (!alt) b.focus({ preventScroll: true }); });
+    // Long messages open on a paper note that scrolls
+    const paper = (html, x) => new Promise(r => { const o = document.createElement('div'); o.className = 'note'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.innerHTML = `<div tabindex="-1">${html}<button class="go" type="button">${esc(x)}</button></div>`; s.append(o); o.firstChild.focus({ preventScroll: true }); o.querySelector('button').onclick = () => { o.remove(); r(); }; });
     // A slow music box under everything. It gets fuller as the night goes on.
     const bars = [[196, 392, 494, 587], [165, 392, 494, 659], [131, 392, 523, 659], [147, 370, 440, 587]]; let bar = 0, full = 0; const music = () => { if (!live() || !s.isConnected) return; const c = bars[bar % 4]; note(c[0] / 2, 0, 3.6, .07, 'triangle'); note(c[0], 0, 3, .035); c.slice(1).forEach((f, i) => note(f * 2, .15 + i * .42, 1.9, .028, 'triangle')); if (full) { note(c[3] * 2, 1.6, 1.8, .03, 'triangle'); note(c[2], 2.1, 1.6, .03); } bar++; setTimeout(music, 3200); };
     const bell = (f = 440, v = .1) => { note(f, 0, 2.6, v, 'triangle'); note(f * 2.01, 0, 1.6, v * .4); note(f * 2.98, 0, .9, v * .2); };
@@ -54,7 +56,7 @@ MAKE({
     say(t(T.here)); await pause(600); if (!live()) return; await button(T.sit); if (!live()) return; hush(); note(330, 0, .8, .06, 'triangle'); await w.to('sit', 1, 1100); note(494, 0, 1, .06, 'triangle'); await w.to('wrap', 1, 1300); if (!live()) return; say(T.warm); await w.to('lean', .55, 1500); await pause(1500); if (!live()) return;
     // 3. Three lanterns
     const caps = [d.c1, d.c2, d.c3].map((c, i) => [c, pic(i)]).filter(([c, p]) => c || p);
-    if (caps.length) { say(T.l0); for (const [c, p] of caps) { await button(T.light); if (!live()) return; hush(); note(220, 0, 1.2, .05); [392, 494, 587, 784].forEach((f, i) => note(f, .3 + i * .22, 1.4, .05, 'triangle')); const l = await w.lantern(p); await l.up(); if (!live()) return; say(c || '♥'); await button(T.next); if (!live()) return; hush(); note(784, 0, 1.6, .05, 'triangle'); note(1175, .2, 1.8, .035, 'triangle'); const fly = l.away(); await (c === caps.at(-1)[0] ? fly : pause(900)); } say(T.gone); await pause(1900); if (!live()) return; }
+    if (caps.length) { say(T.l0); for (const [c, p] of caps) { await button(T.light); if (!live()) return; hush(); note(220, 0, 1.2, .05); [392, 494, 587, 784].forEach((f, i) => note(f, .3 + i * .22, 1.4, .05, 'triangle')); const l = await w.lantern(p); await l.up(); if (!live()) return; if (c.length > 90 || c.includes('\n')) { await pause(900); if (!live()) return; await paper(`${p ? `<img src="${p}" alt="">` : ''}<p>${esc(c)}</p>`, T.next); } else { say(c || '♥'); await button(T.next); } if (!live()) return; hush(); note(784, 0, 1.6, .05, 'triangle'); note(1175, .2, 1.8, .035, 'triangle'); const fly = l.away(); await (c === caps.at(-1)[0] ? fly : pause(900)); } say(T.gone); await pause(1900); if (!live()) return; }
     // 4. The sparkler
     full = 1; say(T.spark); let mine = []; const start = act.cloneNode(false);
     await new Promise(end => {
@@ -85,7 +87,7 @@ MAKE({
     let drop; const let_go = () => { drop(); return pause(calm ? 1700 : 0); }; w.clear(); drop = await put(() => sky.text('2027', { y: .32, max: .2 })); fill(7); await pause(2600); if (!live()) return; await let_go(); if (!live()) return; drop = await put(() => sky.text(d.to, { y: .32, max: .17 })); fill(5); await pause(2700); if (!live()) return; drop();
     if (mine.length > 3) { say(T.look, 'low'); drop = await put(() => sky.drawing(mine, .32)); fill(4); await pause(3200); if (!live()) return; await let_go(); if (!live()) return; } drop = await put(() => sky.shape('heart', '#ff7d9c', .32)); fill(9); await pause(2400); if (!live()) return; drop(); hush(); w.to('lamp', 1, 1800); await w.to('tilt', 0, 2600); if (!live()) return;
     // 7. The letter, then the year ahead
-    if (d.letter) { await button(T.read); if (!live()) return; note(880, 0, .9, .05, 'triangle'); const o = document.createElement('div'); o.className = 'note'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.innerHTML = `<div><h3>${esc(t(T.to))}</h3><p>${esc(d.letter)}</p><p><b>${esc(d.from)}</b></p><button class="go" type="button">${esc(T.keep)}</button></div>`; s.append(o); const b = o.querySelector('button'); b.focus({ preventScroll: true }); await new Promise(r => { b.onclick = r; }); o.remove(); if (!live()) return; }
+    if (d.letter) { await button(T.read); if (!live()) return; note(880, 0, .9, .05, 'triangle'); await paper(`<h3>${esc(t(T.to))}</h3><p>${esc(d.letter)}</p><p><b>${esc(d.from)}</b></p>`, T.keep); if (!live()) return; }
     const plans = [d.p1, d.p2, d.p3].filter(Boolean); w.stop();
     g.end(plans.length ? `<h2>${esc(T.ask)}</h2><div class="answers" role="group" aria-label="${esc(T.ask)}">${plans.map(p => `<button type="button" aria-pressed="false" data-answer="${esc(T.first.replace('{x}', () => p))}">${esc(p)}</button>`).join('')}</div>` : `<h2>${esc(t(T.love))}</h2><p><b>${esc(d.from)}</b></p>`);
   },
