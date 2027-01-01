@@ -12,18 +12,19 @@
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=19">
+<link rel="stylesheet" href="home.css?v=20">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hello Pitara","alternateName":["HelloPitara","hellopitara.com"],"url":"https://hellopitara.com/","publisher":{"@type":"Organization","name":"Hello Pitara","url":"https://hellopitara.com/","logo":"https://hellopitara.com/icon.png","description":"Hello Pitara makes small games you send as gifts. Some are free to play with friends. The custom ones are made from your photos, your voice and your inside jokes.","disambiguatingDescription":"A digital gift maker in Bangalore, India. Not related to Pitara, the Vividh Bharati radio programme.","sameAs":["https://www.instagram.com/hellopitara/","https://www.youtube.com/@hellopitara","https://in.pinterest.com/hellopitara/"]}}</script>
 </head>
 <body>
 <header class="hero">
-  <div class="top"><span class="brand">Hello Pitara</span><a href="#order">Order a gift</a></div>
+  <div class="top"><span class="brand">Hello Pitara</span><button class="look" type="button" data-find><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Search</button><a href="#order">Order a gift</a></div>
   <a class="today" id="today" href="newyear/" hidden><img src="img/newyear.jpg" width="600" height="600" alt=""><span><b>Happy New Year!</b> Put their name in fireworks, free</span></a>
   <script>if (new Date() < new Date(2027, 0, 2)) document.getElementById('today').hidden = false; // gone on 2 January, wherever the visitor is</script>
   <div class="say">
     <h1>Give them a gift they play</h1>
     <p data-abroad="A small game made from your photos, your voice and the jokes only you two get. It opens from a link on their phone. Pitara is Hindi for treasure box.">A small game made from your photos, your voice and the jokes only you two get. It opens from a link on their phone.</p>
     <a class="btn" href="#order">Order a gift</a>
+    <button class="seek" type="button" data-find><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Search: birthday, sorry, far away</span></button>
     <form class="try" action="valentine/"><fieldset><legend>Or take someone to court, free:</legend><div class="kin"><label><input type="radio" name="who" value="girlfriend" checked><span>Girlfriend</span></label><label><input type="radio" name="who" value="boyfriend"><span>Boyfriend</span></label><label><input type="radio" name="who" value="friend"><span>Best friend</span></label><label><input type="radio" name="who" value="wife"><span>Wife</span></label><label><input type="radio" name="who" value="husband"><span>Husband</span></label><label><input type="radio" name="who" value="crush"><span>Crush</span></label></div></fieldset><div class="name"><input id="who" aria-label="Their name" maxlength="18" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Girlfriend’s name"><button type="submit">Start the trial</button></div></form>
     <a class="plain" href="#gifts">See all the games</a>
   </div>
@@ -170,7 +171,11 @@
 </section>
 </main>
 <dialog id="trial" aria-label="A 20-second trial"><button type="button" class="shut">Close</button><div class="room" aria-hidden="true"></div><div class="ui"></div></dialog>
+<dialog id="find" aria-label="Search the gifts">
+  <form role="search"><label for="find-q">What’s it for, or who’s it for?</label><div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="find-q" type="search" maxlength="60" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="Girlfriend’s birthday"><button class="shut" type="button">Close</button></div></form>
+  <div class="found"><div class="chips" role="group" aria-label="Popular searches"><button type="button" aria-pressed="false">Birthday</button><button type="button" aria-pressed="false">Say sorry</button><button type="button" aria-pressed="false">Long distance</button><button type="button" aria-pressed="false">Best friend</button><button type="button" aria-pressed="false">New Year</button><button type="button" aria-pressed="false">Wedding</button><button type="button" aria-pressed="false">Valentine</button><button type="button" aria-pressed="false">Family</button></div><p class="said" role="status"></p><ul></ul><p class="more"><span class="none"></span> <a class="ask" href="#order" data-pick="other">Order a custom gift</a></p></div>
+</dialog>
 <footer><p><a href="https://www.instagram.com/hellopitara/">New games first on Instagram, @hellopitara</a></p><p><a href="mailto:shubhamsingh.builds@gmail.com">shubhamsingh.builds@gmail.com</a></p><p><a href="valentine/">Will you be my Valentine?</a> &nbsp; <a href="long-distance-valentine/">Long-distance Valentine’s ideas</a> &nbsp; <a href="joota-chupai/">Joota chupai contract</a> &nbsp; <a href="funny-wedding-invitation/">Funny wedding invitations</a> &nbsp; <a href="birthday-surprise/">Online birthday surprises</a></p><p><a href="privacy/">Privacy</a></p><p>The people, photos and voices in the samples are made up, and the voices are AI. In yours, they hear you.</p></footer>
-<script src="common.js?v=2"></script><script src="home.js?v=9"></script><script src="trial.js?v=2"></script>
+<script src="common.js?v=2"></script><script src="home.js?v=9"></script><script src="trial.js?v=2"></script><script src="search.js?v=1"></script>
 </body>
 </html>
