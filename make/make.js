@@ -69,7 +69,7 @@ const play = async (d, mode) => {
     if (!live()) return; if (mode === 'gift') track('made_gift_finished');
     const q = screen(`<div class="panel end">${html}<p class="say" role="status"></p>${mode === 'preview' ? '<button class="go" data-do="back">Back to sending it</button>' : mode === 'sample' ? `<button class="go" data-do="make">${o.again}</button>` : `<button class="go" data-do="tell">Tell ${esc(d.from)}</button><button class="alt" data-do="make">${o.again}</button>`}<button class="plain" data-do="replay">Play it again</button>${mode === 'preview' ? '' : `<p class="bigger">${o.bigger}</p>`}</div>`, 'over');
     let answer = o.reply(d); q('.end').querySelectorAll('[data-answer]').forEach(b => b.onclick = () => { answer = b.dataset.answer; q('.end').querySelectorAll('[data-answer]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
-    q('.end').querySelectorAll('[data-do]').forEach(b => b.onclick = () => { const a = b.dataset.do; if (a === 'back') ready(); else if (a === 'make') { history.pushState(null, '', location.pathname); make(); } else if (a === 'replay') play(d, mode); else { track('made_gift_reply'); share(answer, '', t => { q('.say').textContent = t; }); } });
+    q('.end').querySelectorAll('[data-do]').forEach(b => b.onclick = () => { const a = b.dataset.do; if (a === 'back') ready(); else if (a === 'make') { history.pushState(null, '', location.pathname); make(); if (mode === 'gift') o.passOn?.($('#form'), d); } else if (a === 'replay') play(d, mode); else { track('made_gift_reply'); share(answer, '', t => { q('.say').textContent = t; }); } });
   } });
 };
 
